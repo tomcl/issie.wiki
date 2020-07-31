@@ -1,6 +1,8 @@
 Welcome to the Issie wiki!
 
-Source documentation:
+Ihis is designed for those who wish to patch / update or fork the Issie code.
+
+Source documentation on tech stack used, and the code structure. All of these documents are comprehensive introductory references.
 
 * [F# docs](fsharp.org) for F#
 * [FABLE docs](fable.io) for the (few) differences between FABLE F# and .NET F#, and for details of how FABLE F# interoperates with javascript.
