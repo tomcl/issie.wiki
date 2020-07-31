@@ -12,7 +12,7 @@ Here is the source documentation on technology stack used, and the code structur
 * [FABLE docs](fable.io) for the (few) differences between FABLE F# and .NET F#, and for details of how FABLE F# interoperates with Javascript.
 * [Elmish docs](https://elmish.github.io/elmish/) for an introduction to Elmish Model-View -Update (MVU) web pages.
 * [Electron docs](electronjs.org) For electron API documentation - e.g. all the native dialog and file i/o commands via Node.
-  * [Fable Electron](https://github.com/fable-compiler/fable-electron) contains the API bindings for Electron that provide an F# types interface to Electron APIs (much much easier than using dynamic javascript - though this is also possible).
+  * [Fable Electron](https://github.com/fable-compiler/fable-electron) contains the API bindings for Electron that provide an F# typed interface to Electron and Node APIs (much much easier than using dynamic Javascript - though this is also possible if needed).
 * [Draw2d docs](https://freegroup.github.io/draw2d/index.html#/api/draw2d) for how Draw2d components and connections work
 * [Marco Selvatici's dissertation for a detailed introduction to Issie code](https://github.com/tomcl/issie/blob/master/docsrc/files/marco-report.pdf)
 
