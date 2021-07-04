@@ -10,10 +10,10 @@ Schematics help in visualising signal flow and hierarchy - key concepts when
 first learning digital Electronics. There is also a strong case for preferring block schematic representation for the
 top-level structural levels of a design, even if the design is all written in an HDL.
 
-It is now one year from when Issie was first created, and it has survived three terms of heavy use by 1st year undergraduates. The final working student designs,
+It is now, [v2.1.0](https://github.com/tomcl/issie/releases/tag/2.1.0), one year from when Issie was first created, and it has survived three terms of heavy use by 1st year undergraduates. The final working student designs,
 implemented from scratch with no pre-built blocks,
-were dual-core CPUs with cut-down ARM-like instruction set, UARTs, and IEEE 754 single precision FPUs. Designs were also output as verilog and
-synthesised on FPGAs.
+were dual-core CPUs with cut-down ARM-like instruction set, UARTs, and IEEE 754 single precision FPUs. Designs were can output as Verilog and
+synthesised on FPGAs or (as additional validation) simulated with a Verilog simulator.
 
 The [original design](https://github.com/MarcoSelvatici/DEflow) created by Marco Selvatici (3rd year EEE student) has stood quite well, with two major changes:
 
