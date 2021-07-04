@@ -1,5 +1,3 @@
-# ISSIE Blog
-
 ## 4 July 2021
 
 Issie came about when we were working out the coursework for a combined two-Term 1st year Digital Electronics and Computer Architecture University module. For
