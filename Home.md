@@ -1,6 +1,6 @@
-Welcome to the Issie wiki!
+## Welcome to the Issie wiki!
 
-This Wiki is designed for those who wish to patch / update or fork the Issie code. (It also carries the [Issie Blog](issie-blog.md) - 
+This Wiki is designed for those who wish to patch / update or fork the Issie code. It also carries the [Issie Blog](https://github.com/tomcl/issie/wiki/Issie-Blog).
 
 Issie is written mostly in F#, transpiled to Javascript and run under the electron / node framework which allows applications to be constructed from web pages using the Node ecosystem.
 
