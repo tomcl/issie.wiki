@@ -21,12 +21,11 @@ The [original design](https://github.com/MarcoSelvatici/DEflow) created by Marco
 contain clocked and combinational logic. Also it was very slow. So we wrote, under pressure of student complex designs not quite working, a new simulator. 
 This flattened the hierarchical design to a sea of Issie components and then determined a feasible fixed execution order for all components. It proved
 robust and also much, much, faster than the original simulation. Both of these qualities were needed!
-* **Drawing library**. Issie originally depended on [Draw2D](https://github.com/freegroup/draw2d) - a big and very sophisticated javascript block drawing library. The schematic editor used this and
+* **Drawing library**. Issie originally depended on [Draw2D](https://github.com/freegroup/draw2d) - a big and very sophisticated Javascript draw library. The schematic editor used this and
 added custom (Javascript) digital component symbols. However the wire auto-router in this library that we wanted to use proved to be buggy (it would crash) and it was not easy to mend because the crash was an infinite loop through a lot of complex Draw2D repainting code. A completely new custom drawing library designed specifically for Issie was written by 3rd year students in EEE, and integrated with Issie. This was debugged through Summer Term issue usage and is now much nicer than the original Draw2D library. This rewrite has a lot of advantages - the application is now all F#, the draw library is written as a fully MVU (Elm-like) web-style application without internal state,
 and the complete draw library is now much faster than the old Javascript one.
 
-These changes and some other minor additions have pushed the code base from 8K lines F# to 17K lines. F# is a very concise language, so that is equivalent to at least double that in
-most other high level languages.
+These changes and some other minor additions have pushed the code base from 8K lines F# to 17K lines. F# is a very concise language, so that is a significant program.
 
-Issie is run as an open source project but thus far all serious development has been internal to Imperial Collge London, from staff and students. We are now hoping that other people
+Issie is run as an open source project but thus far all serious development has been internal to Imperial College London, from staff and students. We are now hoping that other people
 will be interested!
