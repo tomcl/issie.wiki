@@ -1,8 +1,10 @@
 The aspects of code quality listed here are the easy ones for you to address. Anyone can practice them. If you put effort into it you will find it easier to write and read working code, and other people will find it much easier to work with your code. As will you, in one year's time.
 
-All of the advice on this page, if followed, will help you write good, as easy as possible to understand, code in for ISSIE in F#. If your code remains obscure after following this you probably have algorithmic difficulties.
+All of the advice on this page, if followed, will help you write good, as easy as possible to understand, code for ISSIE in F#. If your code remains obscure after following this you probably have algorithmic difficulties.
 
 These things noted here are mostly though not all common to OOP and FP - they are just a bit more obvious in FP which if well coded is very simple and easy to read.
+
+You will find that most of the code in Issie is fairly good quality, some of it pretty bad. 50% of Issie code could be improved.
 
 # Datatypes
 
@@ -195,6 +197,7 @@ Almost never. It is appropriate when a and b are always used together, e.g. x an
 ## When to use recursion
 
 In F# recursion is viewed as a policy of last resort. It is usually not needed, and can be replaced by library functions, folds, etc where the recursive part of the code is implemented internally (as iteration) in the library function. That is far clearer than writing a recursive function. Recursion wins when the problem is truly recursive, and may be needed when the function implemented can't be expressed as a fold or scan operation over a list. In Issie there are very few recursive functions. 
+
 * Tail recursion is equivalent to iteration. Think of it as a different syntax for the same thing. In F# tail recursion is preferable to iteration but there is not much in it.
 * Full recursion is more general than iteration and sometimes better (though slower) at solving complex problems. Full recursion that is linear and therefore deeply nested when applied to long lists should be avoided. F# has performance issues with more than 100K nested function calls because of the way its garbage collector works. it will also run out of stack. in practice this use case is not something you need to worry about - it is very rare.
 * Don't be afraid to use recursion, but look for other methods, especially `List.fold` and `List.scan`, first.
@@ -213,6 +216,15 @@ In F# recursion is viewed as a policy of last resort. It is usually not needed, 
 ## When are comments needed?
 
 Other than XML comments on the definitions of non-obvious functions, I find comments are only needed to explain how complex data structures are used, or when the algorithm is *tricky*, or when some local element of mutability has been added, or to provide an introduction at top level. Good programs should be mostly self-documenting.
+
+# Side-effects
+
+Avoiding side-effects must be a priority. Use lists and list functions, but not (unless you have to) list indices, `List.Head`, `List.Tail`.
+
+* Never leave `match` expressions incomplete.
+* Prefer `match` or `Option.defaultValue` rather than `Option.get`, which will fail if the option is `None`.
+* Prefer `List.tryItem` etc, rather than `List.item` or equivalently `lst.[i]`. Indexing is very compact and convenient, but it can easily go wrong. Errors from out of range indices, or other *impure* code that can fail if given the wrong data are always more difficult to debug than if you had caught the failing case with a match statement and a documented `failwithf` that prints some data and explains the problem.
+* In some cases map indexing can be used without trouble, e.g. when the map is known to contain all the values that exist of a given type. This is quite common where a map is used as a collection to look up records from SHA ids. You must protect the map key type by wrapping it in a one-element D.U. (e.g. `ConnectionId, `ComponentId` in `common/commontypes`. This simple and harmless in terms of performance step catches a lot of errors in the type system and is absolutely critical to safer coding with maps.
 
 
 
