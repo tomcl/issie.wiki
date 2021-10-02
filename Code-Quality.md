@@ -125,7 +125,66 @@ Finally here is an interesting example where long names are just very difficult 
 * Add a name (and type) for a folder function in List.fold if that helps it to be more readable.
 * Add a name breaking a long pipeline into steps.
 * Use the match parameter in a match expression to name the corresponding matched expression, when this is not obvious and the expression is not a single identifier.
-* Add explicit types to the parameters of functions whee this helps documentation. Use the *vertical form* of the function header to make this more readable.
-* make function parameter names help to document the function where possible
+* Add explicit types to the parameters of functions where this helps documentation. Use the *vertical form* of the function header to make this more readable.
+* Make function parameter names help to document the function where possible
 
-#
+# Using functions
+
+The general rule in FP is that if you see much similar-looking code you probably need a subfunction to implement the common bits with parameters for those bits that vary. Functions tend to be under-used by imperative programmers, and they make your life a lot easier. However functions can also be over-used. The typical case you get in much-modified code is where every time a new thing is added an extra function is layered on top of existing functions to add the new functionality. This leads to very unreadable code where you need to go through 4 or 5 function definitions to find out what a function actually does. The layers perform some adaptation which does not make sense except in the context of the original.
+
+## Where to put sub-functions
+
+* A function used only in one place should theoretically be a subfunction of the function in which it is used. Two problems:
+  1. That stops it being independently tested
+  2. if it is large the function it is used in becomes difficult to read with header a long way away from body.
+* Sub-functions work best:
+  * When they are short
+  * When they can use parameters of the outer function and so reduce the number of passed parameters in function calls
+* Global functions work best:
+  * When used in more than one place
+  * When the function is large
+  * When the function result is clear from its name
+
+## When not to use a subfunction if you can help it
+
+* When it calls another global function immediately, and does not do much else
+* When the operation of the function it calls, and the operation of the outer function, cannot be obviously distinguished by different names
+
+In these cases you maybe want to replace the inner function call by code inside the outer function - which now incorporates the inner one. Sometimes a function is used when a pipeline would be better.  Sometimes the inner function is implemented as an anonymous function used in a pipeline in the outer function, etc.
+
+## How to use function parameters
+
+* Group together associated items of data into records (or anonymous records) and pass them as a single parameter, where they are commonly all processed together.
+* Try not to have multiple parameters of the same type in complex functions: it is easy to get them mixed up
+* Name parameters well, but avoid very long names, unless the parameter meaning is obvious from the name and signature of the function. In that case much shorter names are fine.
+
+## How to return data from a function
+
+* Use an anonymous record instead of a tuple to return multiple items of data, unless it is very obvious what is the return value
+* Use a real record type where the return type from a function has some meaning of use elsewhere in the code
+
+## When to use an anonymous function
+
+* When the function definition is very simple, and reading it is all the documentation you need.
+* When it is in a pipeline or some other F# construct and there is no useful way to name the thing it does.
+
+## When to use tuple parameters `let f (a,b) =` instead of curried parameters `let f a b =`
+
+Almost never. It is appropriate when a and b are always used together, e.g. x and y coordinates, but in that case you would probably use a record.
+
+## How to choose order of function parameters in a curried function
+
+* Where the function is used transforming something, the thing transformed should be the final parameter so that it can be partially applied in a pipeline without an adapter anonymous function to swap arguments 
+   * `|> (fun lst -> wrongWayRoundFunction lst a b)`.
+   * `|> rightWayRoundFunction a b` NB the third argument `lst` is needed, the function is Curried and when supplied with `a` and `b` returns a function that fits the pipeline.
+
+
+
+
+
+
+
+
+  
+
+
