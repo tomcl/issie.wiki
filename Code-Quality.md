@@ -61,7 +61,7 @@ Gotchas:
 
 # Names
 
-In F# names matter. If you name everything well, and use local named expressions to split up expressions into chunks where the names make sense, code is very readable. Conversely if you do this wrong the same code can be 10X more difficult to read.
+In F# names matter. If you name everything well, and use local named expressions to split up expressions into chunks where the names make sense, code is very readable. Conversely if you do this wrong the same code can be 10X more difficult to read. Your main aim (in this module, and as a programmer) is to write concise readable code. The two tend to go together, because when you eliminate noise what is left is easier to read.
 
 ## Long or Short
 
@@ -91,7 +91,7 @@ let rec listOfSegmentIntersectionsHelperFunction
 
 This is the inner tail recursive function of an outer function, so `Helper` is not needed (maybe a `'`). Whatever it is `Function` is gratuitous since it is clearly a function. `listOf` is also too long. The type shows this. If you want to emphasise this, and think pluralising the name does not do this, the best way is an L after the name. So we get: `segmentIntersectionL'` but probably `segmentIntersections` would be fine.
 
-Finally here is an interesting example where long names are just very difficult to read in expressions in spite of being very clear individually. The problem is they are too long, and to work out which name we have it is necessary to read it all and put it together.
+Finally here is an interesting example where long names are just very difficult to read in expressions in spite of being very clear individually. The problem is they are too long, and to work out which name we have it is necessary to read it all and put it together. Note the vertically written function arguments of `Map.containsKey` - they are too long to write horizontally!
 
 ```
             let listOfVerticalSegmentsInOtherWiresToBeResetted =
@@ -99,7 +99,9 @@ Finally here is an interesting example where long names are just very difficult 
                 ||> List.fold
                     (
                         fun state horizontalSegmentOfCurrentWire ->
-                            if (Map.containsKey (horizontalSegmentOfCurrentWire) (wModel.FromHorizontalToVerticalSegmentIntersections)) then
+                            if (Map.containsKey 
+                                   (horizontalSegmentOfCurrentWire) 
+                                   (wModel.FromHorizontalToVerticalSegmentIntersections)) then
                                 state @ wModel.FromHorizontalToVerticalSegmentIntersections.[horizontalSegmentOfCurrentWire]
                             else
                                 state
@@ -113,8 +115,9 @@ Finally here is an interesting example where long names are just very difficult 
 * Avoid very long names, and multiple similar long names.
 * Think about names. Do not add noise just to make the name seem like English. Shorter is always better if the meaning is as clear.
 * Name functions by what they do or what their result is, not by how they do it. think as someone who has not implemented the function would do. Does the name help you to know how to use the function?
-* it can be useful to use some standard notation to distinguish between items and lists of items in very local parameters where you are not giving real names: `a` vs `aL` (list). There is no standard notation here.
+* It can be useful to use some standard notation to distinguish between items and lists of items in very local parameters where you are not giving real names: `a` vs `aL` or `as` (list). There is no very standard notation here, but you can make your own.
 * Use `'` to distinguish different versions of the same name. The tail-recursive inner function of a function `myFunc` might be called `myFunc'`. The gotcha here is that if the two names have the same type they can be mixed up when writing code. It is too easy to write the unquoted version when you mean the quoted one. That is a reason for redefining a local name when you want to perform some initial minor transformation on an input that does NOT alter its type. Of course redefining the same name can be unclear as well, so all depends on the context.
+* Names can be too short. A typical case would be a function or value defined a long way away from where it is used where a good name means it is obvious what it is or does, a shorter name is ambiguous. If the function is used locally many times in one place a local short alias can be defined for it. But, if it is used globally many times it is probably something that needs to be remembered and should be shortened.
 
 ## When to add a name (and type)
 
