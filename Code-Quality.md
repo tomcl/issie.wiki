@@ -28,7 +28,7 @@ In terms of ease of use default to List, change to Array if collections are larg
 ## Records vs Tuples
 
 * Records are much preferred over tuples except in simple cases for for general purpose tuple-input or output functions (like `List.split`). If record field names make code easier to read, records should be used
-* The type overhead of many little record types used only locally can be avoided by using anonymous records which do not require type definitions. These are great for documenting what the different things returned from are given to a function are.
+* The type overhead of many little record types used only locally can be avoided by using [anonymous records](https://docs.microsoft.com/en-us/dotnet/fsharp/language-reference/anonymous-records) which do not require type definitions. These are great for documenting what the different things returned from are given to a function are.
 * Tuples have a use locally, where what the parts of a tuple are is best found by looking at local context rather than a name
 * Tuples are also useful when a function is called many times and the tuple data is *obvious* - the extra noise from record field names in the calls can make code less readable
 
@@ -38,7 +38,7 @@ These are a key datatype and tend to be under-used.
 
 * Use them instead of true/false if this makes code more readable: in many cases it is not worth the overhead, but sometimes, when it is not obvious what true and false represent in a match statement, it can be very helpful.
 * Use them whenever you have an enumeration.
-* Use them whenever you have alternate data cases and Option / Result do not nicely fit.
+* Use them whenever you have alternate data cases and `Option` or `Result` do not nicely fit.
 * Use D.U. tags to name different items of data in a D.U. case tuple. That is not as good as a record, because you cannot match on it, but it can make construction much better documented and adds no overhead. Compared with this turning a case into a record to get filed names would be very unpleasant!
 
 ```
@@ -128,7 +128,7 @@ Finally here is an interesting example where long names are just very difficult 
 * Add explicit types to the parameters of functions where this helps documentation. Use the *vertical form* of the function header to make this more readable.
 * Make function parameter names help to document the function where possible
 
-# Using functions
+# Using Functions
 
 The general rule in FP is that if you see much similar-looking code you probably need a subfunction to implement the common bits with parameters for those bits that vary. Functions tend to be under-used by imperative programmers, and they make your life a lot easier. However functions can also be over-used. The typical case you get in much-modified code is where every time a new thing is added an extra function is layered on top of existing functions to add the new functionality. This leads to very unreadable code where you need to go through 4 or 5 function definitions to find out what a function actually does. The layers perform some adaptation which does not make sense except in the context of the original.
 
@@ -154,13 +154,13 @@ In these cases you maybe want to replace the inner function call by code inside 
 
 ## How to use function parameters
 
-* Group together associated items of data into records (or anonymous records) and pass them as a single parameter, where they are commonly all processed together.
+* Group together associated items of data into records (or [anonymous records](https://docs.microsoft.com/en-us/dotnet/fsharp/language-reference/anonymous-records)) and pass them as a single parameter, where they are commonly all processed together.
 * Try not to have multiple parameters of the same type in complex functions: it is easy to get them mixed up
 * Name parameters well, but avoid very long names, unless the parameter meaning is obvious from the name and signature of the function. In that case much shorter names are fine.
 
 ## How to return data from a function
 
-* Use an anonymous record instead of a tuple to return multiple items of data, unless it is very obvious what is the return value
+* Use an [anonymous record](https://docs.microsoft.com/en-us/dotnet/fsharp/language-reference/anonymous-records) instead of a tuple to return multiple items of data, unless it is very obvious what is the return value
 * Use a real record type where the return type from a function has some meaning of use elsewhere in the code
 
 ## When to use an anonymous function
