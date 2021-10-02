@@ -1,4 +1,11 @@
+The aspects of code quality listed here are the easy ones for you to address. Anyone can practice them. If you put effort into it you will find it easier to write and read working code, and other people will find it much easier to work with your code. As will you, in one year's time.
+
+All of the advice on this page, if followed, will help you write good, as easy as possible to understand, code in for ISSIE in F#. If your code remains obscure after following this you probably have algorithmic difficulties.
+
+These things noted here are mostly though not all common to OOP and FP - they are just a bit more obvious in FP which if well coded is very simple and easy to read.
+
 # Datatypes
+
 
 ## Mutability
 
@@ -132,6 +139,13 @@ Finally here is an interesting example where long names are just very difficult 
 
 The general rule in FP is that if you see much similar-looking code you probably need a subfunction to implement the common bits with parameters for those bits that vary. Functions tend to be under-used by imperative programmers, and they make your life a lot easier. However functions can also be over-used. The typical case you get in much-modified code is where every time a new thing is added an extra function is layered on top of existing functions to add the new functionality. This leads to very unreadable code where you need to go through 4 or 5 function definitions to find out what a function actually does. The layers perform some adaptation which does not make sense except in the context of the original.
 
+# When to use library functions
+
+* In common with OOP programming a lot of work can be avoided, and readability added, by using library functions. Mostly, these are List functions, with similar for Array, and slightly different ones for Map. Other functions such as regular expressions for String types are important for text manipulation. one important to remember function is `String.concat (sep:string) (collectionToConcatenate: string seq)` which concatenates lists of strings with a separator. This will work on Lists and Arrays (the Seq type fits all types that imply a sequence) and is very useful for debugging. Don't confuse it with `List.concat` which concatenates lists without a separator.
+* For example, many quite complex problems can be solved using `List.group or `List.groupBy`. `List.zip` and `List.unzip` make other list library functions easier to use. `List.mapi` is very useful in addition to `List.map`. `List.collect` can implement `map` and `filter` as well as more general things.
+* As with much in F# coding, library functions are also useful in OOP languages, and you will find them there as well. It is just that in F# they are more obviously useful. After using them in F# you will find yourself using them more in other languages.
+* To answer this question, use library functions as much as possible.
+
 ## Where to put sub-functions
 
 * A function used only in one place should theoretically be a subfunction of the function in which it is used. Two problems:
@@ -178,7 +192,26 @@ Almost never. It is appropriate when a and b are always used together, e.g. x an
    * `|> (fun lst -> wrongWayRoundFunction lst a b)`.
    * `|> rightWayRoundFunction a b` NB the third argument `lst` is needed, the function is Curried and when supplied with `a` and `b` returns a function that fits the pipeline.
 
+## When to use recursion
 
+In F# recursion is viewed as a policy of last resort. It is usually not needed, and can be replaced by library functions, folds, etc where the recursive part of the code is implemented internally (as iteration) in the library function. That is far clearer than writing a recursive function. Recursion wins when the problem is truly recursive, and may be needed when the function implemented can't be expressed as a fold or scan operation over a list. In Issie there are very few recursive functions. 
+* Tail recursion is equivalent to iteration. Think of it as a different syntax for the same thing. In F# tail recursion is preferable to iteration but there is not much in it.
+* Full recursion is more general than iteration and sometimes better (though slower) at solving complex problems. Full recursion that is linear and therefore deeply nested when applied to long lists should be avoided. F# has performance issues with more than 100K nested function calls because of the way its garbage collector works. it will also run out of stack. in practice this use case is not something you need to worry about - it is very rare.
+* Don't be afraid to use recursion, but look for other methods, especially `List.fold` and `List.scan`, first.
+
+
+# Documentation
+
+## XML comments
+
+* In F# comments written above a function or value definition with 3 slashes are called [XML comments](https://docs.microsoft.com/en-us/dotnet/fsharp/language-reference/xml-documentation). 
+* They appear in the help popups in an IDE when you hover over the function name. 
+* You should provide short (normally 1 - 3 lines) comments for every global function in your program and subfunctions large enough to need them, unless the function usage is completely clear from its name and parameter names. If you choose names well this will often be the case.
+* Adding XML comments throughout a program is the best way to document it. If you can't summarise a function in 2-3 lines you know more documentation, or refactoring with more functions, is required.
+
+## When are comments needed?
+
+Other than XML comments for non-obvious functions, I find comments are only needed to explain how complex data structures are used, or when the algorithm is *tricky*, or when some local element of mutability has been added. Good programs should be mostly self-documenting.
 
 
 
