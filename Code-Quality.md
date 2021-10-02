@@ -10,7 +10,7 @@ These things noted here are mostly though not all common to OOP and FP - they ar
 ## Mutability
 
 * Never use mutable data except locally when there are clear performance advantages and performance matters. 
-* Mutable data should be used in less than 5% of all code.
+* Mutable data should be used in less than 5% of all code, when clearly needed, and may never be used.
 * The Elmish Model must never be mutable. This means that F# Maps (implemented as binary trees) are the best type to use for large collections of data that must have individual items updated by messages.
 * Arrays have mutable elements, however you can normally use them as immutable data by never updating elements. It is very rare in Issie to use arrays as mutable data, but common to use arrays because they are faster than lists (by a factor of 2 or more) for data that does not change
 
