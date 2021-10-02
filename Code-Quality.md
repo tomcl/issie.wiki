@@ -59,28 +59,70 @@ Gotchas:
 * Where a common field of data occurs in all cases, think about refactoring the D.U. as a record containing a smaller D.U. and the common field. Otherwise accessing the common D.U. field cannot be done except with a match statement, which is extremely annoying. An access function can help solve this but is extra overhead.
 * If you just want to package data a record is better than a D.U. since its fields can be read or written more easily.
 
-## Names
+# Names
 
 In F# names matter. If you name everything well, and use local named expressions to split up expressions into chunks where the names make sense, code is very readable. Conversely if you do this wrong the same code can be 10X more difficult to read.
 
-### Long or Short
+## Long or Short
 
 In FP names tend to be a bit shorter than in OOP. That is because FP relies more on expressions to do computation, and an expression with long names becomes unreadable. You typically can combine more things together in an FP expression, and short names allow the structure of the expression - how the elements are combined, to be seen easily.
 
 Of course names help document a program, and for this purpose cryptic names are bad, and short often means cryptic.
 
+Equally, less obvious, long names can be bad.
+
+```
+let segmentIntersectionCoordinatesWithAllOtherSegments 
+   (wModel : Model) 
+   (segmentIn : Segment) 
+      : list<ConnectionId * SegmentId * ConnectionId * SegmentId * XYPos>
+```
+
+Here is a long function name that will make any expression it is part of difficult to read. As an exercise, how would you shorten this name without removing any of its information? In addition `segmentIn` is a bad name. It is medium length, but contains no useful information. `segment` is obvious from the type. `In` means nothing given we know this is the function input segment. See later, the long result tuple is also bad, you could fix this with a record or more likely an anonymous record. You might also structure the tuple as two 2-tuples, depending on how the parts of it relate to eachother.
+
+Another example where long names are confusing:
+
+```
+let rec listOfSegmentIntersectionsHelperFunction 
+    (wModel : Model) 
+    (listOfSegIntersection : list<ConnectionId * SegmentId * ConnectionId * SegmentId * XYPos>) : Model =
+   
+```
+
+This is the inner tail recursive function of an outer function, so `Helper` is not needed (maybe a `'`). Whatever it is `Function` is gratuitous since it is clearly a function. `listOf` is also too long. The type shows this. If you want to emphasise this, and think pluralising the name does not do this, the best way is an L after the name. So we get: `segmentIntersectionL'` but probably `segmentIntersections` would be fine.
+
+Finally here is an interesting example where long names are just very difficult to read in expressions in spite of being very clear individually. The problem is they are too long, and to work out which name we have it is necessary to read it all and put it together.
+
+```
+            let listOfVerticalSegmentsInOtherWiresToBeResetted =
+                ([], listOfHorizontalSegmentsOfCurrentWire)
+                ||> List.fold
+                    (
+                        fun state horizontalSegmentOfCurrentWire ->
+                            if (Map.containsKey (horizontalSegmentOfCurrentWire) (wModel.FromHorizontalToVerticalSegmentIntersections)) then
+                                state @ wModel.FromHorizontalToVerticalSegmentIntersections.[horizontalSegmentOfCurrentWire]
+                            else
+                                state
+                    )
+```
+
+
+
 * Use single letter, or two letter, names for function parameters where the meaning is entirely defined by the local context and the data item cannot easily be identified by a name. The classic case here is an array index, although good FP tends to use list library operations more and need array indices less.
 * Use longer names for functions which are defined globally and used occasionally. Where a function is used a lot a shorter name becomes more appropriate.
+* Avoid very long names, and multiple similar long names.
 * Think about names. Do not add noise just to make the name seem like English. Shorter is always better if the meaning is as clear.
 * Name functions by what they do or what their result is, not by how they do it. think as someone who has not implemented the function would do. Does the name help you to know how to use the function?
 * it can be useful to use some standard notation to distinguish between items and lists of items in very local parameters where you are not giving real names: `a` vs `aL` (list). There is no standard notation here.
 * Use `'` to distinguish different versions of the same name. The tail-recursive inner function of a function `myFunc` might be called `myFunc'`. The gotcha here is that if the two names have the same type they can be mixed up when writing code. It is too easy to write the unquoted version when you mean the quoted one. That is a reason for redefining a local name when you want to perform some initial minor transformation on an input that does NOT alter its type. Of course redefining the same name can be unclear as well, so all depends on the context.
 
-### When to add a name (and type)
+## When to add a name (and type)
 
 * If you find yourself staring at an expression not sure what it means, or unable to work out why it won't type check, divide it into sub-expressions each with a suitable name that documents the operation. Where the type is not obvious ad a type.
 * Add a name (and type) for a folder function in List.fold if that helps it to be more readable.
 * Add a name breaking a long pipeline into steps.
 * Use the match parameter in a match expression to name the corresponding matched expression, when this is not obvious and the expression is not a single identifier.
+* Add explicit types to the parameters of functions whee this helps documentation. Use the *vertical form* of the function header to make this more readable.
+* make function parameter names help to document the function where possible
 
-
+#
