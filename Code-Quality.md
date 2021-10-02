@@ -208,10 +208,11 @@ In F# recursion is viewed as a policy of last resort. It is usually not needed, 
 * They appear in the help popups in an IDE when you hover over the function name. 
 * You should provide short (normally 1 - 3 lines) comments for every global function in your program and subfunctions large enough to need them, unless the function usage is completely clear from its name and parameter names. If you choose names well this will often be the case.
 * Adding XML comments throughout a program is the best way to document it. If you can't summarise a function in 2-3 lines you know more documentation, or refactoring with more functions, is required.
+* XML comment gotcha. Lines in comments get removed in the XML. Don't rely on them, make sure you terminate sentences with '.'.
 
 ## When are comments needed?
 
-Other than XML comments for non-obvious functions, I find comments are only needed to explain how complex data structures are used, or when the algorithm is *tricky*, or when some local element of mutability has been added. Good programs should be mostly self-documenting.
+Other than XML comments on the definitions of non-obvious functions, I find comments are only needed to explain how complex data structures are used, or when the algorithm is *tricky*, or when some local element of mutability has been added, or to provide an introduction at top level. Good programs should be mostly self-documenting.
 
 
 
