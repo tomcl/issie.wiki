@@ -1,0 +1,86 @@
+# Datatypes
+
+## Mutability
+
+* Never use mutable data except locally when there are clear performance advantages and performance matters. 
+* Mutable data should be used in less than 5% of all code.
+* The Elmish Model must never be mutable. This means that F# Maps (implemented as binary trees) are the best type to use for large collections of data that must have individual items updated by messages.
+* Arrays have mutable elements, however you can normally use them as immutable data by never updating elements. It is very rare in Issie to use arrays as mutable data, but common to use arrays because they are faster than lists (by a factor of 2 or more) for data that does not change
+
+## Lists vs Arrays vs Maps vs Set
+
+* Use List
+   * For convenience (it is normally easier than other datatypes).
+   * Where head / tail extraction or matching is used
+* Use Array
+   * Where non-sequential indexed access is needed
+   * Where performance is important and sequential access is guaranteed and updates are infrequent. 
+   * Where operations are done using whole collection library functions. The code is identical list or Array, but arrays are a little faster.
+   * Arrays have immutable update time comparable with lists, but sequential access time twice as fast and non-sequential indexed access time very much faster.
+* Use Map
+   * For any large collection where single item immutable updates are required. These are O(log n) versus O(n) for List or Array.
+   * For any large collection where lookup (e.g. access from a unique SHA key) is required. This is O(log n) versus O(n) for List or Array.
+* Use Set
+   * When Set difference (-) is needed or where set operations and nothing else is needed. In practice Set is not very useful, because List operations are more flexible. note that Set union can by implemented by append followed by `List.distinct`.
+
+In terms of ease of use default to List, change to Array if collections are large and library functions are used (this is no effort since List and Array are interchangeable). Use Maps for collections needing lookup, or large collections needing update.
+
+## Records vs Tuples
+
+* Records are much preferred over tuples except in simple cases for for general purpose tuple-input or output functions (like `List.split`). If record field names make code easier to read, records should be used
+* The type overhead of many little record types used only locally can be avoided by using anonymous records which do not require type definitions. These are great for documenting what the different things returned from are given to a function are.
+* Tuples have a use locally, where what the parts of a tuple are is best found by looking at local context rather than a name
+* Tuples are also useful when a function is called many times and the tuple data is *obvious* - the extra noise from record field names in the calls can make code less readable
+
+## Discriminated Unions
+
+These are a key datatype and tend to be under-used.
+
+* Use them instead of true/false if this makes code more readable: in many cases it is not worth the overhead, but sometimes, when it is not obvious what true and false represent in a match statement, it can be very helpful.
+* Use them whenever you have an enumeration.
+* Use them whenever you have alternate data cases and Option / Result do not nicely fit.
+* Use D.U. tags to name different items of data in a D.U. case tuple. That is not as good as a record, because you cannot match on it, but it can make construction much better documented and adds no overhead. Compared with this turning a case into a record to get filed names would be very unpleasant!
+
+```
+type Shape =
+    | Rectangle of width : float * length : float
+    | Circle of radius : float
+    | Prism of width : float * float * height : float
+
+let rect = Rectangle(length = 1.3, width = 10.0)
+let circ = Circle (1.0)
+let prism = Prism(5., 2.0, height = 3.0)
+
+```
+
+Gotchas:
+
+* A D.U. type containing a functions in any of its cases not comparable, and can't be used in a set or map key.
+* Where a common field of data occurs in all cases, think about refactoring the D.U. as a record containing a smaller D.U. and the common field. Otherwise accessing the common D.U. field cannot be done except with a match statement, which is extremely annoying. An access function can help solve this but is extra overhead.
+* If you just want to package data a record is better than a D.U. since its fields can be read or written more easily.
+
+## Names
+
+In F# names matter. If you name everything well, and use local named expressions to split up expressions into chunks where the names make sense, code is very readable. Conversely if you do this wrong the same code can be 10X more difficult to read.
+
+### Long or Short
+
+In FP names tend to be a bit shorter than in OOP. That is because FP relies more on expressions to do computation, and an expression with long names becomes unreadable. You typically can combine more things together in an FP expression, and short names allow the structure of the expression - how the elements are combined, to be seen easily.
+
+Of course names help document a program, and for this purpose cryptic names are bad, and short often means cryptic.
+
+* Use single letter, or two letter, names for function parameters where the meaning is entirely defined by the local context and the data item cannot easily be identified by a name. The classic case here is an array index, although good FP tends to use list library operations more and need array indices less.
+* Use longer names for functions which are defined globally and used occasionally. Where a function is used a lot a shorter name becomes more appropriate.
+* Think about names. Do not add noise just to make the name seem like English. Shorter is always better if the meaning is as clear.
+* Name functions by what they do or what their result is, not by how they do it. think as someone who has not implemented the function would do. Does the name help you to know how to use the function?
+* it can be useful to use some standard notation to distinguish between items and lists of items in very local parameters where you are not giving real names: `a` vs `aL` (list). There is no standard notation here.
+* Use `'` to distinguish different versions of the same name. The tail-recursive inner function of a function `myFunc` might be called `myFunc'`. The gotcha here is that if the two names have the same type they can be mixed up when writing code. It is too easy to write the unquoted version when you mean the quoted one. That is a reason for redefining a local name when you want to perform some initial minor transformation on an input that does NOT alter its type. Of course redefining the same name can be unclear as well, so all depends on the context.
+
+### When to add a name (and type)
+
+* If you find yourself staring at an expression not sure what it means, or unable to work out why it won't type check, divide it into sub-expressions each with a suitable name that documents the operation. Where the type is not obvious ad a type.
+* Add a name (and type) for a folder function in List.fold if that helps it to be more readable.
+* Add a name breaking a long pipeline into steps.
+* Use the match parameter in a match expression to name the corresponding matched expression, when this is not obvious and the expression is not a single identifier.
+
+
