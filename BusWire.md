@@ -39,7 +39,11 @@ The current segment representation has a very large amount of redundant data. Re
 
 ### Performance
 
-BusWire works pretty well, but would benefit from being faster on very large schematics. The main requirement is fast execution of the view function when nothing has changed. Although there is no rendering the wireRenderProps of every single wire must be recreated from the model. Adjusting `WireRenderprops` and `Wire` datatypes might help with this. In addition anything else that gets redone every time the view function is called matters. Issie has easy-to-use instrumentation that allows the time of any function to be checked while using Issie.
+BusWire works pretty well, but would benefit from being faster on very large schematics. The main requirement is fast execution of the view function when nothing has changed. Although there is no rendering the wireRenderProps of every single wire must be recreated from the model. Adjusting `WireRenderProps` and `Wire` datatypes might help with this. In addition anything else that gets redone every time the view function is called matters. Issie has easy-to-use instrumentation that allows the time of any function to be checked while using Issie.
+
+### More flexible routing
+
+Wires should work with any orientation at either end. See the Symbol page for comments on this. If an optimal *relative position* data structure is used to represent segments it should be quite easy to incorporate rotation and reflection symmetries so that the code needed for the many different cases is much simpler.
 
 ### Wire jumps versus dots.
 
