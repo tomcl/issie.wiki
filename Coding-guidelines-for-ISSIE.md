@@ -143,10 +143,10 @@ The general rule in FP is that if you see much similar-looking code you probably
 
 ## When to use library functions
 
-* In common with OOP programming a lot of work can be avoided, and readability added, by using library functions. Mostly, these are List functions, with similar for Array, and slightly different ones for Map. Other functions such as regular expressions for String types are important for text manipulation. one important to remember function is `String.concat (sep:string) (collectionToConcatenate: string seq)` which concatenates lists of strings with a separator. This will work on Lists and Arrays (the Seq type fits all types that imply a sequence) and is very useful for debugging. Don't confuse it with `List.concat` which concatenates lists without a separator.
-* For example, many quite complex problems can be solved using `List.group or `List.groupBy`. `List.zip` and `List.unzip` make other list library functions easier to use. `List.mapi` is very useful in addition to `List.map`. `List.collect` can implement `map` and `filter` as well as more general things.
+* In common with OOP programming a lot of work can be avoided, and readability added, by using library functions. Typically, these are `List` functions, with exactly the same set for `Array`, making `List` -> `Array` transformation in data structures easy. `Map` shares some of these functions but is naturally different: items have keys as well as values. Other functions such as regular expressions for `String` types are important for text manipulation. One important to remember function is `String.concat (sep:string) (collectionToConcatenate: string seq)` which concatenates lists of strings with a separator. This will work on Lists and Arrays (the Seq type fits all types that imply a sequence) and is very useful for debugging. Don't confuse it with `List.concat` which concatenates lists without a separator.
+* For example, many quite complex problems can be solved using `List.group` or `List.groupBy`. `List.zip` and `List.unzip` make other list library functions easier to use. `List.mapi` is very useful in addition to `List.map`. `List.collect` can implement `map` and `filter` as well as more general things.
 * As with much in F# coding, library functions are also useful in OOP languages, and you will find them there as well. It is just that in F# they are more obviously useful. After using them in F# you will find yourself using them more in other languages.
-* To answer this question, use library functions as much as possible.
+* To answer this question: use library functions as much as possible.
 
 ## Where to put sub-functions
 
@@ -155,7 +155,7 @@ The general rule in FP is that if you see much similar-looking code you probably
   2. if it is large the function it is used in becomes difficult to read with header a long way away from body.
 * Sub-functions work best:
   * When they are short
-  * When they can use parameters of the outer function and so reduce the number of passed parameters in function calls
+  * When they use parameters of the outer function and so reduce the number of passed parameters in function calls
 * Global functions work best:
   * When used in more than one place
   * When the function is large
@@ -163,16 +163,16 @@ The general rule in FP is that if you see much similar-looking code you probably
 
 ## When not to use a subfunction if you can help it
 
-* When it calls another global function immediately, and does not do much else
+* When it calls another *global* function immediately, and does not do much else. (Contrast this with tail recursion subfunctions which are fine).
 * When the operation of the function it calls, and the operation of the outer function, cannot be obviously distinguished by different names
 
 In these cases you maybe want to replace the inner function call by code inside the outer function - which now incorporates the inner one. Sometimes a function is used when a pipeline would be better.  Sometimes the inner function is implemented as an anonymous function used in a pipeline in the outer function, etc.
 
 ## How to use function parameters
 
-* Group together associated items of data into records (or [anonymous records](https://docs.microsoft.com/en-us/dotnet/fsharp/language-reference/anonymous-records)) and pass them as a single parameter, where they are commonly all processed together.
+* Group together associated items of data into records (or [anonymous records](https://docs.microsoft.com/en-us/dotnet/fsharp/language-reference/anonymous-records)) and pass them as a single parameter when they are commonly all processed together.
 * Try not to have multiple parameters of the same type in complex functions: it is easy to get them mixed up
-* Name parameters well, but avoid very long names, unless the parameter meaning is obvious from the name and signature of the function. In that case much shorter names are fine.
+* Name parameters well unless the parameter meaning is obvious from the name and signature of the function. In that case much shorter names are fine. Avoid overly long names for function parameters: they are usually not necessary.
 
 ## How to return data from a function
 
