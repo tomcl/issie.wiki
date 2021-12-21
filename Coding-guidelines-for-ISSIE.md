@@ -6,10 +6,24 @@ These things noted here are mostly though not all common to OOP and FP - they ar
 
 You will find that most of the code in Issie is fairly good quality, some of it pretty bad. 50% of Issie code could be improved.
 
-# Datatypes
+Executive Summary
+
+1. [Types](#Types). Getting types right affects everything else. Use D.U.s, options to model data domain precisely. Use records, or anonymous records, to group data used together. Records (or anonymous version) are nearly always better than tuples if  meaningful field names are possible.
+2. [Names](#Names). Give thought to meaningful names, so that code documents a program as far as possible. Make name length proportionate to value: long names cost the reader in noise and difficulty reading expressions. If a name adds useful info use it, use pipes, anonymous functions where a name adds nothing.  Use `'` or explicit redefinition of same name for similar versions of a name. Use names to document and break up long expressions are functions. . Good naming is an art - somewhat subjective - but very important.
+3. [Functions](#Functions). 
+   * Choose functions boundaries carefully so that functions do a well-defined understandable thing, and can have a useful name. 
+   * Make Currying work: order arguments so that pipelines work on collections, normally the collection parameter is last; Put `static` configuration parameters first so that configured versions of functions can be easily used. 
+   * Beware too many functions - if a subfunction is called only once and does not divide up computation in a useful way it should be incorporated in the calling function
+   * Beware too few functions. Functions modularise code at large and small scale - dividing up expressions using functions that make sense improves code.
+   * Avoid replicated code. Think about how to turn replicated code into a function called multiple times, or a function mapped over a collection. Function parameters can encapsulate the bits that change between different copies of code.
+4. [Layout](#Layout). Use **vertical alignment** where that organised items. Match cases aligned after the `->`, pipelines aligned, function parameters in definition aligned (with types), function arguments in call aligned (when they are long expressions). Use IDE auto-format with care, it can sometimes add too much vertical alignment. Try it per function and undo with `Ctrl-Z` as needed. Use meaningful grouping of code into related sections with headers.
+5. [Documentation](#Documentation). Good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
 
 
-## Mutability
+# Types
+
+
+## Mutable types
 
 * Never use mutable data except locally when there are clear performance advantages and performance matters. 
 * Mutable data should be used in less than 5% of all code, when clearly needed, and may never be used.
@@ -199,7 +213,8 @@ Almost never. It is appropriate when a and b are always used together, e.g. x an
 In F# recursion is viewed as a policy of last resort. It is usually not needed, and can be replaced by library functions, folds, etc where the recursive part of the code is implemented internally (as iteration) in the library function. That is far clearer than writing a recursive function. Recursion wins when the problem is truly recursive, and may be needed when the function implemented can't be expressed as a fold or scan operation over a list. In Issie there are very few recursive functions. 
 
 * Tail recursion is equivalent to iteration. Think of it as a different syntax for the same thing. In F# tail recursion is preferable to iteration but there is not much in it.
-* Full recursion is more general than iteration and sometimes better (though slower) at solving complex problems. Full recursion that is linear and therefore deeply nested when applied to long lists should be avoided. F# has performance issues with more than 100K nested function calls because of the way its garbage collector works. it will also run out of stack. in practice this use case is not something you need to worry about - it is very rare.
+  * Non-FP programmers will often say that iteration is clearer than tail recursion. What you know is always easier! However, tail recursion is semantically more restricted and therefore easier to analyse than iteration. The various parts of the loop, initialisation, how things change, are bound together in a tail-recursive function slightly better than an iteration where initialisation can happen anywhere before the loop.
+* Full recursion is more general than iteration and sometimes better (though slower) at solving complex problems. Full recursion that is linear and therefore deeply nested when applied to long lists should be avoided. F# has performance issues with more than 100K nested non-tail function calls because of the way its garbage collector works. It will also run out of stack. In practice this use case is not something you need to worry about - it is very rare.
 * Don't be afraid to use recursion, but look for other methods, especially `List.fold` and `List.scan`, first.
 
 
