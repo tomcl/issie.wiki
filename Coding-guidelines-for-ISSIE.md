@@ -23,7 +23,10 @@ You will find that most of the code in Issie is fairly good quality, some of it 
 5. [Documentation](#Documentation). 
     * Use short XML comments (`///` above definition) on all top-level functions, types, field names etc
     * Otherwise good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
-6. [Performance](#Performance). Performance is complex and differs between .Net and Issie which uses Fable/Javascript. For Immutable update use Maps. For better performance prefer arrays over lists except when construction is incremental. Try to use `List.init`, `Array.init` instead of incremental construction.
+6. [Performance](#Performance). 
+    * Performance is complex and differs between .Net and Issie which uses Fable/Javascript. 
+    * For Immutable update use Maps. For better performance prefer arrays over lists except when construction is incremental. 
+    * Try to use `List.init`, `Array.init` instead of incremental construction.
 
 # Types
 
