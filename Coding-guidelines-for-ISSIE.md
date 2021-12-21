@@ -6,7 +6,7 @@ These things noted here are mostly though not all common to OOP and FP - they ar
 
 You will find that most of the code in Issie is fairly good quality, some of it pretty bad. 50% of Issie code could be improved.
 
-Executive Summary
+# Executive Summary
 
 1. [Types](#Types). Getting types right affects everything else. Use D.U.s, options to model data domain precisely. Use records, or anonymous records, to group data used together. Records (or anonymous version) are nearly always better than tuples if  meaningful field names are possible.
 2. [Names](#Names). Give thought to meaningful names, so that code documents a program as far as possible. Make name length proportionate to value: long names cost the reader in noise and difficulty reading expressions. If a name adds useful info use it, use pipes, anonymous functions where a name adds nothing.  Use `'` or explicit redefinition of same name for similar versions of a name. Use names to document and break up long expressions are functions. . Good naming is an art - somewhat subjective - but very important.
