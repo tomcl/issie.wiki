@@ -252,7 +252,7 @@ Avoiding side-effects must be a priority. Use lists and list functions, but not 
 * Never leave `match` expressions incomplete.
 * Prefer `match` or `Option.defaultValue` rather than `Option.get`, which will fail if the option is `None`.
 * Prefer `List.tryItem` etc, rather than `List.item` or equivalently `lst.[i]`. Indexing is very compact and convenient, but it can easily go wrong. Errors from out of range indices, or other *impure* code that can fail if given the wrong data are always more difficult to debug than if you had caught the failing case with a match statement and a documented `failwithf` that prints some data and explains the problem.
-* In some cases map indexing can be used without trouble, e.g. when the map is known to contain all the values that exist of a given type. This is quite common where a map is used as a collection to look up records from SHA ids. You must protect the map key type by wrapping it in a one-element D.U. (e.g. `ConnectionId, `ComponentId` in `common/commontypes`. This simple and harmless in terms of performance step catches a lot of errors in the type system and is absolutely critical to safer coding with maps.
+* In some cases map indexing can be used without trouble, e.g. when the map is known to contain all the values that exist of a given type. This is quite common where a map is used as a collection to look up records from SHA ids. You must protect the map key type by wrapping it in a one-element D.U. (e.g. `ConnectionId`, `ComponentId` in `common/commontypes`. This simple and harmless in terms of performance step catches a lot of errors in the type system and is absolutely critical to safer coding with maps.
 
 # Performance
 
