@@ -33,6 +33,10 @@ You will find that most of the code in Issie is fairly good quality, some of it 
     * Performance is complex and differs between .Net and Issie which uses Fable/Javascript. 
     * For Immutable update use Maps. For better performance prefer arrays over lists except when construction is incremental. 
     * Try to use `List.init`, `Array.init` instead of incremental construction.
+    * Tail-recursion is as fast as for or while loops
+    * `Array.iter` is slightly faster than for loops loops
+    * Full recursion is slower than loops.
+
 
 # Types
 
