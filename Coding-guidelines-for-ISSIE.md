@@ -17,8 +17,10 @@ Executive Summary
    * Beware too few functions. Functions modularise code at large and small scale - dividing up expressions using functions that make sense improves code.
    * Avoid replicated code. Think about how to turn replicated code into a function called multiple times, or a function mapped over a collection. Function parameters can encapsulate the bits that change between different copies of code.
 4. [Layout](#Layout). Use **vertical alignment** where that organised items. Match cases aligned after the `->`, pipelines aligned, function parameters in definition aligned (with types), function arguments in call aligned (when they are long expressions). Use IDE auto-format with care, it can sometimes add too much vertical alignment. Try it per function and undo with `Ctrl-Z` as needed. Use meaningful grouping of code into related sections with headers.
-5. [Documentation](#Documentation). Good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
-
+5. [Documentation](#Documentation). 
+  * Use short XML comments (`///` above definition) on all top-level functions, types, field names etc
+  * Otherwise good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
+6. [Performance](#Performance). Performance is complex and differs between .Net and Fable/Javascript. For Immutable update use Maps. For better performance prefer arrays over lists except when construction is incremental.
 
 # Types
 
@@ -151,7 +153,7 @@ Finally here is an interesting example where long names are just very difficult 
 * Add explicit types to the parameters of functions where this helps documentation. Use the *vertical form* of the function header to make this more readable.
 * Make function parameter names help to document the function where possible
 
-# Using Functions
+# Functions
 
 The general rule in FP is that if you see much similar-looking code you probably need a subfunction to implement the common bits with parameters for those bits that vary. Functions tend to be under-used by imperative programmers, and they make your life a lot easier. However functions can also be over-used. The typical case you get in much-modified code is where every time a new thing is added an extra function is layered on top of existing functions to add the new functionality. This leads to very unreadable code where you need to go through 4 or 5 function definitions to find out what a function actually does. The layers perform some adaptation which does not make sense except in the context of the original.
 
@@ -217,6 +219,17 @@ In F# recursion is viewed as a policy of last resort. It is usually not needed, 
 * Full recursion is more general than iteration and sometimes better (though slower) at solving complex problems. Full recursion that is linear and therefore deeply nested when applied to long lists should be avoided. F# has performance issues with more than 100K nested non-tail function calls because of the way its garbage collector works. It will also run out of stack. In practice this use case is not something you need to worry about - it is very rare.
 * Don't be afraid to use recursion, but look for other methods, especially `List.fold` and `List.scan`, first.
 
+# Layout
+
+* Extra lines have:
+   * a cost in making less of the program visible in one window.
+   * a benefit where vertical alignment conveys sematic information.
+* Good practice:
+   * start match cases on new lines so that the code after the `->` aligns vertically. This makes it much easier to read the `match`.
+   * similarly with if-then-else, align then and else parts vertically.
+   * consider using vertical alignment of parameters/arguments in function definitions/calls. This makes things much more readable and is especially helpful for functions that need types as well as names to better document parameters.
+   * use vertical alignment for record field
+* In all cases when constructs are very short it may be better to put them on one line.
 
 # Documentation
 
