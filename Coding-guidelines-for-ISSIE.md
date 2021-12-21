@@ -27,7 +27,8 @@ You will find that most of the code in Issie is fairly good quality, some of it 
       * function arguments in call aligned (when they are long expressions)
     * Use IDE auto-format with care, it can sometimes add too much vertical alignment. Try it per function and undo with `Ctrl-Z` as needed. Use meaningful grouping of code into related sections with headers.
 5. [Documentation](#Documentation). 
-    * Use short XML comments (`///` above definition) on all top-level functions, types, field names etc
+    * Use short XML comments (`///` above definition) on all top-level functions, types, most field names, etc
+    * Add documentation at top of each module to explain module purpose
     * Otherwise good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
 6. [Performance](#Performance). 
     * Performance is complex and differs between .Net and Issie which uses Fable/Javascript. 
