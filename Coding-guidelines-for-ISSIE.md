@@ -9,6 +9,9 @@ You will find that most of the code in Issie is fairly good quality, some of it 
 # Executive Summary
 
 1. [Types](#Types). Getting types right affects everything else. Use D.U.s, options to model data domain precisely. Use records, or anonymous records, to group data used together. Records (or anonymous version) are nearly always better than tuples if  meaningful field names are possible.
+    * All types, including record fields and D.U. cases, can be nested. Nested records and D.U.s must be defined using multiple definitions
+    * Recursive type definitions (with a D.U. case to break any infinite recursion) are allowed. No rec keyword is needed in type definition.
+    * Use `and` keyword instead of `type` or use a `rec` style module to allow mutual recursion in types
 2. [Names](#Names). Give thought to meaningful names, so that code documents a program as far as possible. Make name length proportionate to value: long names cost the reader in noise and difficulty reading expressions. If a name adds useful info use it, use pipes, anonymous functions where a name adds nothing.  Use `'` or explicit redefinition of same name for similar versions of a name. Use names to document and break up long expressions are functions. . Good naming is an art - somewhat subjective - but very important.
 3. [Functions](#Functions). 
    * Choose functions boundaries carefully so that functions do a well-defined understandable thing, and can have a useful name. 
