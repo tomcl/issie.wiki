@@ -37,18 +37,19 @@ You will find that most of the code in Issie is fairly good quality, some of it 
 * Use List
    * For convenience (it is normally easier than other datatypes).
    * Where head / tail extraction or matching is used
+   * Where lists are constructed incrementally using `::`
 * Use Array
    * Where non-sequential indexed access is needed
    * Where performance is important and sequential access is guaranteed and updates are infrequent. 
-   * Where operations are done using whole collection library functions. The code is identical list or Array, but arrays are a little faster.
-   * Arrays have immutable update time comparable with lists, but sequential access time twice as fast and non-sequential indexed access time very much faster.
+   * Where operations are done using whole collection library functions. The code is identical for `List` or `Array`, but arrays are faster.
+   * Arrays have immutable update time (create a whole new array) comparable with lists, but sequential access time twice as fast and non-sequential indexed access time very much faster.
 * Use Map
    * For any large collection where single item immutable updates are required. These are O(log n) versus O(n) for List or Array.
    * For any large collection where lookup (e.g. access from a unique SHA key) is required. This is O(log n) versus O(n) for List or Array.
 * Use Set
-   * When Set difference (-) is needed or where set operations and nothing else is needed. In practice Set is not very useful, because List operations are more flexible. note that Set union can by implemented by append followed by `List.distinct`.
+   * When Set difference (-) is needed or where set operations and nothing else is needed. In practice Set is not very useful, because Map operations are more flexible. Set, like Map, is O(n) - in fact Set implementation uses Map. Note that Set union can also by implemented on lists or arrays (O(n)) by `append` followed by `List.distinct`.
 
-In terms of ease of use default to List, change to Array if collections are large and library functions are used (this is no effort since List and Array are interchangeable). Use Maps for collections needing lookup, or large collections needing update.
+In terms of ease of use, where performance is irrelevant, default to `List`, change to `Array` if collections are large and library functions are used (this is no effort since List and Array are interchangeable). Use Maps for collections needing lookup, or large collections needing update.
 
 ## Records vs Tuples
 
@@ -75,13 +76,12 @@ type Shape =
 let rect = Rectangle(length = 1.3, width = 10.0)
 let circ = Circle (1.0)
 let prism = Prism(5., 2.0, height = 3.0)
-
 ```
 
-Gotchas:
+## Gotchas
 
-* A D.U. type containing a functions in any of its cases not comparable, and can't be used in a set or map key.
-* Where a common field of data occurs in all cases, think about refactoring the D.U. as a record containing a smaller D.U. and the common field. Otherwise accessing the common D.U. field cannot be done except with a match statement, which is extremely annoying. An access function can help solve this but is extra overhead.
+* A D.U. type containing a functions in **any** of its cases not comparable, and can't be used in a Set or a as a Map key.
+* Where a common field of data occurs in all D.U. cases, think about refactoring the D.U. as a record containing a smaller D.U. and the common field. Otherwise accessing the common D.U. field cannot be done except with a match statement, which is extremely annoying. An *access function* can help solve this but is extra overhead.
 * If you just want to package data a record is better than a D.U. since its fields can be read or written more easily.
 
 # Names
