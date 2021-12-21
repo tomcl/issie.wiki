@@ -18,8 +18,8 @@ Executive Summary
    * Avoid replicated code. Think about how to turn replicated code into a function called multiple times, or a function mapped over a collection. Function parameters can encapsulate the bits that change between different copies of code.
 4. [Layout](#Layout). Use **vertical alignment** where that organised items. Match cases aligned after the `->`, pipelines aligned, function parameters in definition aligned (with types), function arguments in call aligned (when they are long expressions). Use IDE auto-format with care, it can sometimes add too much vertical alignment. Try it per function and undo with `Ctrl-Z` as needed. Use meaningful grouping of code into related sections with headers.
 5. [Documentation](#Documentation). 
-  * Use short XML comments (`///` above definition) on all top-level functions, types, field names etc
-  * Otherwise good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
+    * Use short XML comments (`///` above definition) on all top-level functions, types, field names etc
+    * Otherwise good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
 6. [Performance](#Performance). Performance is complex and differs between .Net and Fable/Javascript. For Immutable update use Maps. For better performance prefer arrays over lists except when construction is incremental.
 
 # Types
