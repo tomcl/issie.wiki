@@ -12,7 +12,7 @@ You will find that most of the code in Issie is fairly good quality, some of it 
     * All types, including record fields and D.U. cases, can be nested. Nested records and D.U.s must be defined using multiple definitions
     * Recursive type definitions (with a D.U. case to break any infinite recursion) are allowed. No rec keyword is needed in type definition.
     * Use `and` keyword instead of `type` or use a `rec` style module to allow mutual recursion in types
-2. [Names](#Names). Give thought to meaningful names, so that code documents a program as far as possible. Make name length proportionate to value: long names cost the reader in noise and difficulty reading expressions. If a name adds useful info use it, use pipes, anonymous functions where a name adds nothing.  Use `'` or explicit redefinition of same name for similar versions of a name. Use names to document and break up long expressions are functions. . Good naming is an art - somewhat subjective - but very important.
+2. [Names](#Names). Give thought to meaningful names, so that code documents a program as far as possible. Make name length proportionate to value: long names cost the reader in noise and difficulty reading expressions. If a name adds useful info use it, use pipes, anonymous functions where a name adds nothing.  Use `'` or explicit redefinition of same name for similar versions of a name. Use names to document and break up long expressions are functions. Good naming is an art - somewhat subjective - but very important.
 3. [Functions](#Functions). 
    * Choose functions boundaries carefully so that functions do a well-defined understandable thing, and can have a useful name. 
    * Make Currying work: order arguments so that pipelines work on collections, normally the collection parameter is last; Put `static` configuration parameters first so that configured versions of functions can be easily used. 
@@ -23,7 +23,7 @@ You will find that most of the code in Issie is fairly good quality, some of it 
 5. [Documentation](#Documentation). 
     * Use short XML comments (`///` above definition) on all top-level functions, types, field names etc
     * Otherwise good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
-6. [Performance](#Performance). Performance is complex and differs between .Net and Fable/Javascript. For Immutable update use Maps. For better performance prefer arrays over lists except when construction is incremental.
+6. [Performance](#Performance). Performance is complex and differs between .Net and Issie which uses Fable/Javascript. For Immutable update use Maps. For better performance prefer arrays over lists except when construction is incremental. Try to use `List.init`, `Array.init` instead of incremental construction.
 
 # Types
 
