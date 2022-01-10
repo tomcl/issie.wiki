@@ -13,7 +13,7 @@ You will find that most of the code in Issie is fairly good quality, some of it 
     * Recursive type definitions (with a D.U. case to break any infinite recursion) are allowed. No rec keyword is needed in type definition.
     * Use `and` keyword instead of `type` or use a `rec` style module to allow mutual recursion in types
 2. [Names](#Names). Give thought to meaningful names, so that code documents a program as far as possible. Make name length proportionate to value: long names cost the reader in noise and difficulty reading expressions. If a name adds useful info use it, use pipes, anonymous functions where a name adds nothing.  Use `'` or explicit redefinition of same name for similar versions of a name. Use names to document and break up long expressions are functions. Good naming is an art - somewhat subjective - but very important.
-3.[Library functions][#when-to-use-library-functions]
+3. [Library functions](#when-to-use-library-functions)
    * Use them - don't reinvent wheel
    * Take care to use the simplest of `map`,`fold`, tail recursion to solve problems that would need a loop in imperative languages
 3. [Functions](#Functions). 
