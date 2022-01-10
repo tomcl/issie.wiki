@@ -181,6 +181,18 @@ The general rule in FP is that if you see much similar-looking code you probably
 * As with much in F# coding, library functions are also useful in OOP languages, and you will find them there as well. It is just that in F# they are more obviously useful. After using them in F# you will find yourself using them more in other languages.
 * To answer this question: use library functions as much as possible.
 
+
+### Using Fold versus Map versus tail recursion.
+
+On `List, `Array` or `Map` datatypes:
+
+* You can use the corresponding `fold` operation to perform sequential updates (iteration).
+  1. If possible, use `map`, or `sumBy` - which are much simpler - not fold
+  2. Use `fold` instead of tail recursion if there is natural sequential update one for each item in a collection
+  3. Use tail recursion for more general iteration whether the number of iterations is not defined by a list etc
+* In the above list of methods use the simplest (highest in list) construct that works naturally.
+* As always break this rule in exceptional cases, with justification. The reason for the rule is to make programs more simple and readable. If it does not do this, you can break it.
+
 ## Where to put sub-functions
 
 * A function used only in one place should theoretically be a subfunction of the function in which it is used. Two problems:
