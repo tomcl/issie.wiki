@@ -260,15 +260,16 @@ In F# recursion is viewed as a policy of last resort. It is usually not needed, 
 * Don't be afraid to use recursion, but look for other methods, especially `List.fold` and `List.scan`, first.
 
 # Pipelines
-    * Use pipelines a lot, they are usually more readable that local definitions
-    * Long pipelines can be difficult to debug because there is not visibility of intermediate values, you can insert `|> (fun p -> printfn $"{p}"; p)` anywhere to get this.
-    * Where pipelines are long and intermediate steps have names that help to chunk the transformation into understandable segments don't be afraid to
+
+* Use pipelines a lot, they are usually more readable that local definitions
+* Long pipelines can be difficult to debug because there is not visibility of intermediate values, you can insert `|> (fun p -> printfn $"{p}"; p)` anywhere to get this.
+* Where pipelines are long and intermediate steps have names that help to chunk the transformation into understandable segments don't be afraid to
 break up long pipelines with local definitions.
-    * Horizontal pipelines are useful if very short: `a |> Some`, `lst |> List.map (fun n -> n+1)`. Mostly, pipelines should be vertical.
-    * Use reverse pipe operator for bracket reduction sparingly and consistently. In Issie it is useful (and should be consistently used) with the `dispatch` function:
-        * `dispatch (some expression)` => `dispatch <| some expression`
+* Horizontal pipelines are useful if very short: `a |> Some`, `lst |> List.map (fun n -> n+1)`. Mostly, pipelines should be vertical.
+* Use reverse pipe operator for bracket reduction sparingly and consistently. In Issie it is useful (and should be consistently used) with the `dispatch` function:
+    * `dispatch (some expression)` => `dispatch <| some expression`
     * Never use `<|` with `|>` - the associativity is too confusing and usually wrong.
-    * Use `>>` to compose functions where this is readable, typically a pipeline with many functions applied to a list all using `List.map` would be simplified this way. 
+* Use `>>` to compose functions where this is readable, typically a pipeline with many functions applied to a list all using `List.map` would be simplified this way. 
 
 ```
 a
