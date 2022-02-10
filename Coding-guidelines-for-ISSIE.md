@@ -42,6 +42,7 @@ You will find that most of the code in Issie is fairly good quality, some of it 
     * Tail-recursion is as fast as `for` or `while` loops
     * `Array.iter` is slightly faster than `for` loops
     * Full recursion is slower than loops.
+    * Issie performance can be instrumented with the functions in `Common/timeHelpers.fs`. These allow you to see which messages cause long lags, and then to monitor performance of any part of the code to see where the lag comes from. The performance constraint is that the view + update functions should in all normal cases be < 20ms or so if possible to prevent noticeable lag. In practice fast performance is mostly needed for the Draw Block operations where fluid response to mouse movement (< 10ms) is important.
 
 
 # Types
@@ -292,7 +293,7 @@ Avoiding side-effects must be a priority. Use lists and list functions, but not 
 
 Issie needs performance from both the view & update functions. The simulation performance scales as n: the simulator is optimised and has no significant map lookups. Performance of the draw block normally scales between log n and n where n is the number of components. Map lookups for the (small number) of moving components and wires scale as log n. The react render properties (`WireRenderProps` or `RenderSymbolProps`) generation - which feeds the single symbol or wire view functions and must all be evaluated every view, scales as n, so it must be very fast. the actual vie functions for symbols and wires can be much slower since typically only a few of them have props that change and therefore need to be re-evaluated.
 
-Overall Issie performance is very complex. There is built-in instrumentation which can be switched on to print out real-time individual or average performance data for any segment of code: see `common/helpers.fs` and the update function for some examples of its use. Note also that having dev tools open noticeably slows the system, so shut them when making performance measurements. Careful instrumentation is required to understand the real performance bottlenecks.
+Overall Issie performance is very complex. There is built-in instrumentation which can be switched on to print out real-time individual or average performance data for any segment of code: see `common/timehelpers.fs` and the update function for some examples of its use. Note also that having dev tools open noticeably slows the system, so shut them when making performance measurements. Careful instrumentation is required to understand the real performance bottlenecks.
 
 The overall requirement is that most operations should not have noticeable lag and that move operations on the DrawBlock should seem fluid. In order to get much faster DrawBlock updates than Issie UI updates the DrawBlock mouse events are processed in an inner loop that does not re-evaluate the main Issie view function (this can be quite slow when the wave simulator is open).
 
