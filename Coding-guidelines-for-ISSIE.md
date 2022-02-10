@@ -262,6 +262,8 @@ In F# recursion is viewed as a policy of last resort. It is usually not needed, 
 # Pipelines
 
 * Use pipelines a lot, they are usually more readable that local definitions
+* Pipelines have one hidden advantage. By putting the data before e.g. `List.map` an anonymous function can be used without the need for explicit typing of its parameter:
+    * `myType |> List.map (fun mt -> ...) // the type of mt is inferred from myType, it would not be without the pipeline.`
 * Long pipelines can be difficult to debug because there is not visibility of intermediate values, you can insert `|> (fun p -> printfn $"{p}"; p)` anywhere to get this.
 * Where pipelines are long and intermediate steps have names that help to chunk the transformation into understandable segments don't be afraid to
 break up long pipelines with local definitions.
