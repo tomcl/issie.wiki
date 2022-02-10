@@ -24,6 +24,11 @@ You will find that most of the code in Issie is fairly good quality, some of it 
    * Beware too many functions - if a subfunction is called only once and does not divide up computation in a useful way it should be incorporated in the calling function
    * Beware too few functions. Functions modularise code at large and small scale - dividing up expressions using functions that make sense improves code.
    * Avoid replicated code. Think about how to turn replicated code into a function called multiple times, or a function mapped over a collection. Function parameters can encapsulate the bits that change between different copies of code.
+3. [Pipelines](#Pipelines)
+    * Use pipelines a lot, they are usually more readable that local definitions
+    * Long pipelines can be difficult to debug because there is not visibility of intermediate values, you can insert `|> (fun p -> printfn $"{p}"; p)` anywhere to get this.
+    * Where pipelines are long and intermediate steps have names that help to chunk the transformation into understandable segments don't be afraid to
+break up long pipelines with local definitions.
 4. [Layout](#Layout). 
     * Use **vertical alignment** where that organises items as well as to break long lines. 
       * `match` cases can be aligned after the `->`
@@ -253,6 +258,34 @@ In F# recursion is viewed as a policy of last resort. It is usually not needed, 
   * Non-FP programmers will often say that iteration is clearer than tail recursion. What you know is always easier! However, tail recursion is semantically more restricted and therefore easier to analyse than iteration. The various parts of the loop, initialisation, how things change, are bound together in a tail-recursive function slightly better than an iteration where initialisation can happen anywhere before the loop.
 * Full recursion is more general than iteration and sometimes better (though slower) at solving complex problems. Full recursion that is linear and therefore deeply nested when applied to long lists should be avoided. F# has performance issues with more than 100K nested non-tail function calls because of the way its garbage collector works. It will also run out of stack. In practice this use case is not something you need to worry about - it is very rare.
 * Don't be afraid to use recursion, but look for other methods, especially `List.fold` and `List.scan`, first.
+
+# Pipelines
+    * Use pipelines a lot, they are usually more readable that local definitions
+    * Long pipelines can be difficult to debug because there is not visibility of intermediate values, you can insert `|> (fun p -> printfn $"{p}"; p)` anywhere to get this.
+    * Where pipelines are long and intermediate steps have names that help to chunk the transformation into understandable segments don't be afraid to
+break up long pipelines with local definitions.
+    * Horizontal pipelines are useful if very short: `a |> Some`, `lst |> List.map (fun n -> n+1)`. Mostly, pipelines should be vertical.
+    * Use reverse pipe operator for bracket reduction sparingly and consistently. In Issie it is useful (and should be consistently used) with the `dispatch` function:
+        * `dispatch (some expression)` => `dispatch <| some expression`
+    * Never use `<|` with `|>` - the associativity is too confusing and usually wrong.
+    * Use `>>` to compose functions where this is readable, typically a pipeline with many functions applied to a list all using `List.map` would be simplified this way. 
+
+```
+a
+|> List.map f1
+|> List.map f2
+|< List.map f3
+
+=>
+
+a
+|> List.map (
+    f1 >>
+    f2 >>
+    f3)
+```
+
+If f1, f2 are short then `List.map (f1 >> f2)` works as well
 
 # Layout
 
