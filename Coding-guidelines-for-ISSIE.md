@@ -181,6 +181,16 @@ Finally here is an interesting example where long names are just very difficult 
 * Add explicit types to the parameters of functions where this helps documentation. Use the *vertical form* of the function header to make this more readable.
 * Make function parameter names help to document the function where possible
 
+## Unused Names (in pattern matches)
+
+```
+match x with
+| h :: _ -> 
+```
+
+
+A wild card `_` can always be used. If you want to document the unused name (useful) but want to ensure it is not used, you can use `_myName` which is semantically the same as `_` but helps readability - sometimes.
+
 # Functions
 
 The general rule in FP is that if you see much similar-looking code you probably need a subfunction to implement the common bits with parameters for those bits that vary. Functions tend to be under-used by imperative programmers, and they make your life a lot easier. However functions can also be over-used. The typical case you get in much-modified code is where every time a new thing is added an extra function is layered on top of existing functions to add the new functionality. This leads to very unreadable code where you need to go through 4 or 5 function definitions to find out what a function actually does. The layers perform some adaptation which does not make sense except in the context of the original.
