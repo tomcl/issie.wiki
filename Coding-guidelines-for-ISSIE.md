@@ -42,7 +42,7 @@ break up long pipelines with local definitions.
     * Otherwise good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
 6. [Miscellaneous](#Miscellaneous).
     * Never insert configuration/style values as literal constants. Define a constant value with a suitably explanatory name at the top of the relevant implementation file. Best practice is to use a submodule `Config` for all such definitions to keep them tidy. In some cases it may be appropriate to use static members of a type for such definitions.
-    * Use the Helper functions, especially those in EEExtensions and Helpers.
+    * Use the Helper functions, especially those in `Common.EEExtensions` and `Common.Helpers`.
 
 7. [Performance](#Performance). 
     * Performance is complex and differs between .Net and Issie which uses Fable/Javascript. 
@@ -346,9 +346,9 @@ Avoiding side-effects must be a priority. Use lists and list functions, but not 
 Literal constants that adjust styles, configuration, etc should be easily changeable and properly highlighted. This is standard programming good practice and just as important in Issie! It can be untidy (and difficult to find config values) to have isolated constant definitions, so best practice is:
     
 * Define a constant value with a suitably explanatory name at the top of the relevant implementation file. 
-* Put all such values in a submodule `Config`.
+* Put all such values in a submodule `Config`. See `Common.Helpers.JsonHelpers` for submodule example. The `[<AutOpen>]` is optional.
 * In some cases it may be appropriate to use static members of a type for such definitions, but this can make it more difficult to adjust them
-* The Config submodule can be opened if constants are used a lot, however using fully qualified names is helpful to highlight that this is a potentially adjustable parameter.
+* The Config submodule can be opened are even AutoOpened if constants are used a lot, however using fully qualified names is helpful to highlight that this is a potentially adjustable parameter.
 
 ## General-purpose Helper functions
 
