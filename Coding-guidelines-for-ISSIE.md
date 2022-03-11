@@ -343,19 +343,18 @@ Avoiding side-effects must be a priority. Use lists and list functions, but not 
 
 ## Literal constants
 
-Literal constants that adjust styles, configuration, etc should be easily changeable and properly highlighted. This is standard programming good practice and just as important in Issie! It can be untidy (and difficult to find config values) to have isolated constant definitions, so best practice is
+Literal constants that adjust styles, configuration, etc should be easily changeable and properly highlighted. This is standard programming good practice and just as important in Issie! It can be untidy (and difficult to find config values) to have isolated constant definitions, so best practice is:
     
-
-    * Define a constant value with a suitably explanatory name at the top of the relevant implementation file. 
-    * Put all such values in a submodule `Config`.
-    * In some cases it may be appropriate to use static members of a type for such definitions, but this can make it more difficult to adjust them
-    * The Config submodule can be opened if constants are used a lot, however using fully qualified names is helpful to highlight that this is a potentially adjustable parameter.
+* Define a constant value with a suitably explanatory name at the top of the relevant implementation file. 
+* Put all such values in a submodule `Config`.
+* In some cases it may be appropriate to use static members of a type for such definitions, but this can make it more difficult to adjust them
+* The Config submodule can be opened if constants are used a lot, however using fully qualified names is helpful to highlight that this is a potentially adjustable parameter.
 
 ## General-purpose Helper functions
 
-* Helpers contains some functions you often need when using maps. 
-* EEExtensions contains additions to various of the standard libraries
-* These should be updated, conflicts with functions added in later versions of F# removed, and all put into EExtensions
+* `Helpers` contains some functions you often need when using maps. 
+* `EEExtensions` contains additions to various of the standard libraries
+* These should be updated, conflicts with functions added in later versions of F# removed, and all put into `EEExtensions`
 
 # Performance
 
