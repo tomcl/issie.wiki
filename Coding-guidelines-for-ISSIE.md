@@ -40,7 +40,11 @@ break up long pipelines with local definitions.
     * Use short XML comments (`///` above definition) on all top-level functions, types, most field names, etc
     * Add documentation at top of each module to explain module purpose
     * Otherwise good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
-6. [Performance](#Performance). 
+6. [Miscellaneous](#Miscellaneous).
+    * Never insert configuration/style values as literal constants. Define a constant value with a suitably explanatory name at the top of the relevant implementation file. Best practice is to use a submodule `Config` for all such definitions to keep them tidy. In some cases it may be appropriate to use static members of a type for such definitions.
+    * Use the Helper functions, especially those in EEExtensions and Helpers.
+
+7. [Performance](#Performance). 
     * Performance is complex and differs between .Net and Issie which uses Fable/Javascript. 
     * For Immutable update use Maps. For better performance prefer large arrays over large lists except when construction is incremental. 
     * Try to use `List.init`, `Array.init` instead of incremental construction.
@@ -334,6 +338,24 @@ Avoiding side-effects must be a priority. Use lists and list functions, but not 
 * Prefer `match` or `Option.defaultValue` rather than `Option.get`, which will fail if the option is `None`.
 * Prefer `List.tryItem` etc, rather than `List.item` or equivalently `lst.[i]`. Indexing is very compact and convenient, but it can easily go wrong. Errors from out of range indices, or other *impure* code that can fail if given the wrong data are always more difficult to debug than if you had caught the failing case with a match statement and a documented `failwithf` that prints some data and explains the problem.
 * In some cases map indexing can be used without trouble, e.g. when the map is known to contain all the values that exist of a given type. This is quite common where a map is used as a collection to look up records from SHA ids. You must protect the map key type by wrapping it in a one-element D.U. (e.g. `ConnectionId`, `ComponentId` in `common/commontypes`. This simple and harmless in terms of performance step catches a lot of errors in the type system and is absolutely critical to safer coding with maps.
+
+# Miscellaneous
+
+## Literal constants
+
+Literal constants that adjust styles, configuration, etc should be easily changeable and properly highlighted. This is standard programming good practice and just as important in Issie! It can be untidy (and difficult to find config values) to have isolated constant definitions, so best practice is
+    
+
+    * Define a constant value with a suitably explanatory name at the top of the relevant implementation file. 
+    * Put all such values in a submodule `Config`.
+    * In some cases it may be appropriate to use static members of a type for such definitions, but this can make it more difficult to adjust them
+    * The Config submodule can be opened if constants are used a lot, however using fully qualified names is helpful to highlight that this is a potentially adjustable parameter.
+
+## General-purpose Helper functions
+
+* Helpers contains some functions you often need when using maps. 
+* EEExtensions contains additions to various of the standard libraries
+* These should be updated, conflicts with functions added in later versions of F# removed, and all put into EExtensions
 
 # Performance
 
