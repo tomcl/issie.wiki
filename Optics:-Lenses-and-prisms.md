@@ -117,11 +117,13 @@ This example is the one Optics work best for , get and set are not so unpleasant
 
 ### Standard Optics names
 
+The names of lenses are normally defined right after the type definition they refer to. See `DrawModelType.fs` for examples.
+
 * Lens for field `MyField`: `myField_`
 * Lens for subfield `FieldB` of field `FieldA`: 
 * `fieldB_fieldA_` is equivalent to `(fieldA_ >-> fieldB_)`
 
-In draw block the Symbol and BusWire Model fields are accessed by field names from any block (different accessors in each case).
+In draw block the `Symbol` and `BusWire` `Model` fields are accessed by field names from any block (different accessors in each case).
 
 Thus the lens to access `Symbols` field of `SymbolT.Model` from the current module `Model` record is defined as 
 
@@ -131,3 +133,11 @@ Thus the lens to access `Symbols` field of `SymbolT.Model` from the current modu
 
 This is a very special case where there is no ambiguity.
 
+### Advanced Optics
+
+* Having mastered lenses for field access, note that lenses for looking up elements in Maps are also available. See `DrawModelType` for examples.
+* Note also prisms - which access fields of record type options. Don't confuse this with fields which are option types in records: Lenses work fine for that!
+
+#### Convention in Issie. 
+
+We define specific "can fail" `Map` lookup lenses for access to individual values of the Model maps which are accessed via ID keys and therefore should never fail. In this case we still use a `failwithf` to explicitly tag a failure with a message - but expect this to be impossible to happen. See the example of `symbolOf_` in `DrawModelType`. We use, as a convention, a singular version of the map name followed by suffix `Of` to indicate `Map` lookup.
