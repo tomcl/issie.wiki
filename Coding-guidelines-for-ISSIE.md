@@ -128,18 +128,18 @@ Of course names help document a program, and for this purpose cryptic names are 
 
 Equally, less obvious, long names can be bad.
 
-```
+```fsharp
 let segmentIntersectionCoordinatesWithAllOtherSegments 
    (wModel : Model) 
    (segmentIn : Segment) 
       : list<ConnectionId * SegmentId * ConnectionId * SegmentId * XYPos>
 ```
 
-Here is a long function name that will make any expression it is part of difficult to read. As an exercise, how would you shorten this name without removing any of its information? In addition `segmentIn` is a bad name. It is medium length, but contains no useful information. `segment` is obvious from the type. `In` means nothing given we know this is the function input segment. See later, the long result tuple is also bad, you could fix this with a record or more likely an anonymous record. You might also structure the tuple as two 2-tuples, depending on how the parts of it relate to eachother.
+Here is a long function name that will make any expression it is part of difficult to read. As an exercise, how would you shorten this name without removing any of its information? In addition `segmentIn` is a bad name. It is medium length, but contains no useful information. `segment` is obvious from the type. `In` means nothing given we know this is the function input segment. See later, the long result tuple is also bad, you could fix this with a record or more likely an anonymous record. You might also structure the tuple as two 2-tuples, depending on how the parts of it relate to each other.
 
 Another example where long names are confusing:
 
-```
+```fsharp
 let rec listOfSegmentIntersectionsHelperFunction 
     (wModel : Model) 
     (listOfSegIntersection : list<ConnectionId * SegmentId * ConnectionId * SegmentId * XYPos>) : Model =
@@ -150,7 +150,7 @@ This is the inner tail recursive function of an outer function, so `Helper` is n
 
 Finally here is an interesting example where long names are just very difficult to read in expressions in spite of being very clear individually. The problem is they are too long, and to work out which name we have it is necessary to read it all and put it together. Note the vertically written function arguments of `Map.containsKey` - they are too long to write horizontally!
 
-```
+```fsharp
             let listOfVerticalSegmentsInOtherWiresToBeResetted =
                 ([], listOfHorizontalSegmentsOfCurrentWire)
                 ||> List.fold
@@ -187,7 +187,7 @@ Finally here is an interesting example where long names are just very difficult 
 
 ## Unused Names (in pattern matches)
 
-```
+```fsharp
 match x with
 | h :: _ -> 
 ```
@@ -277,7 +277,7 @@ In F# recursion is viewed as a policy of last resort. It is usually not needed, 
 
 * Use pipelines a lot, they are usually more readable that local definitions
 * Pipelines have one hidden advantage. By putting the data before e.g. `List.map` an anonymous function can be used without the need for explicit typing of its parameter:
-    * `myType |> List.map (fun mt -> ...) // the type of mt is inferred from myType, it would not be without the pipeline.`
+    * `myType |> List.map (fun mt -> ...) // the type of `mt` is inferred from `myType`, it would not be without the pipeline.`
 * Long pipelines can be difficult to debug because there is not visibility of intermediate values, you can insert `|> (fun p -> printfn $"{p}"; p)` anywhere to get this.
 * Where pipelines are long and intermediate steps have names that help to chunk the transformation into understandable segments don't be afraid to
 break up long pipelines with local definitions.
@@ -287,7 +287,7 @@ break up long pipelines with local definitions.
     * Never use `<|` with `|>` - the associativity is too confusing and usually wrong.
 * Use `>>` to compose functions where this is readable, typically a pipeline with many functions applied to a list all using `List.map` would be simplified this way. 
 
-```
+```fsharp
 a
 |> List.map f1
 |> List.map f2
@@ -302,7 +302,7 @@ a
     f3)
 ```
 
-If f1, f2 are short then `List.map (f1 >> f2)` works as well
+If `f1`, `f2` are short then `List.map (f1 >> f2)` works as well
 
 # Layout
 
