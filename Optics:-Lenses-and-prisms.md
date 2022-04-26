@@ -6,6 +6,8 @@ Currently minimal use is made of Optics, see `Symbol.selectSymbols` for an examp
 
 Expect much more use in the future.
 
+The following introduction is an expanded Tutorial on basic Lens use and some notes on Issie conventions which should be followed.
+
 ## Issie's Introduction to Optics
 
 Optics are an alternative (functional) way to access and update fields of records. F# has built-in update syntax which breaks down when updating nested records. Optics are about the same as F# built-in for single-level field access, and work better for deeply nested fields.
@@ -15,7 +17,7 @@ The key to using optics properly is to make the **Lenses** that combine field ge
 Here is an example:
 
 ```fsharp
-open Optics
+open Optics // top-level modules containing Optics library. Should be opened whenever lenses are used.
 
 
 type Appearance = {
@@ -39,6 +41,7 @@ There are three operations on fields of a record we can now do the standard F# w
 
 
 ```fsharp
+open Optics
 let thing: Thing = ...
 let newPos = 2.4
 let changeP (pos:float) = float + 1.
@@ -61,6 +64,8 @@ From which we see that for single field access Optics are slightly simpler for `
 The *noise* coming from the Optic functions can be reduced by using operators:
 
 ```fsharp
+open Optics
+open Operators // for the operators
 Optic.get = ^.
 Optic.set = ^=
 Optic.map = ^%
@@ -83,7 +88,8 @@ Alternatively, the `Optic` submodule can be opened:
 
 ```fsharp
 open Optics
-open Optic
+open Optic // for get,set,map without qualifier
+
 // getting the value of a field
 let pos =  get pos_ thing // using Optics
 
@@ -103,7 +109,7 @@ Optics start to make a lot of sense when operations on nested records are needed
 
 ```fsharp
 open Optics
-open Operators
+open Operators // for >->
 
 let thing' = 
    thingGenerator()
