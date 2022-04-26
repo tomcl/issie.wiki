@@ -8,9 +8,9 @@ Expect much more use in the future.
 
 ## Issie's Introduction to Optics
 
-Optics are an alternative (functional) way to access and update fields of records. F# has built-in update syntax which breaks down when updating nested records. Optics are about the same as F# built-in for single-level filed access, and work better for deeply nested fields.
+Optics are an alternative (functional) way to access and update fields of records. F# has built-in update syntax which breaks down when updating nested records. Optics are about the same as F# built-in for single-level field access, and work better for deeply nested fields.
 
-The key to using optics properly is to make the **Lenses** that combine field get and (immutable) update functions with 100% standard names (derived from the filed names).
+The key to using optics properly is to make the **Lenses** that combine field get and (immutable) update functions with 100% standard names (derived from the field names).
 
 Here is an example:
 
