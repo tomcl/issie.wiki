@@ -5,3 +5,95 @@ For an (easy) read that motivates Optics see [this blog post](https://medium.com
 Currently minimal use is made of Optics, see `Symbol.selectSymbols` for an example of this - using standard naming `name_` is the name of a lens to access record field `Name`. The `Lens` definitions are in `DrawModeType` - after the relevant record types.
 
 Expect much more use in the future.
+
+## Issie's Introduction to Optics
+
+Optics are an alternative (functional) way to access and update fields of records. F# has built-in update syntax which breaks down when updating nested records. Optics are about the same as F# built-in for single-level filed access, and work better for deeply nested fields.
+
+The key to using optics properly is to make the **Lenses** that combine field get and (immutable) update functions with 100% standard names (derived from the filed names).
+
+Here is an example:
+
+```fsharp
+open Optics
+
+
+type Appearance = {
+   Color: Color
+   Opacity: float
+}
+
+let color_ = Lens.create (fun a -> a.Color) (fun c a -> {a with Color = c}
+let opacity = Lens.create (fun a -> a.Opacity) (fun o a -> { a with Opacity = o}
+
+type Thing = {
+   Appearance: Appearance
+   Pos: float
+}
+
+let appearance_ = Lens.create (fun t -> t.Appearance) (fun a t -> {t with Appearance = a}
+let pos_ = Lens.create (fun t -> t.Pos) (fun p t -> { t with Pos = t}
+```
+
+There are three operations on fields of a record we can now do the standard F# way, or using optics:
+
+
+```fsharp
+let thing: Thing = ...
+let newPos = 2.4
+let changeP (pos:float) = float + 1.
+
+// getting the value of a field
+let thingPos = Thing.Pos // standard way
+let pos = Optic.get pos_ thing // using Optics
+
+// setting the value of a field
+let thing' = {thing with Pos = newPos} // standard way
+let thing' = Optic.set pos_ newPos thing // using Optics
+
+// mapping a function over  a field 
+let thing' = {thing with Pos = changeP thing.Pos} // standard way
+let thing' = Optic.map pos_ changeP thing // using Optics
+```
+
+From which we see that for single field access Optics are slightly simpler for `map`, about the same for `update`, and more noisy for `get`.
+
+The *noise* coming from the Optic functions can be reduced by using operators:
+
+```fsharp
+Optic.get = ^.
+Optic.set = ^=
+Optic.map = ^%
+
+// getting the value of a field
+let pos =  pos_ ^. thing // using Optics
+
+// setting the value of a field
+let thing' = (pos_ ^= newPos) thing // using Optics
+
+// mapping a function over  a field 
+
+let thing' = (pos_ ^% changeP) thing // using Optics
+```
+
+If Optics are used everywhere and all maintainers trained this is possibly a good idea, the operators are easy to remember. Against this, for those not familiar with them, they are completely opaque.
+
+Alternatively, the `Optic` submodule can be opened:
+
+```fsharp
+open Optics
+open Optic
+// getting the value of a field
+let pos =  get pos_ thing // using Optics
+
+// setting the value of a field
+let thing' = set pos_ newPos thing // using Optics
+
+// mapping a function over  a field 
+
+let thing' = map pos_ changeP thing // using Optics
+```
+
+My preference is **not** to use the operators, and to open `Optic` if appropriate.
+
+
