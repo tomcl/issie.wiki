@@ -44,7 +44,7 @@ There are three operations on fields of a record we can now do the standard F# w
 open Optics
 let thing: Thing = ...
 let newPos = 2.4
-let changeP (pos:float) = float + 1.
+let changeP (pos:float) = pos + 1.
 
 // getting the value of a field
 let thingPos = Thing.Pos // standard way
