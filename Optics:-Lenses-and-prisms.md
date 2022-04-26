@@ -98,17 +98,36 @@ My preference is **not** to use the operators, and to open `Optic` if appropriat
 
 ### Why use Optics?
 
-Optics start to make a lot of sense when operations on nested records are needed, and also when operations are pipelined:
+Optics start to make a lot of sense when operations on nested records are needed, or when operations are pipelined:
 
-```
+```fsharp
+open Optics
+open Operators
+
 let thing' = 
    thingGenerator()
    |> (fun thing -> {thing with Appearance = {thing.Appearance with Color = changeC thing.Appearance.Color}}) // standard way
 
 let thing' = 
    thingGenerator()
-   |> Optic.map (appearance_ >> color_) changeC
+   |> Optic.map (appearance_ >-> color_) changeC
 ```
 
-this example is the one Optics work best for , get and set are not so unpleasant done the standard way.
+This example is the one Optics work best for , get and set are not so unpleasant done the standard way, but still less noisy using Optics when in a pipeline as here.
+
+### Standard Optics names
+
+* Lens for field `MyField`: `myField_`
+* Lens for subfield `FieldB` of field `FieldA`: 
+* `fieldB_fieldA_` is equivalent to `(fieldA_ >-> fieldB_)`
+
+In draw block the Symbol and BusWire Model fields are accessed by field names from any block (different accessors in each case).
+
+Thus the lens to access `Symbols` field of `SymbolT.Model` from the current module `Model` record is defined as 
+
+* `symbols_` (in Symbol)
+* `wire >-> symbols` (in BusWire)
+* `(wire_ >-> symbol_ >-> symbols_)` (in Sheet)
+
+This is a very special case where there is no ambiguity.
 
