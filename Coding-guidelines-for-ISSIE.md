@@ -357,6 +357,12 @@ Literal constants that adjust styles, configuration, etc should be easily change
 * `EEExtensions` contains additions to various of the standard libraries
 * These should be updated, conflicts with functions added in later versions of F# removed, and all put into `EEExtensions`
 
+## Optics
+
+Use the Optics library in `Common/Optics.fs` for lenses and prisms to make record, map access and update easier. Read the Optics Wiki [page](https://github.com/tomcl/issie/wiki/Optics:-Lenses-and-prisms) for an introduction, and for Issie conventions. It is **very important** to follow naming conventions precisely when using optics, so that any specific optic function name can be determined from context.
+
+
+
 # Performance
 
 Issie needs performance from both the view & update functions. The simulation performance scales as n: the simulator is optimised and has no significant map lookups. Performance of the draw block normally scales between log n and n where n is the number of components. Map lookups for the (small number) of moving components and wires scale as log n. The react render properties (`WireRenderProps` or `RenderSymbolProps`) generation - which feeds the single symbol or wire view functions and must all be evaluated every view, scales as n, so it must be very fast. the actual vie functions for symbols and wires can be much slower since typically only a few of them have props that change and therefore need to be re-evaluated.
