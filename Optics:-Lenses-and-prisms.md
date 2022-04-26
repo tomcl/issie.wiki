@@ -76,7 +76,8 @@ let thing' = (pos_ ^= newPos) thing // using Optics
 let thing' = (pos_ ^% changeP) thing // using Optics
 ```
 
-If Optics are used everywhere and all maintainers trained this is possibly a good idea, the operators are easy to remember. Against this, for those not familiar with them, they are completely opaque.
+If Optics are used everywhere and all maintainers trained this is possibly a good idea, the operators 
+are easy to remember. Against this, for those not familiar with them, they are completely opaque.
 
 Alternatively, the `Optic` submodule can be opened:
 
@@ -106,14 +107,15 @@ open Operators
 
 let thing' = 
    thingGenerator()
-   |> (fun thing -> {thing with Appearance = {thing.Appearance with Color = changeC thing.Appearance.Color}}) // standard way
+   |> (fun thing -> 
+        {thing with Appearance = {thing.Appearance with Color = changeC thing.Appearance.Color}}) // standard way
 
 let thing' = 
    thingGenerator()
    |> Optic.map (appearance_ >-> color_) changeC
 ```
 
-This example is the one Optics work best for , get and set are not so unpleasant done the standard way, but still less noisy using Optics when in a pipeline as here.
+This example is the one Optics work best for , `get` and `set` are not so unpleasant done the standard way, but still less noisy using Optics when in a pipeline as here.
 
 ### Standard Optics names
 
@@ -140,4 +142,4 @@ This is a very special case where there is no ambiguity.
 
 #### Convention in Issie. 
 
-We define specific "can fail" `Map` lookup lenses for access to individual values of the Model maps which are accessed via ID keys and therefore should never fail. In this case we still use a `failwithf` to explicitly tag a failure with a message - but expect this to be impossible to happen. See the example of `symbolOf_` in `DrawModelType`. We use, as a convention, a singular version of the map name followed by suffix `Of` to indicate `Map` lookup.
+We define specific *can in theory fail* `Map` lookup lenses for access to individual values of the Model maps which are accessed via ID keys and therefore *should never fail*. In this case we still use a `failwithf` to explicitly tag a failure with a `"What?..."` error message - but expect this to be impossible to happen. See the example of `symbolOf_` in `DrawModelType`. We use, as a convention, a singular version of the map name followed by suffix `Of` to indicate `Map` lookup.
