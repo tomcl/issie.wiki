@@ -96,4 +96,19 @@ let thing' = map pos_ changeP thing // using Optics
 
 My preference is **not** to use the operators, and to open `Optic` if appropriate.
 
+### Why use Optics?
+
+Optics start to make a lot of sense when operations on nested records are needed, and also when operations are pipelined:
+
+```
+let thing' = 
+   thingGenerator()
+   |> (fun thing -> {thing with Appearance = {thing.Appearance with Color = changeC thing.Appearance.Color}}) // standard way
+
+let thing' = 
+   thingGenerator()
+   |> Optic.map (appearance_ >> color_) changeC
+```
+
+this example is the one Optics work best for , get and set are not so unpleasant done the standard way.
 
