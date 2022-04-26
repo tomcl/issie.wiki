@@ -99,7 +99,7 @@ These are a key datatype and tend to be under-used.
 * Use them whenever you have alternate data cases and `Option` or `Result` do not nicely fit.
 * Use D.U. tags to name different items of data in a D.U. case tuple. That is not as good as a record, because you cannot match on it, but it can make construction much better documented and adds no overhead. Compared with this turning a case into a record to get filed names would be very unpleasant!
 
-```
+```fsharp
 type Shape =
     | Rectangle of width : float * length : float
     | Circle of radius : float
