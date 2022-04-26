@@ -43,6 +43,7 @@ break up long pipelines with local definitions.
 6. [Miscellaneous](#Miscellaneous).
     * Never insert configuration/style values as literal constants. Define a constant value with a suitably explanatory name at the top of the relevant implementation file. Best practice is to use a submodule `Config` for all such definitions to keep them tidy. In some cases it may be appropriate to use static members of a type for such definitions.
     * Use the Helper functions, especially those in `Common.EEExtensions` and `Common.Helpers`.
+    * Use *Optics* whenever two-level field access is needed, and optionally for single-level: use them for common Map access as well. See the Optics [page](https://github.com/tomcl/issie/wiki/Optics:-Lenses-and-prisms)
 
 7. [Performance](#Performance). 
     * Performance is complex and differs between .Net and Issie which uses Fable/Javascript. 
