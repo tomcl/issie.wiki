@@ -32,3 +32,15 @@ Related info:
     * `UpdateScreenScrollPos` - message that updates `ScreenScrollPos` field and the HTML scroll position
     * `writeCanvasScroll` - function that writes the HTML scroll position
     * `UpdateScrollPosFromCanvas` - message that updsates `Sheet.model.ScreenScrollPos` from the current HTML scroll position. This is called by the `OnScroll` callback.
+
+## Snapping
+
+Symbol and Wire **snapping** to preferred poistions drawing segment or symbol drag is implemented in a uniform way via `Snap2DSegment` and `Sheet:snap2DSymbol`. These use `Sheet.model.SnapSegments` and `Sheet.model.SnapSymbols`.
+
+The basic idea is that:
+
+* At the start of a drag operation, based on current circuit and what is dragged, a set of snap positions are precomputed and stored. 
+* During the drag, if the dragged thing position hits a precalculated set of limits around the snap position then the object snaps to the snap position and stays there until the drag position it would have been in without snapping exits the limits. 
+* Limits and snap positions apply in X and Y directions, independently.
+* Snap positions close to the mouse position are highlighted as dotted horizontal or vertical red lines.
+* 
