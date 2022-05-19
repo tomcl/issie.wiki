@@ -43,4 +43,3 @@ The basic idea is that:
 * During the drag, if the dragged thing position hits a precalculated set of limits around the snap position then the object snaps to the snap position and stays there until the drag position it would have been in without snapping exits the limits. 
 * Limits and snap positions apply in X and Y directions, independently.
 * Snap positions close to the mouse position are highlighted as dotted horizontal or vertical red lines.
-* 
