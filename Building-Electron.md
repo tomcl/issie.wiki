@@ -26,3 +26,7 @@ How does it work? How is it configured? Issie re source maps and reload times. O
 ## Development Environment
 
 Dev tools. Source maps and how to use. DOM explorer and how to use
+
+## NPM
+
+How package.json works. npm commands to used to change and update modules. security issues and how to deal with them.
