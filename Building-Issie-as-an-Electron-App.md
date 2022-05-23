@@ -27,6 +27,12 @@ How does it work? How is it configured? Issie re source maps and reload times. O
 
 Dev tools. Source maps and how to use. DOM explorer and how to use
 
+### Setup Notes on Windows
+
+### Setup Notes on Linux
+
+### Setup Notes on Macos
+
 ## NPM
 
-How package.json works. npm commands to used to change and update modules. security issues and how to deal with them.
+How `package.json` works. npm commands to used to change and update modules. Security issues and how to deal with them.
