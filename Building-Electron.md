@@ -6,7 +6,7 @@
     * Production: the javascript files and other assets are packaged with a Chromium browser and published as a zippable directory with a top-level executable file that runs the Electron app.
     * Production (and development) build should run cross-platform, on all of win64, macos, linux. In theory mac M1 (arm64) is also build target although since M1 macs can run old macos apps this is not a requirement.
 3. The build takes javascript files defining two separate processes (man and renderer) and bundles them to make single javascript files (`main.js, renderer.js`. These processes are similar to, and built in the same way, as a node back-end (`main.fs`) or front-end (`renderer.fs`) processes.
-4. The initial install for the build involves a script that downloads and installs 3 distinct set of items:
+4. The initial install for the build has as prerequisites .Net 6 and Node 16, and involves a script that downloads and installs 3 distinct set of items:
     * dotnet build tools installed using dotnet (`./dotnet-tools.json`)
     * dotnet packages installed using `paket`  (`./paket.dependencies`)
     * Node packages installed using `npm` (`package.json`)
