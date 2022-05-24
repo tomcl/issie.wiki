@@ -12,7 +12,8 @@ Custom components are implemented with a datatype:
 
 ```
     /// Name identifies the LoadedComponent used.
-    /// The labels define legends on symbol designating inputs or outputs: and are the names of the Input or Output components of the CC sheet.
+    /// The labels define legends on symbol designating inputs or outputs: 
+    /// and are the names of the Input or Output components of the CC sheet.
     /// Label strings are unique per CustomComponent.
     /// Label position in list determines inputPortNumber or outputPortNumber of label.
     /// Multiple CustomComponent instances are differentiated by Component data.
@@ -33,7 +34,8 @@ Issie designs consist of a `Project`:
 ```
     /// Type for an open project which represents a complete design.
     /// ProjectPath is directory containing project files.
-    /// OpenFileName is name of file from which current schematic sheet is loaded/saved, without extension or path
+    /// OpenFileName is name of file from which current schematic sheet 
+    /// is loaded/saved, without extension or path
     /// LoadedComponents contains the list of schematic sheets, each as a component, one per sheet.
     type Project = {
         /// directory which contains the project files
