@@ -103,7 +103,7 @@ let thing' = map pos_ changeP thing // using Optics
 
 My preference is **not** to use the operators, nor to open `Optic`, as shown in the example below. This makes the use of Optics very transparent at the expense of some repetitive noise.
 
-#### Issie example use of optics
+### Issie example use of optics
 
 Lenses defined in `DrawBlock/DrawModelType.fs`:
 
@@ -180,7 +180,7 @@ let ensureCanvasExtendsBeyondScreen model : Model =
                                                                 // map over field of subrecord
 ```
 
-### Why use Optics?
+## Why use Optics?
 
 Optics start to make a lot of sense when operations on nested records are needed, or when operations are pipelined:
 
@@ -218,14 +218,14 @@ Thus the lens to access `Symbols` field of `SymbolT.Model` from the current modu
 
 This is a very special case where there is no ambiguity.
 
-### Advanced Optics
+## Advanced Optics
 
 * Having mastered lenses for field access, note that lenses for looking up elements in Maps are also available. See `DrawModelType` for examples.
 * Note also prisms - which access fields of record type options. Don't confuse this with fields which are option types in records: Lenses work fine for that!
 
 We define specific *can in theory fail* `Map` lookup lenses for access to individual values of the Model maps which are accessed via ID keys and therefore *should never fail*. In this case we still use a `failwithf` to explicitly tag a failure with a `"What?..."` error message - but expect this to be impossible to happen. See the example of `symbolOf_` in `DrawModelType`. We use, as a convention, a singular version of the map name followed by suffix `Of` to indicate `Map` lookup.
 
-### Strict Lens Naming Conventions in Issie
+## Strict Lens Naming Conventions in Issie
 
 * `field_` Lens to access field `Field`.
 * `fieldA_fieldB_` Two-level lens. Same as `(fieldA >-> fieldB)`. Maybe this is never worth defining?
