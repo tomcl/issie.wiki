@@ -176,7 +176,8 @@ let ensureCanvasExtendsBeyondScreen model : Model =
         |> Optic.map screenScrollPos_ posScreenDelta
         |> Optic.map lastMousePos_ posDelta
         |> Optic.map lastMousePosForSnap_ posDelta
-        |> Optic.map (scrollingLastMousePos_ >-> pos_) posDelta // note two lenses combined to map over field of subrecord
+        |> Optic.map (scrollingLastMousePos_ >-> pos_) posDelta // note two lenses combined to 
+                                                                // map over field of subrecord
 ```
 
 ### Why use Optics?
