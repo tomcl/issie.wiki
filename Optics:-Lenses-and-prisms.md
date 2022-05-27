@@ -200,6 +200,17 @@ let thing' =
 
 This example is the one Optics work best for , `get` and `set` are not so unpleasant done the standard way, but still less noisy using Optics when in a pipeline as here.
 
+
+
+## Advanced Optics
+
+* Having mastered lenses for field access, note that lenses for looking up elements in Maps are also available. See `DrawModelType` for examples.
+* Note also prisms - which access fields of record type options. Don't confuse this with fields which are option types in records: Lenses work fine for that!
+
+We define specific *can in theory fail* `Map` lookup lenses for access to individual values of the Model maps which are accessed via ID keys and therefore *should never fail*. In this case we still use a `failwithf` to explicitly tag a failure with a `"What?..."` error message - but expect this to be impossible to happen. See the example of `symbolOf_` in `DrawModelType`. We use, as a convention, a singular version of the map name followed by suffix `Of` to indicate `Map` lookup.
+
+## Strict Lens Naming Conventions in Issie
+
 ### Standard Optics names
 
 The names of lenses are normally defined right after the type definition they refer to. See `DrawModelType.fs` for examples.
@@ -218,15 +229,6 @@ Thus the lens to access `Symbols` field of `SymbolT.Model` from the current modu
 
 This is a very special case where there is no ambiguity.
 
-## Advanced Optics
-
-* Having mastered lenses for field access, note that lenses for looking up elements in Maps are also available. See `DrawModelType` for examples.
-* Note also prisms - which access fields of record type options. Don't confuse this with fields which are option types in records: Lenses work fine for that!
-
-We define specific *can in theory fail* `Map` lookup lenses for access to individual values of the Model maps which are accessed via ID keys and therefore *should never fail*. In this case we still use a `failwithf` to explicitly tag a failure with a `"What?..."` error message - but expect this to be impossible to happen. See the example of `symbolOf_` in `DrawModelType`. We use, as a convention, a singular version of the map name followed by suffix `Of` to indicate `Map` lookup.
-
-## Strict Lens Naming Conventions in Issie
-
-* `field_` Lens to access field `Field`.
-* `fieldA_fieldB_` Two-level lens. Same as `(fieldA >-> fieldB)`. Maybe this is never worth defining?
-* `thingOf_ tId` Lens to access map element. Accesses element `tId: IdT` of field `Things: Map<IdT,ThingT>.
+* Lens for Map field element lookup. `thingOf_ tId` is a lens which accesses element `tId: IdT` of Map field `Things: Map<IdT,ThingT>.
+    * This assumes the map is complete so that lookup can never fail. The Lens definition should include a suitable informative failwithf - but this must 
+      only be used when there is a strong proof that failure is impossible.
