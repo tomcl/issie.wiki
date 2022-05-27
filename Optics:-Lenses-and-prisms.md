@@ -107,15 +107,23 @@ My preference is **not** to use the operators, nor to open `Optic`, as shown in 
 
 Lenses defined in `DrawBlock/DrawModelType.fs`:
 
-These definitions are completely standard with names derived from the relevant field - and could be auto-generated from the Sheet Model record type.
+These definitions are completely standard with names derived from the relevant field - and could be auto-generated from the record types.
 
 ```
-    let scrollingLastMousePos_ = Lens.create (fun m -> m.ScrollingLastMousePos) (fun w m -> {m with ScrollingLastMousePos = w})
-    let lastMousePos_ = Lens.create (fun m -> m.LastMousePos) (fun w m -> {m with LastMousePos = w})
-    let screenScrollPos_ = Lens.create (fun m -> m.ScreenScrollPos) (fun w m -> {m with ScreenScrollPos = w})
-    let lastMousePosForSnap_ = Lens.create (fun m -> m.LastMousePosForSnap) (fun w m -> {m with LastMousePosForSnap = w})
-    let canvasSize_ = Lens.create (fun m -> m.CanvasSize) (fun w m -> {m with CanvasSize = w})
+    // fields of Sheet.Model
+    let scrollingLastMousePos_ = 
+        Lens.create (fun m -> m.ScrollingLastMousePos) (fun w m -> {m with ScrollingLastMousePos = w})
+    let lastMousePos_ = 
+        Lens.create (fun m -> m.LastMousePos) (fun w m -> {m with LastMousePos = w})
+    let screenScrollPos_ = 
+        Lens.create (fun m -> m.ScreenScrollPos) (fun w m -> {m with ScreenScrollPos = w})
+    let lastMousePosForSnap_ = 
+        Lens.create (fun m -> m.LastMousePosForSnap) (fun w m -> {m with LastMousePosForSnap = w})
+    let canvasSize_ = 
+        Lens.create (fun m -> m.CanvasSize) (fun w m -> {m with CanvasSize = w})
 
+    /// fields of Sheet.XYPosMov
+    let pos_ = Lens.create (fun m -> m.Pos) (fun w m -> {m with Pos = w})
 ```
 
 Code using these lenses from `DrawBlock/sheet.fs`:
