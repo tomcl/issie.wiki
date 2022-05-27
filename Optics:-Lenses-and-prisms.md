@@ -110,7 +110,7 @@ Lenses defined in `DrawBlock/DrawModelType.fs`:
 These definitions are completely standard with names derived from the relevant field - and could be auto-generated from the record types.
 
 ```
-    // fields of Sheet.Model
+    // Lenses for fields of Sheet.Model
     let scrollingLastMousePos_ = 
         Lens.create (fun m -> m.ScrollingLastMousePos) (fun w m -> {m with ScrollingLastMousePos = w})
     let lastMousePos_ = 
@@ -122,7 +122,7 @@ These definitions are completely standard with names derived from the relevant f
     let canvasSize_ = 
         Lens.create (fun m -> m.CanvasSize) (fun w m -> {m with CanvasSize = w})
 
-    /// fields of Sheet.XYPosMov
+    /// Lens for field of Sheet.XYPosMov
     let pos_ = Lens.create (fun m -> m.Pos) (fun w m -> {m with Pos = w})
 ```
 
