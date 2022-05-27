@@ -10,7 +10,7 @@ The following introduction is an expanded Tutorial on basic Lens use and some no
 
 ## Issie's Introduction to Optics
 
-Optics are an alternative (functional) way to access and update fields of records. F# has built-in update syntax which breaks down when updating nested records. Optics are about the same as F# built-in for single-level field access, and work better for deeply nested fields.
+Optics are an alternative (functional) way to access and update fields of records. F# has built-in update syntax which becomes very unpleasant when updating nested records. Optics are about the same as F# built-in for single-level field access, and much clearer for deeply nested fields: they also work well for pipelined operations.
 
 The key to using optics properly is to make the **Lenses** that combine field get and (immutable) update functions with 100% standard names (derived from the field names).
 
@@ -109,7 +109,7 @@ Lenses defined in `DrawBlock/DrawModelType.fs`:
 
 These definitions are completely standard with names derived from the relevant field - and could be auto-generated from the record types.
 
-```
+```fsharp
     // Lenses for fields of Sheet.Model
     let scrollingLastMousePos_ = 
         Lens.create (fun m -> m.ScrollingLastMousePos) (fun w m -> {m with ScrollingLastMousePos = w})
@@ -128,7 +128,7 @@ These definitions are completely standard with names derived from the relevant f
 
 Code using these lenses from `DrawBlock/sheet.fs`:
 
-```
+```fsharp
 /// Check that canvas is large enough to have space all round the visible area.
 /// If not, then change model by moving circuit on canvas and/or extending canvas.
 /// Keep components in same visible position during this process.
