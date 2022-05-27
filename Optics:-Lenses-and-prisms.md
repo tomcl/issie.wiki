@@ -230,5 +230,5 @@ Thus the lens to access `Symbols` field of `SymbolT.Model` from the current modu
 This is a very special case where there is no ambiguity.
 
 * Lens for Map field element lookup. `thingOf_ tId` is a lens which accesses element `tId: IdT` of Map field `Things: Map<IdT,ThingT>.
-    * This assumes the map is complete so that lookup can never fail. The Lens definition should include a suitable informative failwithf - but this must 
-      only be used when there is a strong proof that failure is impossible.
+    * This assumes the map is complete so that lookup can never fail. The Lens definition should include a suitable informative `failwithf` making it 
+      better on failure than a failing Map lookup. Even so it muts only be used when there is a strong proof that failure is impossible.
