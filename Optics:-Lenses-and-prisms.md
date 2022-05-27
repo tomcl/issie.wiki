@@ -225,8 +225,8 @@ This is a very special case where there is no ambiguity.
 
 We define specific *can in theory fail* `Map` lookup lenses for access to individual values of the Model maps which are accessed via ID keys and therefore *should never fail*. In this case we still use a `failwithf` to explicitly tag a failure with a `"What?..."` error message - but expect this to be impossible to happen. See the example of `symbolOf_` in `DrawModelType`. We use, as a convention, a singular version of the map name followed by suffix `Of` to indicate `Map` lookup.
 
-### Conventions in Issie
+### Strict Lens Naming Conventions in Issie
 
 * `field_` Lens to access field `Field`.
 * `fieldA_fieldB_` Two-level lens. Same as `(fieldA >-> fieldB)`. Maybe this is never worth defining?
-* `thingOf_ tId` Lens to access map element. Accesses element `tId` of field `Things` (which must be a `Map`).
+* `thingOf_ tId` Lens to access map element. Accesses element `tId: IdT` of field `Things: Map<IdT,ThingT>.
