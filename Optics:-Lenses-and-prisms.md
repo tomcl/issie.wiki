@@ -122,7 +122,7 @@ These definitions are completely standard with names derived from the relevant f
     let canvasSize_ = 
         Lens.create (fun m -> m.CanvasSize) (fun w m -> {m with CanvasSize = w})
 
-    /// Lens for field of Sheet.XYPosMov
+    // Lens for field of Sheet.XYPosMov
     let pos_ = Lens.create (fun m -> m.Pos) (fun w m -> {m with Pos = w})
 ```
 
@@ -176,7 +176,7 @@ let ensureCanvasExtendsBeyondScreen model : Model =
         |> Optic.map screenScrollPos_ posScreenDelta
         |> Optic.map lastMousePos_ posDelta
         |> Optic.map lastMousePosForSnap_ posDelta
-        |> Optic.map (scrollingLastMousePos_ >-> pos_) posDelta
+        |> Optic.map (scrollingLastMousePos_ >-> pos_) posDelta // note two lenses combined to map over field of subrecord
 ```
 
 ### Why use Optics?
