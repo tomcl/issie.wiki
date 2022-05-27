@@ -122,7 +122,7 @@ These definitions are completely standard with names derived from the relevant f
     let canvasSize_ = 
         Lens.create (fun m -> m.CanvasSize) (fun w m -> {m with CanvasSize = w})
 
-    // Lens for field of Sheet.XYPosMov
+    // Lens for field of Sheet.XYPosMov. Definition local to Sheet not to be confused with Symbol pos_
     let pos_ = Lens.create (fun m -> m.Pos) (fun w m -> {m with Pos = w})
 ```
 
