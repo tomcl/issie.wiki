@@ -101,7 +101,75 @@ let thing' = set pos_ newPos thing // using Optics
 let thing' = map pos_ changeP thing // using Optics
 ```
 
-My preference is **not** to use the operators, and to open `Optic` if appropriate.
+My preference is **not** to use the operators, nor to open `Optic`, as shown in the example below. This makes the use of Optics very transparent at the expense of some repetitive noise.
+
+#### Issie example use of optics
+
+Lenses defined in `DrawBlock/DrawModelType.fs`:
+
+These definitions are completely standard with names derived from the relevant field - and could be auto-generated from the Sheet Model record type.
+
+```
+    let scrollingLastMousePos_ = Lens.create (fun m -> m.ScrollingLastMousePos) (fun w m -> {m with ScrollingLastMousePos = w})
+    let lastMousePos_ = Lens.create (fun m -> m.LastMousePos) (fun w m -> {m with LastMousePos = w})
+    let screenScrollPos_ = Lens.create (fun m -> m.ScreenScrollPos) (fun w m -> {m with ScreenScrollPos = w})
+    let lastMousePosForSnap_ = Lens.create (fun m -> m.LastMousePosForSnap) (fun w m -> {m with LastMousePosForSnap = w})
+    let canvasSize_ = Lens.create (fun m -> m.CanvasSize) (fun w m -> {m with CanvasSize = w})
+
+```
+
+Code using these lenses from `DrawBlock/sheet.fs`:
+
+```
+/// Check that canvas is large enough to have space all round the visible area.
+/// If not, then change model by moving circuit on canvas and/or extending canvas.
+/// Keep components in same visible position during this process.
+/// returns new model with all positions updated if need be.
+let ensureCanvasExtendsBeyondScreen model : Model =
+    let boxParas = Constants.boxParameters
+    let edge = getScreenEdgeCoords model
+    let box = 
+        symbolWireBBUnion model
+        |> addBoxMargin boxParas.CanvasExtensionFraction  boxParas.BoxMin
+    let quant = boxParas.CanvasExtensionFraction * min box.H box.W       
+    let newSize =
+        [box.H;box.W]
+        |> List.map (fun x -> x + 4.*quant)
+        |> List.max
+        |> max model.CanvasSize
+    let bottomRight = box.TopLeft + {X=box.W;Y=box.H}
+    let size = model.CanvasSize
+    let xIsOk = box.TopLeft.X > 0. && bottomRight.X < size
+    let yIsOk = box.TopLeft.Y > 0. &&  bottomRight.Y < size
+    if xIsOk && yIsOk then
+        model
+    else
+        let circuitMove = 
+            box
+            |> (fun bb -> 
+                let centre = bb.Centre()
+                {
+                    X = if xIsOk then 0. else newSize/2.- centre.X
+                    Y = if yIsOk then 0. else newSize/2. - centre.Y
+                })
+
+        //printfn $"scroll move = {newSize}:({circuitMove.X},{circuitMove.Y})"
+        match canvasDiv, model.ScreenScrollPos + circuitMove*model.Zoom with
+        | Some el, pos ->
+            el.scrollLeft <- pos.X
+            el.scrollTop <- pos.Y
+        | None,_-> ()
+        let posDelta :(XYPos -> XYPos) = ((+) circuitMove)
+        let posScreenDelta :(XYPos -> XYPos) = ((+) (circuitMove*model.Zoom))
+        model 
+        |> moveCircuit circuitMove
+        |> Optic.map screenScrollPos_ posDelta 
+        |> Optic.set canvasSize_ newSize
+        |> Optic.map screenScrollPos_ posScreenDelta
+        |> Optic.map lastMousePos_ posDelta
+        |> Optic.map lastMousePosForSnap_ posDelta
+        |> Optic.map (scrollingLastMousePos_ >-> pos_) posDelta
+```
 
 ### Why use Optics?
 
