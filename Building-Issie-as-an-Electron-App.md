@@ -14,8 +14,6 @@
 
 ## Keeping build logic cross-platform
 
-- build.fsx targets and package.json scripts. How these files work. Why both are needed. What is required *before* `build.fsx` and how is it run on different platforms.
-
 In order to have an uncomplicated and maintanable build process, all the tools used for the build can run in all 3 main Operating Systems: Windows, MacOs, and Linux. These tools are: [.Net SDK](https://dotnet.microsoft.com/en-us/download) (latest) and [Node.js](https://nodejs.org/en/download/) (latest LTS).
 
 The master repository includes a build script (`build.cmd` for Windows or `build.sh` for MacOS/Linux) which runs the following 3 commands:
@@ -118,8 +116,6 @@ The ISSIE application (`.exe` or `.dmg`) is produced using the `npm run dist` sc
 
 
 ## Development Environment
-
-- Dev tools. Source maps and how to use. DOM explorer and how to use
 
 After running `npm run dev`, the Electron App will be launched in Development mode. The "developement app" is identical to the app produced by electron builder (.exe or .dmg) with one difference: access to Development Tools.
 
