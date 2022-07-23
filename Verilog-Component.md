@@ -188,7 +188,7 @@ let parsedAST = nearleyResult |> Json.parseAs<VerilogInput>
 
 ## Error Checking and UI
 
-In order to __ the ISSIE standards (user-friendly and easy to use), the Code Editor should, upon error, display some analytical error messages, in a way which makes it easy and clear how to solve the errors. There are two types of Errors: (i) Syntax Errors, and (ii) Semantic Errors.
+In order to follow the ISSIE standards (user-friendly and easy to use), the Code Editor should, upon error, display some analytical error messages, in a way which makes it easy and clear how to solve the errors. There are two types of Errors: (i) Syntax Errors, and (ii) Semantic Errors.
 
 - Syntax Errors:
   - Missing semicolon (;)
@@ -327,7 +327,7 @@ For full code, see [CodeEditorHelpers.fs](https://github.com/tomcl/issie/tree/ma
 
 ### ErrorTable
 
-`errorTable` is a table that analyses all the errors and gives suggestions to fix the errors. It appears on the RHS, next to the code editor, once the user clicks the "More Info" button. The messages appearing ______ the table originate from the `ExtraErrorInfo` field. 
+`errorTable` is a table that analyses all the errors and gives suggestions to fix the errors. It appears on the RHS, next to the code editor, once the user clicks the "More Info" button. The messages appearing on the table originate from the `ExtraErrorInfo` field. 
 
 In the case of a suggestion, the suggestion appears as a button next to "Do you mean:". Once the user clicks on a suggestion, the text of the suggestion will be added in the correct place in the code editor.     
 ![errorTable](https://user-images.githubusercontent.com/59971511/180603705-22670bc9-ea45-4f82-9c0b-c322bbf208d4.PNG)
