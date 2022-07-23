@@ -186,9 +186,155 @@ let parsedAST = nearleyResult |> Json.parseAs<VerilogInput>
 ```
 
 
-## Semantic Error Checking and UI
+## Error Checking and UI
 
-PENDING
+In order to __ the ISSIE standards (user-friendly and easy to use), the Code Editor should, upon error, display some analytical error messages, in a way which makes it easy and clear how to solve the errors. There are two types of Errors: (i) Syntax Errors, and (ii) Semantic Errors.
+
+- Syntax Errors:
+  - Missing semicolon (;)
+  - non-closed parenthesis
+  - etc.
+- Semantic Errors:
+  - Big-endian width format
+  - Out of width range output port assignment
+  - Use of undefined variables
+  - etc.
+  
+Once the check is complete, all errors are of type `ErrorInfo`, giving all together an `ErrorInfo list`, where:
+```fs
+type ErrorInfo = {Line:int; Col:int; Length: int; Message: string; ExtraErrors: ExtraErrorInfo array option}
+
+type ExtraErrorInfo = {Text: string; Copy: bool; Replace: ReplaceType}
+
+type ReplaceType =
+    |IODeclaration
+    |Assignment
+    |Variable of string
+    |NoReplace
+```
+  
+### Syntax Errors
+
+Syntax Errors are detected by NearleyJS, as in the case of a syntax error NearleyJS won't be able to parse the code. Nearley provides a self-explanatory error message in which the line and column of the error, the unexpected token, and the tokens that would be accepted as correct based on the given
+grammar rules are stated explicitly. 
+
+```js
+Syntax error at line 1 col 19:
+
+module decoder(asd.);
+                  ^
+
+Unexpected ".". Instead, I was expecting to see one of the following:
+
+A character matching /[a-zA-Z_0-9]/ based on:
+    IDENTIFIER$ebnf$1 → IDENTIFIER$ebnf$1 ● /[a-zA-Z_0-9]/
+    IDENTIFIER → /[a-zA-Z]/ ● IDENTIFIER$ebnf$1
+    PORT →  ● IDENTIFIER
+    LIST_OF_PORTS →  ● PORT _ "," _ LIST_OF_PORTS
+    MODULE$ebnf$1 →  ● LIST_OF_PORTS
+    MODULE → _ MODULE$string$1 __ NAME_OF_MODULE _ "(" _ ● MODULE$ebnf$1 _ ")" _ ";" _ MODULE_ITEMS _ endmodule _
+    PROGRAM →  ● MODULE
+A character matching /[\s]/ based on:
+    _$ebnf$1 → _$ebnf$1 ● /[\s]/
+    _ →  ● _$ebnf$1
+    LIST_OF_PORTS → PORT ● _ "," _ LIST_OF_PORTS
+    MODULE$ebnf$1 →  ● LIST_OF_PORTS
+    MODULE → _ MODULE$string$1 __ NAME_OF_MODULE _ "(" _ ● MODULE$ebnf$1 _ ")" _ ";" _ MODULE_ITEMS _ endmodule _
+    PROGRAM →  ● MODULE
+A ")" based on:
+    MODULE → _ MODULE$string$1 __ NAME_OF_MODULE _ "(" _ MODULE$ebnf$1 _ ● ")" _ ";" _ MODULE_ITEMS _ endmodule _
+    PROGRAM →  ● MODULE
+A "," based on:
+    LIST_OF_PORTS → PORT _ ● "," _ LIST_OF_PORTS
+    MODULE$ebnf$1 →  ● LIST_OF_PORTS
+    MODULE → _ MODULE$string$1 __ NAME_OF_MODULE _ "(" _ ● MODULE$ebnf$1 _ ")" _ ";" _ MODULE_ITEMS _ endmodule _
+    PROGRAM →  ● MODULE
+```
+
+
+However, because the error message analyses all the grammar rules,
+this is a very good error explanation only for a programmer with knowledge on parsers, and thus, not for all users. To solve this issue, the `parse` function (see [parser.js](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/parser.js)), is coded such that given an error message, it returns only the line, the column, the unexpected token, and a list of all the expected tokens (i.e. type `ErrorInfo`).
+
+```js
+//For the previous error:
+Unexpected token "."
+Expected: ")",{More Characters},","
+```
+Specifically, the NearleyJS parser returns a JSON object of type `ParserOutput` which either contains the produced AST in the `Result` field, or the syntax error in the `Error` field. The `newLinesIndex` is an `int array` used for the `errorDiv` and `errorTable` (see [User Interface section](#user-interface)) in order to determine the position of each assignment,variable,etc. in the code editor
+```fs
+type ParserOutput = {Result: string option; Error: ErrorInfo option; NewLinesIndex: int array option}
+```
+
+
+### Semantic Errors
+
+In order to check for Semantic Errors, the code must be syntactically correct, otherwise the AST (used for the semantic error check) won't be generated. Assuming no syntax errors, the `getSemanticErrors` function (see [ErrorCheck.fs](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/ErrorCheck.fs)) will traverse through the AST and run all the semantic checks:
+
+```fsharp
+// begin with empty list and add errors to it
+[] (type:ErrorInfo)
+// all ports are declared as input/output
+|> portCheck ast linesLocations 
+// all ports declared as IO are defined in the module header
+|> checkIODeclarations ast portWidthDeclarationMap portLocationMap linesLocations notUniquePortDeclarations 
+// correct port width declaration (e.g. [1:4] -> invalid)
+|> checkIOWidthDeclarations ast linesLocations 
+// Checks one-by-one all wire and output port assignments for:
+// 1) LHS Name and Width
+// 2) RHS Names
+// 3) RHS Width of inputs/wires
+// 4) Width LHS = Width RHS
+|> checkWiresAndAssignments ast portMap portSizeMap portWidthDeclarationMap inputSizeMap inputNameList linesLocations wireNameList wireSizeMap wireLocationMap
+// checks whether all output ports have been assined a value
+|> checkAllOutputsAssigned ast portMap portSizeMap linesLocations
+// filter out possible double Errors
+|> List.distinct 
+```
+
+Regarding the `ExtraErrorInfo` field of `ErrorInfo`, in the case were a suggestion can be made (e.g. port not defined as input/output -> Do you mean: "input {portname}" , "output {portname}"), it will contain the suggestion. Otherwise, if there are no suggestions, the `ExtraErrorInfo` field will contain the same message of the `Message` field of `ErrorInfo`. This is because the ExtraErrorInfo is the source of information for the `errorTable` (see below)     
+
+
+
+### User Interface
+
+After running the two error checking functions, all errors are in an `ErrorInfo list`. All these errors need to be displayed in an easy-to-understand way to the user, helping both experts and begginers to solve their errors. There are two ways to display the errors to the user:
+1. `errorDiv` (always visible)
+2. `errorTable` (visible on-demand)
+
+### ErrorDiv
+
+`errorDiv` is a transparent overlay above the code editor where the errors get converted into red dashed lines which on-hover display the error message. The process to create the `errorDiv` is:
+- Sort the error by line and by column
+- Per error:
+  - find the location of the error using `line`,`col`, and `newLinesIndex`
+  - create a line `span` of length equal to the variable,keyword,etc. which needs to be underlined
+  - Set the on-hover message equal to the string of `ErrorInfo.Message`
+
+```fsharp
+let getUnderLineElement marginLeft _line message = 
+    [
+      span [Style [Display DisplayOptions.InlineBlock; MarginLeft marginLeft; PointerEvents "stroke"]] []
+      span [Class "error"; Style [PointerEvents "auto"; FontSize 16; Color "rgb(255,0,0)"; Background "rgba(255,0,0,0)"]] [str (_line)] 
+      span [Class "hide"] [str message]                                 
+    ]
+```
+
+![errorDiv](https://user-images.githubusercontent.com/59971511/180603703-817b3c45-f08c-40fa-a82e-35d9fa317062.PNG)
+
+
+For full code, see [CodeEditorHelpers.fs](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/CodeEditorHelpers.fs)
+
+
+### ErrorTable
+
+`errorTable` is a table that analyses all the errors and gives suggestions to fix the errors. It appears on the RHS, next to the code editor, once the user clicks the "More Info" button. The messages appearing ______ the table originate from the `ExtraErrorInfo` field. 
+
+In the case of a suggestion, the suggestion appears as a button next to "Do you mean:". Once the user clicks on a suggestion, the text of the suggestion will be added in the correct place in the code editor.     
+![errorTable](https://user-images.githubusercontent.com/59971511/180603705-22670bc9-ea45-4f82-9c0b-c322bbf208d4.PNG)
+
+
+For full code, see [CodeEditorHelpers.fs](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/CodeEditorHelpers.fs) and `addButton` function in [CatalogueView.fs](https://github.com/tomcl/issie/tree/master/src/Renderer/UI/CatalogueView.fs)
+
 
 ## AST -> CanvasState
 
