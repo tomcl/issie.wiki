@@ -8,7 +8,7 @@ The creation of the Verilog Component was separated into 5 parts. The most chall
 - [Code Editor](#code-editor)
 - [Grammar and Parser](#grammar-and-parser)
 - [F# representation of the AST](#f-representation-of-the-ast)
-- [Semantic Error Checking and UI](#semantic-error-checking-and-ui)
+- [Error Checking and UI](#error-checking-and-ui)
 - [AST -> CanvasState](#ast---canvasstate)
 
 
