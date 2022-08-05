@@ -125,15 +125,45 @@ Source-maps are also configured in ISSIE. A source map is **a file that maps fro
    - bundled `renderer-index.js` => original `.fs.js` files
    - `.fs.js` files => f# source files (`.fs`)
 
-
-### Setup Notes on Windows
-
-### Setup Notes on Linux
-
-### Setup Notes on Macos
-
 ## NPM
 
-PENDING
+### General Information
 
-How `package.json` works. npm commands to used to change and update modules. Security issues and how to deal with them.
+`npm` is the default package manager for the JavaScript runtime environment Node.js. It consists of a command line client, also called `npm`, and an online database of public and paid-for private packages called the `npm registry`.
+
+### package.json
+
+`package.json` contains all the information about the ISSIE project, including all the node packages it uses. These are split into two categories:
+1. `dependencies`: Packages required by the application in production. 
+2. `devDependencies`: Packages that are only needed for local development and testing  
+
+These are examples of `dependencies`:
+```json
+"webpack-dev-server": "4.7.4",
+"bufferutil": "^4.0.3"
+```
+
+`4.7.4` and `^4.0.3` represent the versions of the packages. The meaning of the caret operator `^` is the following:
+- ^1.2.3 := >=1.2.3-0 <2.0.0-0 "Compatible with 1.2.3". When using caret operators, anything from the specified version (including prerelease) will be supported up to, but not including, the next major version (or its prereleases). 1.5.1 will satisfy ^1.2.3, while 1.2.2 and 2.0.0-beta will not.
+- ^0.1.3 := >=0.1.3-0 <0.2.0-0 "Compatible with 0.1.3". 0.x.x versions are special: the first non-zero component indicates potentially breaking changes, meaning the caret operator matches any version with the same first non-zero component starting at the specified version.
+- ^0.0.2 := =0.0.2 "Only the version 0.0.2 is considered compatible"
+
+### Installing Packages
+
+The installation of the node packages specified in `dependencies` and `devDependencies` in your local directory can be done in 2 different ways
+1. `npm install`: installs the latest (compatible according to `package.json`) versions of all the packages (e.g. for a package with version `^7.4.3`, if version `7.4.4` is out, it will install `7.4.4`)
+2. `npm ci`: installs all packages with the versions specified in the `package-lock.json` file (currently used by the `build.cmd` and `build.sh` scripts)
+   - `package-lock.json` file contains all the packages and their versions as they were when the latest commit to master was made. This means (following the previous example) that if the user who made the latest change to master used version `7.4.3`, the same version will be installed to your local directory as well (not the newest `7.4.3`) 
+
+
+### Updating Packages
+
+Packages can be updated either by `npm update [package-name]` or by changing the version in the `package.json` file.
+
+## Security
+
+Electron strictly recommends disabling `nodeIntegration` to prevent remote attacks on the user's PC by attackers.
+
+***From the Electron Documentation:*** "A security issue exists whenever you receive code from an untrusted source (e.g. a remote server) and execute it locally. As an example, consider a remote website being displayed inside a default BrowserWindow. If an attacker somehow manages to change said content (either by attacking the source directly, or by sitting between your app and the actual destination), they will be able to execute native code on the user's machine."
+
+However, ISSIE requires access to your local directories in order to save and load the schematics. This is why in ISSIE, `nodeIntegration` is enabled, and all electron warnings are force-disabled by `ELECTRON_DISABLE_SECURITY_WARNINGS`. Despite the warnings and `nodeIntegration` being enabled, because ISSIE only accesses your local files, and does not load remote content (all code and files are either local or packaged together with the application), ISSIE does **not** give access to your system to attackers, and is therefore 100% secure.
