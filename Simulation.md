@@ -31,9 +31,9 @@ The simulator is used in several different contexts:
 
 The simulator is accessed via many layers of functions which show some technical debt.
 
-* makeSimData or makeSimDataSelected
+* makeSimData or makeSimDataSelected - thin wrapper round prepareSimulationMemoised). Is it needed?
 * prepareSimulationMemoised - same as prepareSimulation but caches last simulation for performance reasons
-* prepareSimulation - takes current canvasState and loadedComponents and calls buildFastSimulation to simulate current sheet (or subset of). Has parameter to determine array size - of interest to waveform simulator which (currently) needs to keep track of all simulation history. (To be changed).
+* prepareSimulation - takes current canvasState and loadedComponents and calls buildFastSimulation to simulate current sheet (or subset of), or else returns error message. Has parameter to determine array size - of interest to waveform simulator which (currently) needs to keep track of all simulation history. (To be changed).
 * runFastSimulation - runs a built simulation from 0 up to required number of steps. Note that this will only need to run the simulation if teh required steps have not already been calculated, so calling this twice with same number is very fast.  The simulation structure is mutable and holds up to simulationArraySize steps of history. Running beyond this deletes older historic steps.
 * buildFastSimulation - main function creating a new simulation with given top sheet (the current sheet, or a subset thereof)
 * createEmptySimulation - creates an empty (not runnable yet) fast simulation container. Used outside of simulator only to construct a placeholder - a blank simulation tagged with TopSheet = "" to allow data structures for convenience to hold a simulation rather than a simulation option. This is a bit lazy.
