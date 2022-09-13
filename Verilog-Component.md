@@ -137,6 +137,7 @@ NearleyJS is very easy to use as the user only needs to specify the grammar rule
     ```
   - For full grammar see [verilogGrammar.js](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/VerilogGrammar.js)
 - Compile the `.ne` file to a `.js` file using the Nearley Compiler
+  - Run: "npx nearleyc VerilogGrammar.ne -o VerilogGrammar.js"
 - Parse the string using the `parse` function provided by Nearley specifying the grammar rules `.js` file
 - The `parse` function returns a `JSON object` as defined in the `.ne` file
 
