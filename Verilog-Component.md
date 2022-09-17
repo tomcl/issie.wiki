@@ -9,7 +9,7 @@ The creation of the Verilog Component was separated into 5 parts. The most chall
 - [Grammar and Parser](#grammar-and-parser)
 - [F# representation of the AST](#f-representation-of-the-ast)
 - [Error Checking and UI](#error-checking-and-ui)
-- [AST -> CanvasState](#ast---canvasstate)
+- [AST to ISSIE Sheet](#ast-to-issie-sheet)
 
 
 ## Code Editor
@@ -337,6 +337,29 @@ In the case of a suggestion, the suggestion appears as a button next to "Do you 
 For full code, see [CodeEditorHelpers.fs](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/CodeEditorHelpers.fs) and `addButton` function in [CatalogueView.fs](https://github.com/tomcl/issie/tree/master/src/Renderer/UI/CatalogueView.fs)
 
 
-## AST -> CanvasState
+## AST to ISSIE Sheet
 
-PENDING
+Verilog code and its AST can be turned into an ISSIE sheet if and only if there are no errors in it. This ensures that the sheet will be valid and won't cause any bugs breaking the application. In other words, this is the reason why the error checking is so extensive and the limitations on the supported Verilog. 
+
+The sheet creation depends on the creation of a `Circuit` list where each `Circuit` represents one output or wire assignment. Its type is:
+```fsharp
+type Circuit = {
+    Comps: Component list;
+    Conns: Connection list;
+    Out: Port;
+    OutWidth: int
+}
+``` 
+
+Initially, all input ports and wires (wire labels) are extracted from the AST. These can be used multiple times in circuits but must be added only once in the final sheet. For this reason, they are extracted in the beginning, stored in a map for reference while building the sheet, and will be added once at the end. The map is of type `Map<string, Component>` so that the characteristics of each input or wire label component can be accessed faster.
+
+Then, all assignments are grouped by their output-port/wire (e.g. assign aluF[4] = ... | assign aluF[3:1] = ... and assign aluF[0] = ... are grouped together) and then sorted by decreasing value of MSB. 
+
+For each group, a `Circuit` is created for each member (see [Circuit Creation section](#circuit-creation-from-assignment)), and then all members are connected together using `MergeWire` components to create one top-level `Circuit` for this output-port/wire. 
+
+After this procedure, each group (i.e. each output-port/wire) corresponds to one `Circuit`. As explained before, a `Circuit` is basically a list of `Components` (Component list) and `Connections` (Connection list), which is also known in ISSIE as `CanvasState` - a type that characterizes each sheet. We concatenate all CanvasStates (concatenate components and connections separately) and this yields a ***final CanvasState*** which includes all the logic coded in Verilog except for the input port and wire component, which were not included in the circuit creation (see below). We simply add all the input port and wire components to the `Component list` of the ***final CanvasState*** and the sheet has been successfully produced.   
+
+### Circuit creation from assignment
+
+CONTINUE.
+    
