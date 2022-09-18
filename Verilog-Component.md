@@ -361,5 +361,24 @@ After this procedure, each group (i.e. each output-port/wire) corresponds to one
 
 ### Circuit creation from assignment
 
-CONTINUE.
+No matter how complex an assignment is, it is eventually a list of components connected together, starting from an input or a wire or a constant, and ending in an output or a wire. The circuit is built using the following 6 recursive functions:
+- buildExpressionCircuit
+- buildUnaryCircuit
+- buildUnaryListCircuit (for concatenations)
+- buildConditionalCircuit
+- buildShiftCircuit
+- buildReductionAndLogicalCircuit
+
+The code starts from the deepest node in the assignment tree (input, wire, constant) creating the circuit for the input port for example:
+```fsharp
+{
+Comps = []; //input port component will be added at the end
+Conns = [];
+Out = inputComp.OutputPorts[0];
+Width = inputComp.Width;
+}
+```
+and then traverses the tree upwards, adding components and connections to that initial circuit, updating the `Out` and `Width` fields accordingly at each level.
+
+
     
