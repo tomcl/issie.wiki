@@ -60,7 +60,7 @@ Directory
   - create Popup function
 - SelectedCompView.fs
   - `makeDescription` function
-- WaveSim/WaveSim.fs
+- WaveSim/WaveSimSelect.fs
   - `getInputPortName` function
   - `getInputName` function
   - `getOutputName` function
