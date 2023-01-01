@@ -1,4 +1,4 @@
-Issie has > 60 modules and is implemented as a single component Elmish Model-View-Update application. This is the *simplest* type of Elmish application where all state is contained in a single Model type and there are no separate react components with their own internal state.
+Issie has > 60 modules and is implemented as a single component Elmish Model-View-Update application. This is the *simplest* type of Elmish application where all state is contained in a single Model type and there are no separate react components with their own internal state. Although Elmish uses a react DOM (react has a virtual DOM that makes updates more efficient) developers can usually ignore react and write UI functions as though the DOM was the equivalent HTML.
 
 ## Module splitting
 
