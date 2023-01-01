@@ -34,14 +34,16 @@ Memoisation is used in various places: DrawBlock component and wire view, main I
 
 Note the difference: any function that returns the DOM (what you see on the screen, and returned as part of the Elmish View function output) can be cached with built-in React `FunctionComponent.Of`. Functions that do not return react DOM can be cached in whatever way is wished, using a memoize function such as `Common.Helpers.memoizeBy`, or with some custom equivalent code.
 
-## Elmish Messages
+## Elmish Model and Messages
 
-The Elmish model (type Model) is structured using nested models within a single record (the top level `model`). Most of the code is top-level with all messages and model global. The exception is the Draw Block which comprises Sheet, BusWire, and Symbol modules, each with its own model.
+The Elmish model (type Model) is structured using nested models within a single record (the top level `model`). Most of the code is top-level with all messages and model global. The exception is the Draw Block which comprises Sheet, BusWire, and Symbol modules, each with its own nested model. Messages can be defined for each separate component of the model (top-level, Sheet, BusWire, Symbol).
 
-Renderer
+```
+Renderer (top-level)
   ---> Sheet
          ---> BusWire
                 ---> Symbol
+```
 
 The nested models, and their types, are as follows:
 
@@ -59,15 +61,25 @@ Normally each of these components dispatches messages at the same level so this 
 let sheetDispatch sMsg = dispatch (Sheet sMsg)
 ```
 
-A more comples example of this can be found in popupView where it is necessary to run the Buswire `BusWidths` message.
+A more complex example of this can be found in popupView where it is necessary to run the Buswire `BusWidths` message.
 
 ```
+        let sheetDispatch sMsg = dispatch (Sheet sMsg)
+
+        (* other code *)
+
         let busWireDispatch bMsg = sheetDispatch (DrawModelType.SheetT.Msg.Wire bMsg)
         busWireDispatch DrawModelType.BusWireT.Msg.BusWidths
 ```
 
+It would be simpler, and possible, to make all of the Model type global - defined in a single file - and used by all. However it would then be very large. The current structure provides significant type protection and simplification when working at each level, at the cost of communication between levels being rather clunky. 
 
+TODO - consider rationalising types and interfaces as below
+
+* Combining `DrawModelType` types with `ModelType` types in a single module, and putting this at the start of the compile order.
+* Writing a consistent set of interface functions to wrap access to messages and model components outside of current model
+* Putting these functions in a module which can be opened by any other module.
  
-
+This is quite a big job to do well and should not be attempted by the faint-hearted!
 
 
