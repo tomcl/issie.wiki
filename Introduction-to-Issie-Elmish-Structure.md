@@ -36,7 +36,7 @@ Note the difference: any function that returns the DOM (what you see on the scre
 
 ## Elmish Messages
 
-The Elmish model (type Model) is structured using nested models within a single record as follows:
+The Elmish model (type Model) is structured using nested models within a single record (the top level `model`). Most of the code is top-level with all messages and model global. The exception is the Draw Block which comprises Sheet, BusWire, and Symbol modules, each with its own model.
 
 Renderer
   ---> Sheet
@@ -47,12 +47,27 @@ The nested models, and their types, are as follows:
 
 | Model data | Model Type | Used by|
 |------------|------------|--------|
-| a | b | c |
+| `model` | `ModelType.Model` | All of Issie except draw block |
+| `model.Sheet` | `DrawModelType.SheetT.Model` | Sheet/SheetUpdateHelpers/SheetUpdate modules|
+| `model.Sheet.Wire` | `DrawModelType.BusWireT.Model` | BusWire/BusWireUpdateHelpers/BusWireUpdate  modules |
+| `model.Sheet.Wire.Symbol` | `DrawModelType.SymbolT.Model` | Symbol/SymbolView/SymbolUpdate/SymbolUpdatePortHelpers/SymbolReplaceHelpers  modules |
 
-Most of the code is top-level with all messages and model global.
 
-The exception is the Draw Block which comprises Sheet, BusWire, and Symbol modules.
+Normally each of these components dispatches messages at the same level so this nesting is not obvious, and `model` in each module references the expected model. However, it is possible for any module to send messages to any other module (types permitting). It can be confusing to get the types, or the selectors, or dispatch functions, right for each model when going outside the "current" model. There are lots of examples of this working which can be copied. Typically if code needs to dispatch a message from another model (e.g. top-level code needs to dispatch a Sheet message) a specialised `sheetDispatch` function is written and used. These functions may be defined at the top of a source file or locally:
 
-Normally each of these components dispatches messages at the same level. However, it is possible for 
+```
+let sheetDispatch sMsg = dispatch (Sheet sMsg)
+```
+
+A more comples example of this can be found in popupView where it is necessary to run the Buswire `BusWidths` message.
+
+```
+        let busWireDispatch bMsg = sheetDispatch (DrawModelType.SheetT.Msg.Wire bMsg)
+        busWireDispatch DrawModelType.BusWireT.Msg.BusWidths
+```
+
+
+ 
+
 
 
