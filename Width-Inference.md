@@ -30,6 +30,12 @@ The main width inference function is called `inferConnectionsWidth`. It has one 
 (comps: Component list, conns: Connection list) : CanvasState
 ```
 
+## Running from BusWire message
+
+When editing (before starting simulation) the bus `inferconnectionsWidth` must be run whenever an edit change is made that alters the circuit correctness or bus widths.
+
+BusWire message `BusWidths` (full name `DrawModelType.BusWireT.Msg.BusWidths`) implements this and updates the circuit error status. Thus, any operation that changes the current sheet in a way that affects correctness or bus widths should dispatch this message after it completes. Note that changing the name of a non-IOLabel component does NOT chnage the circuit in a significant way and therefore does not run `BusWidths`.
+
 Procedure of `inferConnectionsWidth`:
 
 1. Initially an empty Map is created where the value of all connections is set to None. This Map will be updated as the algorithm traverses through the components and the connections of a sheet.
