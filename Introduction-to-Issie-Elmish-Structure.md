@@ -52,7 +52,7 @@ The nested models, and their types, are as follows:
 | `model` | `ModelType.Model` | All of Issie except draw block |
 | `model.Sheet` | `DrawModelType.SheetT.Model` | Sheet/SheetUpdateHelpers/SheetUpdate modules|
 | `model.Sheet.Wire` | `DrawModelType.BusWireT.Model` | BusWire/BusWireUpdateHelpers/BusWireUpdate  modules |
-| `model.Sheet.Wire.Symbol` | `DrawModelType.SymbolT.Model` | Symbol/SymbolView/SymbolUpdate/SymbolUpdatePortHelpers/SymbolReplaceHelpers  modules |
+| `model.Sheet.Wire.Symbol` | `DrawModelType.SymbolT.Model` | Symbol/SymbolView/SymbolUpdate <br> SymbolUpdatePortHelpers/SymbolReplaceHelpers  modules |
 
 
 Normally each of these components dispatches messages at the same level so this nesting is not obvious, and `model` in each module references the expected model. However, it is possible for any module to send messages to any other module (types permitting). It can be confusing to get the types, or the selectors, or dispatch functions, right for each model when going outside the "current" model. There are lots of examples of this working which can be copied. Typically if code needs to dispatch a message from another model (e.g. top-level code needs to dispatch a Sheet message) a specialised `sheetDispatch` function is written and used. These functions may be defined at the top of a source file or locally:
