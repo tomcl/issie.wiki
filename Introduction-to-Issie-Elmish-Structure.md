@@ -25,18 +25,18 @@ Draw Block mouse move messages (the only thing that has very high repetition rat
 
 ### Memoisation (caching) to prevent unnecessary code execution
 
-Normally you do not need to understand how this works - it is used in a few places in the code and transparent - so you can juts ignore it. If you need to add or chnage what gets memoized you will need to understand this section.
+Normally you do not need to understand how this works - it is used in a few places in the code and transparent - so you can just ignore it. If you need to add or change what gets memoized you will need to understand this section.
 
 Memoisation is used in various places: DrawBlock component and wire view, main Issie display, simulation, so that when the inputs to a potentially long computation remain the same, the computation does not have to be redone. For examples see:
 
-* https://github.com/tomcl/issie/blob/master/src/Renderer/DrawBlock/SymbolView.fs :: `renderSymbol` (use `FunctionComponent.Of` to cache symbol display)
-* https://github.com/tomcl/issie/blob/master/src/Renderer/UI/SimulationView.fs :: `prepareSimulationMemoised` (uses custom mutable data store to prevent simulation being redone when circuit has not changed. The simulation code is complex, see documentation elsewhere)
+* https://github.com/tomcl/issie/blob/master/src/Renderer/DrawBlock/SymbolView.fs :: `renderSymbol` (use `FunctionComponent.Of` to memoize symbol display)
+* https://github.com/tomcl/issie/blob/master/src/Renderer/UI/SimulationView.fs :: `prepareSimulationMemoized` (uses custom mutable data store to prevent simulation being redone when circuit has not changed. The simulation code is complex, see documentation elsewhere)
 
-Note the difference: any function that returns the DOM (what you see on the screen, and returned as part of the Elmish View function output) can be cached with built-in React `FunctionComponent.Of`. Functions that do not return react DOM can be cached in whatever way is wished, using a memoize function such as `Common.Helpers.memoizeBy`, or with some custom equivalent code.
+Note the difference: any function that returns part of the react DOM (what you see on the screen, which returned by the the Elmish View function) can be memoized with built-in Elmish (and React) `FunctionComponent.Of`. Functions that do not return react DOM can be cached in whatever way is wished, using a memoize function such as `Common.Helpers.memoizeBy`, or with some custom equivalent code.
 
 ## Elmish Model and Messages
 
-The Elmish model (type Model) is structured using nested models within a single record (the top level `model`). Most of the code is top-level with all messages and model global. The exception is the Draw Block which comprises Sheet, BusWire, and Symbol modules, each with its own nested model. Messages can be defined for each separate component of the model (top-level, Sheet, BusWire, Symbol).
+The Elmish model (type Model) is structured using nested models within a single record (the top level `model`). Most of the code is top-level with all messages and model global. The exception is the Draw Block which comprises Sheet, BusWire, and Symbol modules, each with its own nested model. Messages can be defined for each separate component of the model (top-level, `Sheet`, `BusWire`, `Symbol`).
 
 ```
 Renderer (top-level)
