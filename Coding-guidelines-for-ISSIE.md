@@ -41,7 +41,7 @@ break up long pipelines with local definitions.
     * Add documentation at top of each module to explain module purpose
     * Otherwise good code needs little documentation. Document strategies, ways types are used, things that are tricky, how types map data domain where this is not obvious (it should be as obvious as possible). Remember that a program where you need to read documentation to discover meaning requires you then also to read code to check correctness. Much better if the code is also the documentation!
 6. [Miscellaneous](#Miscellaneous).
-    * Never insert configuration/style values as literal constants. Define a constant value with a suitably explanatory name at the top of the relevant implementation file. Best practice is to use a submodule `Config` for all such definitions to keep them tidy. In some cases it may be appropriate to use static members of a type for such definitions.
+    * Never insert configuration/style values as literal constants. Define a constant value with a suitably explanatory name at the top of the relevant implementation file. Best practice is to use a submodule `Constants` for all such definitions to keep them tidy. In a few cases it may be appropriate to use static members of a type for such definitions.
     * Use the Helper functions, especially those in `Common.EEExtensions` and `Common.Helpers`.
     * Use *Optics* whenever two-level field access is needed, and optionally for single-level: use them for common Map access as well. See the Optics [page](https://github.com/tomcl/issie/wiki/Optics:-Lenses-and-prisms)
 
