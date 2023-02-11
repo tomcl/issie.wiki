@@ -61,6 +61,8 @@ let thing' = Optic.map pos_ changeP thing // using Optics
 
 From which we see that for single field access Optics are slightly simpler for `map`, about the same for `update`, and more noisy for `get`.
 
+[Why use optics?](#why-use-optics) Because they can be combined simply to implement nested record operations!
+
 The *noise* coming from the Optic functions can be reduced by using operators:
 
 ```fsharp
