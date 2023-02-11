@@ -1,5 +1,5 @@
 
-BusWire is part of the DrawBlock code in Issie which implements a drag and drop schematic editor. Buswire implements the wires (or busses) on the schematic. Electrical connections between components are represented on the schematic by lines: every connection has an associated width (in bits). Connection widths are inferred automatically on correct circuits by function `inferConnectionsWidth` code in `common/widthinferrer.fs`. A bus is simply a wire with inferred width > 1.
+The BusWire block is the part of the DrawBlock code in Issie which implements a drag and drop schematic editor. Buswire implements the wires (or busses) on the schematic. Electrical connections between components are represented on the schematic by lines: every connection has an associated width (in bits). Connection widths are inferred automatically on correct circuits by function `inferConnectionsWidth` code in `common/widthinferrer.fs`. A bus is simply a wire with inferred width > 1.
 
 * Every wire is an ordered list of connected segments, where each segment is vertical or horizontal
 * Every wire connects between an output port on a symbol and an input port on a symbol
