@@ -63,6 +63,8 @@ From which we see that for single field access Optics are slightly simpler for `
 
 [Why use optics?](#why-use-optics) Because they can be combined simply to implement nested record operations!
 
+### Operators - to use or not to use?
+
 The *noise* coming from the Optic functions can be reduced by using operators:
 
 ```fsharp
@@ -103,7 +105,7 @@ let thing' = set pos_ newPos thing // using Optics
 let thing' = map pos_ changeP thing // using Optics
 ```
 
-My preference is **not** to use the operators, nor to open `Optic`, as shown in the example below. This makes the use of Optics very transparent at the expense of some repetitive noise.
+My preference is **not** to use the operators (except for `>->` which is [used to combine Optics](#why-use-optics)), nor to open `Optic`, as shown in the example below. This makes the use of Optics very transparent at the expense of some repetitive noise.
 
 ### Issie example use of optics
 
