@@ -1,4 +1,4 @@
-Sheet is the top-level module in the DrawBlock code implementing an interactive schematic editor. It is driven by commands from the rest of Issie, or user mouse and key events in the schematic pane. In turn it drives Symbol and BusWire modules.
+Sheet is the top-level block in the DrawBlock code implementing an interactive schematic editor. It is driven by commands from the rest of Issie, or user mouse and key events in the schematic pane. In turn it drives Symbol and BusWire blocks.
 
 Sheet does a lot of work and is generally well written and complete at the moment.
 
