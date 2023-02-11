@@ -26,7 +26,7 @@ type Appearance = {
 }
 
 let color_ = Lens.create (fun a -> a.Color) (fun c a -> {a with Color = c}
-let opacity = Lens.create (fun a -> a.Opacity) (fun o a -> { a with Opacity = o}
+let opacity_ = Lens.create (fun a -> a.Opacity) (fun o a -> { a with Opacity = o}
 
 type Thing = {
    Appearance: Appearance
