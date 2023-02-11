@@ -24,38 +24,31 @@ BusWire interfaces with Sheet and Symbol. Sheet collects user operations (from m
 
 See the Elmish `Update` function for the exact coding of messages that change the Buswire Model.
 
-## Code improvements
+## Code
 
-Parts of the Buswire code have been incrementally rewritten and are locally good, other parts remain the original code which was poorly written. The overall data structures and code organisation have not been changed and need overhaul. One particular issue is how best to represent segmented wires (the `Wire` record). See below.
 
-#### Segments
+#### Wires and Segments
 
-The current segment representation has a very large amount of redundant data. Rewriting all with a less-redundant data structure would simplify the code, and , if done carefully, make more performant. The problem at the moment is that the wire datatype represents what is rendered (a set of segments) rather than the wire itself.
-* All wires have 7 segments even though some are not used and zero length
-* Segments have two organisations (right-to-left, an autorouted 5 segment line, and left-to-right, and autorouted 3 segment line). These are coded into the 7 available segments
-* Each segment is specified by two endpoints (4 coordinates) and a direction (which is determined by the coordinates). Because wires must be perpendicular and orthogonal all that is really needed is one coordinate per segment (its length) and what is the type of wire (left-to-right or right-to-left).
+Wire info is stored as a start position and a list of segments (this is typically 7 but can be more). Segments can be zero length in specific cases. Undraggable segments at each end of a wire "nubs" serve the function of ensuring that wires cannot bend 90 degrees too close to the edge of a symbol.
 
-## Feature Upgrade
 
-### Performance
-
-BusWire works pretty well, but would benefit from being faster on very large schematics. The main requirement is fast execution of the view function when nothing has changed. Although there is no rendering the wireRenderProps of every single wire must be recreated from the model. Adjusting `WireRenderProps` and `Wire` datatypes might help with this. In addition anything else that gets redone every time the view function is called matters. Issie has easy-to-use instrumentation that allows the time of any function to be checked while using Issie.
-
-### More flexible routing
-
-Wires should work with any orientation at either end. See the Symbol page for comments on this. If an optimal *relative position* data structure is used to represent segments it should be quite easy to incorporate rotation and reflection symmetries so that the code needed for the many different cases is much simpler.
-
-### Wire jumps versus dots.
+### Wire jumps versus dots versus radussed wires
 
 Wire jumps are the old-fashioned way to indicate crossing wires. The more modern way is to use *dots* black disks as join points on T junctions, and not allow 4 segments on the same electrical net to join at a single point - so that all wire crossings are guaranteed not to be wires in two distinct nets. Moving from jumps to black circles would mean some new algorithm development but should be possible and actually faster than the existing jumps, both to render, and to update. Circles are probably a visual improvement over jumps, though one might keep both an allow user choice.
 
-### Smart wire autoroute
+One more readable (unconventional) option is to use radiussed wires.
 
-Autoroute could implement snap-to-position, symbol avoidance, and auto-space from other wires to reduce the need for finicky manual adjustment. This has the same aim is interactive snap-to-position, but would be done when recreating a wire that did not previously exist.
+### Wire autoroute
+
+Autoroute currently implements snap-to-position, it should implement symbol avoidance, and auto-space from other wires to reduce the need for finicky manual adjustment. This has the same aim is interactive snap-to-position, but would be done when recreating a wire that did not previously exist.
+
+Segments are represented in a compact rotation and translation invariant form where the wire has an initial orientation determined by which edge of a symbol it connects to. The segment list alternates orientations from this along the list, with the length being positive or negative according to the change in the relevant coordinate.
+
+Segments can be `Auto` or `Manual`. `Auto` segments are rerouted whenever a wire end changes position. `Manual` segments are fixed in place. Partial autorouting will match up segments as best it can until a manual segment is found. Dragging a segment manually marks in manual so such positioning does not get chnaged. Moving a wire end enough to chnage the wire topology will reset all its segments to `Auto`. This is a very intuitive interface!
 
 ### Segment and wire interactive snap-to-position
 
-Currently there is no *snap-to-position* that makes it easy to remove kinks from wires. That is because "snap-to-position" on drag is currently symbol-based and not very useful. The same mechanism currently used to make symbols align with gridlines could be used to make it easier to adjust symbols or wire segments so that connecting wires have no kinks, or segments on one so that they align: prefer T-junctions over staggered junctions, separate parallel adjacent segments by standard minimum separation, etc).
+Currently there is a *snap-to-position* function that makes it easy to align segments and components.
 
 
 
