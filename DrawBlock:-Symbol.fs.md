@@ -1,4 +1,4 @@
-The symbol module displays Issie circuit components (`Component`) on the DrawBlock schematic as schematic *symbols* (`Symbol`). These are usually displayed as rectangular boxes. In addition Symbol keeps track of the input and output *ports* (`Port`) of each symbol. Every symbol is associated with its corresponding Issie component, however symbols can contain extra information to make operation more performant.
+The symbol block displays Issie circuit components (`Component`) on the DrawBlock schematic as schematic *symbols* (`Symbol`). These are usually displayed as rectangular boxes. In addition Symbol keeps track of the input and output *ports* (`Port`) of each symbol. Every symbol is associated with its corresponding Issie component, however symbols can contain extra information to make operation more performant.
 
 ## Key Operations
 
@@ -16,7 +16,7 @@ Every distinct component type must be displayed differently, as determined by it
 
 The view function must be fast in the case that no or few symbols are moved.
 
-### Symbol rotation
+### Symbol rotation and flipping
 
 * All symbols except custom components can be rotated (multiples of 90 degrees) and flipped by a Transform.
 * Custom Components cannot be rotated by a Transform. However, their ports can be arbitrarily re-ordered and moved. Rotating a custom component rotates the component ports around its edges and is similar to otehr component rotation - except that the movement of ports changes the symbol dimensions.
