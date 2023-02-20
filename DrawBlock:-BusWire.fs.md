@@ -32,11 +32,13 @@ See the Elmish `Update` function for the exact coding of messages that change th
 Wire info is stored as a start position and a list of segments (this is typically 7 but can be more). Segments can be zero length in specific cases. Undraggable segments at each end of a wire "nubs" serve the function of ensuring that wires cannot bend 90 degrees too close to the edge of a symbol.
 
 
-### Wire jumps versus dots versus radussed wires
+### Wire jumps versus dots versus radiussed wires
 
 Wire jumps are the old-fashioned way to indicate crossing wires. The more modern way is to use *dots* black disks as join points on T junctions, and not allow 4 segments on the same electrical net to join at a single point - so that all wire crossings are guaranteed not to be wires in two distinct nets. Moving from jumps to black circles would mean some new algorithm development but should be possible and actually faster than the existing jumps, both to render, and to update. Circles are probably a visual improvement over jumps, though one might keep both an allow user choice.
 
 One more readable (unconventional) option is to use radiussed wires.
+
+Currently (2023) all 3 methods are implemented.
 
 ### Wire autoroute
 
@@ -44,7 +46,7 @@ Autoroute currently implements snap-to-position, it should implement symbol avoi
 
 Segments are represented in a compact rotation and translation invariant form where the wire has an initial orientation determined by which edge of a symbol it connects to. The segment list alternates orientations from this along the list, with the length being positive or negative according to the change in the relevant coordinate.
 
-Segments can be `Auto` or `Manual`. `Auto` segments are rerouted whenever a wire end changes position. `Manual` segments are fixed in place. Partial autorouting will match up segments as best it can until a manual segment is found. Dragging a segment manually marks in manual so such positioning does not get chnaged. Moving a wire end enough to chnage the wire topology will reset all its segments to `Auto`. This is a very intuitive interface!
+Segments can be `Auto` or `Manual`. `Auto` segments are rerouted whenever a wire end changes position. `Manual` segments are fixed in place. Partial autorouting will match up segments as best it can until a manual segment is found. Dragging a segment manually marks it manual so such positioning does not get changed. Moving a wire end enough to change the wire topology will reset all its segments to `Auto`. This is a very intuitive interface!
 
 ### Segment and wire interactive snap-to-position
 
