@@ -23,6 +23,8 @@ You will find that most of the code in Issie is fairly good quality, some of it 
    * Make Currying work: order arguments so that pipelines work on collections, normally the collection parameter is last; Put `static` configuration parameters first so that configured versions of functions can be easily used. 
    * Beware too many functions - if a subfunction is called only once and does not divide up computation in a useful way it should be incorporated in the calling function
    * Beware too few functions. Functions modularise code at large and small scale - dividing up expressions using functions that make sense improves code.
+      * Use tiny subfunctions or local values to simplify repetitive expressions - a *very local* definition for this is low cost because the definition is read with the expression(s) it is used in.
+      * Use helpers - write them carefully with names and XML doc that aids use - think about where they go so they can be re-used.
    * Avoid replicated code. Think about how to turn replicated code into a function called multiple times, or a function mapped over a collection. Function parameters can encapsulate the bits that change between different copies of code.
 3. [Pipelines](#Pipelines)
     * Use pipelines a lot, they are usually more readable that local definitions
