@@ -1,0 +1,81 @@
+The Issie application comprises F# modules under [./src/renderer](https://github.com/tomcl/issie/tree/master/src/Renderer) which make the Electron renderer process. The Electron main process [./src/main/](https://github.com/tomcl/issie/blob/master/src/Main/Main.fs) is very rarely chnaged and performs startup and some low-level machine I/O functions.
+
+The sertions below describe all of the Issie renderer modules by source directory. Source directories correspond to logically related modules.
+
+## Naming Conventions
+
+Many UI and Drawblock logical modules are too large to be handled by a single source file. They are split into multiple F# modules, each in a separate file. 
+
+A set of modules can form a *module group*. Module group naming is fairly standard, e.g. `MyGrpHelpers`,`MyGrpView`,`MyGrpUpdate`. Where not needed these may be omitted, where code is too large for this split modules are further separated - with all modules for group `MyGrp` starting with `MyGrp`.
+
+An F# submodule `Constants` may be inserted at the start of any of these modules to contain module-local constant parameters. See [Buswire.fs](https://github.com/tomcl/issie/blob/31f4383e6660ad45969ad0f1eb9b67da45bb8722/src/Renderer/DrawBlock/BusWire.fs#L27) for an example. `[<AutoOpen>]` property is optional but good practice, it allows constants to be accessed without the submodule name prefix `Constants`.
+
+|Standard Naming | Function | F# compile order |
+|------------------|-------------|-----------|
+| GroupHelpers | Helper functions for group | 1 |
+| GroupView | Elmish view function, and associated subfunctions, for group| 2|
+| GroupUpdate | Elmish update function, and associated subfunctions, for group | 3|
+
+## Libraries
+
+|Directory|File & Module | Contents|
+|----------|-------------------|--------------|
+./src/Common | CommonTypes | Issie types for connections, components, etc|
+./src/Common|DrawHelpers| Helper functions used for SVG and geometry in schematic editor|
+./src/Common| EEEHelpers| legacy helpers, should be refactored
+./src/Common| EEExtensions | standard F# extensions used by Issie and other apps - e.g. FP ways to use regexes.
+./ElectronAPI | auto-generated interface used to get static typed access to the (javascript) electronAPI. Shows all the electron API calls - it can be linked to the [electron API](https://www.electronjs.org/docs/latest/README)
+./src/Common|HashMap | Not currently used - legacy |
+./src/Common| Helpers| Misc helper functions|
+./src/Common| Optics | [standard functions](https://github.com/tomcl/issie/wiki/Optics:-Lenses-and-prisms) for FP read and write of structures|
+./src/Common| TimeHelpers| Functions to instrument how long things take |
+./src/Common| WidthInferror| Issie bus width inference algorithm (applies to a whole design sheet)|
+./src/Interface | FilesIO | Low-level IO functions|
+./src/Interface |JSHelpers| Low-level javascript helpers (not serialise/deserialise) |
+./src/Interface| Version| Version number!|
+
+## Draw Block
+
+The symbol, buswire, sheet module groups implement the Draw Block AKA schematic Editor
+
+|Module group | Module | Contents | 
+|------------------|-------------|-----------|
+
+
+## UI
+
+Various elements of the UI - corresponding to specific parts of the app visible screen.
+
+|Module group | Module | Contents | 
+|------------------|-------------|-----------|
+
+## Simulator
+
+Functions to implement Issie simulator.
+
+|Module group | Module | Contents | 
+|------------------|-------------|-----------|
+## UARTFiles
+
+Files to implement separate `IssieStick` Interface to download verilog to hardware FPGA
+
+## VerilogComponent
+
+Files to implement an integrated verilog editor with synthesis to an Issie design sheet.
+
+|Module group | Module | Contents | 
+|------------------|-------------|-----------|
+
+## WaveSim
+
+Subset of Ui files that implement the waveform simulator display
+
+|Module group | Module | Contents | 
+|------------------|-------------|-----------|
+
+## TruthTable
+
+Subset of UI files that implement truth tables
+
+|Module group | Module | Contents | 
+|------------------|-------------|-----------|
