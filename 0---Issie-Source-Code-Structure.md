@@ -24,7 +24,7 @@ An F# submodule `Constants` may be inserted at the start of any of these modules
 ./src/Common|DrawHelpers| Helper functions used for SVG and geometry in schematic editor|
 ./src/Common| EEEHelpers| legacy helpers, should be refactored
 ./src/Common| EEExtensions | standard F# extensions used by Issie and other apps - e.g. FP ways to use regexes.
-./ElectronAPI | auto-generated interface used to get static typed access to the (javascript) electronAPI. Shows all the electron API calls - it can be linked to the [electron API](https://www.electronjs.org/docs/latest/README)
+./src/Common| ElectronAPI | auto-generated interface used to get static typed access to the (javascript) electronAPI. Shows all the electron API calls - it can be linked to the [electron API](https://www.electronjs.org/docs/latest/README)
 ./src/Common|HashMap | Not currently used - legacy |
 ./src/Common| Helpers| Misc helper functions|
 ./src/Common| Optics | [standard functions](https://github.com/tomcl/issie/wiki/Optics:-Lenses-and-prisms) for FP read and write of structures|
@@ -36,7 +36,10 @@ An F# submodule `Constants` may be inserted at the start of any of these modules
 
 ## Draw Block
 
-The symbol, buswire, sheet module groups implement the Draw Block AKA schematic Editor
+The **symbol**, **buswire**, **sheet** module groups implement the Draw Block AKA Schematic Editor.
+
+See [separate wiki page](https://github.com/tomcl/issie/wiki/Draw-Block---Intro-2023) for details.
+
 
 |Module group | Module | Contents | 
 |------------------|-------------|-----------|
