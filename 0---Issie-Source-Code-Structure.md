@@ -4,13 +4,11 @@ The sertions below describe all of the Issie renderer modules by source director
 
 ## Naming Conventions
 
-Many UI and Drawblock logical modules are too large to be handled by a single source file. They are split into multiple F# modules, each in a separate file. 
-
-A set of modules can form a *module group*. Module group naming is fairly standard, e.g. `MyGrpHelpers`,`MyGrpView`,`MyGrpUpdate`. Where not needed these may be omitted, where code is too large for this split modules are further separated - with all modules for group `MyGrp` starting with `MyGrp`.
+Many UI and Drawblock logical modules are too large to be handled by a single source file. They are split into multiple F# modules, each in a separate file. These sets of modules form a *module group*. Module group naming is fairly standard, e.g. module group `MyGrp` can consist of modules `MyGrpHelpers`,`MyGrpView`,`MyGrpUpdate`. Where not needed these may be omitted, where code is too large for this split modules are further separated - with all modules for group `MyGrp` starting with `MyGrp`.
 
 An F# submodule `Constants` may be inserted at the start of any of these modules to contain module-local constant parameters. See [Buswire.fs](https://github.com/tomcl/issie/blob/31f4383e6660ad45969ad0f1eb9b67da45bb8722/src/Renderer/DrawBlock/BusWire.fs#L27) for an example. `[<AutoOpen>]` property is optional but good practice, it allows constants to be accessed without the submodule name prefix `Constants`.
 
-|Standard Naming | Function | F# compile order |
+|Standard Naming | Function | F# compile order within group|
 |------------------|-------------|-----------|
 | GroupHelpers | Helper functions for group | 1 |
 | GroupView | Elmish view function, and associated subfunctions, for group| 2|
@@ -49,8 +47,8 @@ See [separate wiki page](https://github.com/tomcl/issie/wiki/Draw-Block---Intro-
 
 Various elements of the UI - corresponding to specific parts of the app visible screen.
 
-|Module group | Module | Contents | 
-|------------------|-------------|-----------|
+| Module | Contents | 
+|-------------|-----------|
 
 ## Simulator
 
