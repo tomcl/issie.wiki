@@ -156,7 +156,7 @@ For good syntax errors (and better performance) Moo, the lexer supported and rec
 - In the parser to get the string value of a token, use `<token>.value`, to get the location from the start of the input, use `<token>.offset`
 - Do not use the standard Nearley 3 parameter postprocessor function, as the location parameter will only give the offset in the stream of tokens and not the stream of characters, so always use the above mentioned offset field in the tokens, then pass these up in the AST as necessary.
 - Check the grammar for ambiguity! The _ and __ optional and obligatory whitespace characters can cause ambiguity when they are placed at the end of nested structures. For example:
-  ```
+  ```js
   ALWAYS_CONSTRUCT -> %always STATEMENT _ 
   STATEMENT -> BLOCKINGASSIGNMENT %semicolon _ 
   ```
@@ -254,7 +254,7 @@ Note: the function always traverses the entire tree (or subtree), so try to only
 In order to follow the ISSIE standards (user-friendly and easy to use), the Code Editor should, upon error, display some analytical error messages, in a way which makes it easy and clear how to solve the errors. There are two types of Errors: (i) Syntax Errors, and (ii) Semantic Errors.
 
 - Syntax Errors:
-  - Missing semicolon (;)
+  - Missing semicolon
   - non-closed parenthesis
   - etc.
 - Semantic Errors:
@@ -264,7 +264,7 @@ In order to follow the ISSIE standards (user-friendly and easy to use), the Code
   - etc.
   
 Once the check is complete, all errors are of type `ErrorInfo`, giving all together an `ErrorInfo list`, where:
-```fs
+```fsharp
 type ErrorInfo = {Line:int; Col:int; Length: int; Message: string; ExtraErrors: ExtraErrorInfo array option}
 
 type ExtraErrorInfo = {Text: string; Copy: bool; Replace: ReplaceType}
@@ -434,6 +434,43 @@ Width = inputComp.Width;
 }
 ```
 and then traverses the tree upwards, adding components and connections to that initial circuit, updating the `Out` and `Width` fields accordingly at each level.
+
+## Adding new features
+Adding new features the following steps are needed:
+1. Update the AST as necessary
+    - looking at the official grammar might help with this
+    - add in the new records / modify the existing records to handle the new feature
+2. Update lexer if there are any new tokens necessary
+3. Update the parser with the new production rules
+    - This is straightforward, copy and potentially simplify the grammar found in the most recent version of SystemVerilog standard, available [here](https://ieeexplore.ieee.org/document/8299595)
+    - Keep an eye out for ambiguities, use the offset property of tokens to get location information necessary for error messages
+4. Update error handling
+    - Add a new DU case to the ASTNode type if necessary
+    - Look through error handling functions to see if anything needs to be updated
+    - For most features, the folder function passed into the foldAST would have to be updated: either by adding a new case there or by modifying the existing cases in the match statement
+    - Add further error handling functions to handle the errors related to the new features
+5. Modify sheet creation
+    - Either add a new case in the CompileModule function or modify an existing case
+    - Possibly modify how some variables are initialised - for example arrays would be initialised to RAMs instead of registers or wire labels
+6. Test!
+    - To generate reference outputs with Icarus Verilog, first install Icarus Verilog. Install the lates version from [here](https://bleyer.org/icarus/) for Windows. For Unix based systems, follow the installation guide found [here](https://github.com/steveicarus/iverilog).
+    - To test new features, add malformed inputs for semantic error check and add correct inputs for codegen tests
+    - Semantic error checks: add the input to `src/Renderer/VerilogComponent/test/input/semantic`, following the existing testcases
+      - Insert the error message in the Issie IDE to see if the error is as expected
+      - If the error is correct, run the testcases, then save the file generated at `src/Renderer/VerilogComponent/test/output/semantic/<testcase>.json` to `src/Renderer/VerilogComponent/test/ref/semantic/<testcase>.json`
+      - Now you can run the tests by clicking Sheet > Verilog > Run Verilog tests
+    - Hardware generation checks: add the input to `src/Renderer/VerilogComponent/test/codegen`, following the JSON format of the other testcases
+      - Include a list of inputs, containing input name, width and values; list of outputs describing output name and width; whether the component is clocked; the name of the module
+        - The order of the inputs must match the order in which they are declared in in the testcase
+      - Now you can generate the driver modules by clicking Sheet > Verilog > Generate driver modules
+      - Then click Sheet > Verilog > Icarus compile testcases, to get the binaries of the tests
+      - Click Sheet > Verilog > Icarus run testcases to generate the reference outputs
+      - To run all the compiler tests, click Sheet > Verilog > Run Verilog tests. Check the browser console (dev tools) for the test results
+    - If the tests fail, try hard restarting the app and see if that helps
+    - Currently *39/39* semantic error tests pass and *61/63* hardware generation test pass
+7. Update this wiki as necessary
+
+
 
 
     
