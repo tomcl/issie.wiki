@@ -149,7 +149,7 @@ For good syntax errors (and better performance) Moo, the lexer supported and rec
    ```javascript
    const lexer = moo.compile({
      lt: '<',
-     sll: '<<')}
+     sll: '<<'})
    ```
    for the input string '<<' returns two `lt` tokens instead of a single `sll`. This is why the multiple character operators are above the single character ones.
 - Keywords should be defined as Moo keywords, and then the Verilog keywords won't be parsed as identifiers
@@ -170,6 +170,7 @@ After parsing the code, we have a JSON object (JSON = JavaScript Object Notation
 Following the format of the JSON-AST produced by Nearley, the result is of `type VerilogInput` where:
 
 ```fsharp
+//////////////////////// Verilog Input Record   ///////////////////////////
 type IdentifierT = {Name: string; Location: int}
 
 type ModuleNameT = {Type : string; Name : IdentifierT}
@@ -178,7 +179,7 @@ type NumberT = {Type: string; NumberType: string; Bits: string option; Base: str
 
 type RangeT = {Type: string; Start: string; End: string; Location: int}
 
-type IOItemT = {Type: string; DeclarationType: string; Range : RangeT option; Variables: IdentifierT array}
+type IOItemT = {Type: string; DeclarationType: string; Range : RangeT option; Variables: IdentifierT array; Location: int}
 
 type ParameterT = {Type: string; Identifier: IdentifierT; RHS: NumberT}
 type ParameterItemT = {Type: string; DeclarationType: string; Parameter : ParameterT;}
@@ -188,16 +189,40 @@ type PrimaryT = {Type: string; PrimaryType: string; BitsStart: string option; Bi
 type ExpressionT = {Type: string; Operator: string option; Head: ExpressionT option; Tail: ExpressionT option; Unary: UnaryT option}
     and UnaryT = {Type: string; Primary: PrimaryT option; Number: NumberT option; Expression: ExpressionT option}
 
-type AssignmentLHST = {Type: string; PrimaryType: string; BitsStart: string option; BitsEnd: string option; Primary: IdentifierT}    
+type AssignmentLHST = {Type: string; PrimaryType: string; BitsStart: string option; BitsEnd: string option; Primary: IdentifierT; VariableBitSelect: ExpressionT option}
 type AssignmentT = {Type: string; LHS: AssignmentLHST; RHS: ExpressionT}
 
-type StatementItemT = {Type: string; StatementType: string; Assignment : AssignmentT;}
+type ContinuousAssignT = {Type: string; StatementType: string; Assignment : AssignmentT; Location: int} // need to add seq block, option statement array
 
-type ItemT = {Type: string; ItemType: string; IODecl: IOItemT option; ParamDecl: ParameterItemT option; Statement: StatementItemT option; Location: int}
+type DeclarationT = {Type: string; DeclarationType: string; Range: RangeT option; Variables: IdentifierT array; Location: int;}
+
+type NonBlockingAssignT = {Assignment: AssignmentT}
+
+type BlockingAssignT = {Operator: string; Assignment: AssignmentT}
+
+type SeqBlockT = {Type: string; Statements: StatementT array; Location: int}
+
+and StatementT = {Type: string; StatementType: string; NonBlockingAssign: NonBlockingAssignT option; BlockingAssign: BlockingAssignT option; SeqBlock: SeqBlockT option; Conditional: ConditionalT option; CaseStatement: CaseStatementT option; Location: int}
+
+and IfStatementT = {Type: string; Condition: ExpressionT; Statement: StatementT; Location: int}
+
+and ConditionalT = {Type: string; IfStatement: IfStatementT; ElseStatement: StatementT option; Location: int} 
+
+and CaseItemT = {Type: string; Expressions: NumberT array; Statement: StatementT}
+
+and CaseStatementT = {Type: string; Expression: ExpressionT; CaseItems: CaseItemT array; Default: StatementT option; Location: int}
+
+type AlwaysConstructT = {Type: string; AlwaysType: string; Statement: StatementT; ClkLoc: int; Location: int}
+
+type NamedPortConnectionT = {Type: string; PortId: IdentifierT; Primary: PrimaryT}
+
+type ModuleInstantiationT = {Type: string; Module: IdentifierT; Identifier: IdentifierT; Connections: NamedPortConnectionT array}
+
+type ItemT = {Type: string; ItemType: string; IODecl: IOItemT option; Decl: DeclarationT option; ParamDecl: ParameterItemT option; Statement: ContinuousAssignT option; AlwaysConstruct: AlwaysConstructT option; ModuleInstantiation: ModuleInstantiationT option; Location: int}
 
 type ModuleItemsT = {Type : string; ItemList : ItemT array}
 
-type ModuleT = {Type : string; ModuleName : IdentifierT; PortList : string array; Locations: string array; ModuleItems : ModuleItemsT}
+type ModuleT = {Type : string; ModuleName : IdentifierT; PortList : string array; Locations: string array; ModuleItems : ModuleItemsT; EndLocation: int;}
 
 type VerilogInput = { Type:string; Module: ModuleT; }
 ```
@@ -207,6 +232,22 @@ For the conversion from JSON to F# Record, the library `Fable.SimpleJson` provid
 let parsedAST = nearleyResult |> Json.parseAs<VerilogInput>
 ```
 
+Note that the AST records contain many optional fields. For example to represent different types of module items, every possibility has its own optional field. This logic could be better represented as discriminated unions. However, the SimpleJson library does not support this out of the box. To get the AST into a DU structure in the future (as this would make the compiler more maintainable), one could try to write a special convert function, or look into using different libraries (at the time of writing this doc, there are no libraries that support this). Some solutions are mentioned [here](https://stackoverflow.com/questions/58748946/deserialization-in-f-vs-c-sharp)
+
+## Interacting with the AST
+As the AST contains recursive structures, such as the various statements, a general `ASTNode` DU is added, so that recursive functions can easily iterate through the entire AST. The ASTNode definition can be seen in [VerilogAST.fs](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/VerilogAST.fs)
+
+As iterating through the AST has to be done in multiple places both in error handling and sheet creation, a higher-order `foldAST` function was written. This function takes in a folder function, a state of any type and an ASTNode and executes the given function on each node of the AST. The `foldAST` function can be called on any ASTNode. For the definition of `foldAST` see [VerilogAST.fs](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/VerilogAST.fs).
+
+Example usage of `foldAST`:
+```fsharp
+let getExpressions expressions node =
+  match node with
+  | Expression expr -> expressions @ [expr]
+  | _ -> expressions
+let expressions = foldAST getExpressions [] (VerilogInput ast) // returns all expressions in the AST
+```
+Note: the function always traverses the entire tree (or subtree), so try to only use it when the entire tree must be traversed.
 
 ## Error Checking and UI
 
@@ -241,35 +282,25 @@ Syntax Errors are detected by NearleyJS, as in the case of a syntax error Nearle
 grammar rules are stated explicitly. 
 
 ```js
+
 Syntax error at line 1 col 19:
 
-module decoder(asd.);
-                  ^
+  module decoder(asd.);
+                    ^
+Unexpected dot token: ".". Instead, I was expecting to see one of the following:
 
-Unexpected ".". Instead, I was expecting to see one of the following:
-
-A character matching /[a-zA-Z_0-9]/ based on:
-    IDENTIFIER$ebnf$1 → IDENTIFIER$ebnf$1 ● /[a-zA-Z_0-9]/
-    IDENTIFIER → /[a-zA-Z]/ ● IDENTIFIER$ebnf$1
-    PORT →  ● IDENTIFIER
-    LIST_OF_PORTS →  ● PORT _ "," _ LIST_OF_PORTS
-    MODULE$ebnf$1 →  ● LIST_OF_PORTS
-    MODULE → _ MODULE$string$1 __ NAME_OF_MODULE _ "(" _ ● MODULE$ebnf$1 _ ")" _ ";" _ MODULE_ITEMS _ endmodule _
-    PROGRAM →  ● MODULE
-A character matching /[\s]/ based on:
-    _$ebnf$1 → _$ebnf$1 ● /[\s]/
+A ws token based on:
+    _$ebnf$1 → _$ebnf$1 ● %ws
     _ →  ● _$ebnf$1
-    LIST_OF_PORTS → PORT ● _ "," _ LIST_OF_PORTS
-    MODULE$ebnf$1 →  ● LIST_OF_PORTS
-    MODULE → _ MODULE$string$1 __ NAME_OF_MODULE _ "(" _ ● MODULE$ebnf$1 _ ")" _ ";" _ MODULE_ITEMS _ endmodule _
+    LIST_OF_PORTS → PORT ● _ %comma _ LIST_OF_PORTS
+    MODULE → _ %module __ NAME_OF_MODULE _ %lparen _ ● LIST_OF_PORTS _ %rparen _ %semicolon _ MODULE_ITEMS %endmodule _
     PROGRAM →  ● MODULE
-A ")" based on:
-    MODULE → _ MODULE$string$1 __ NAME_OF_MODULE _ "(" _ MODULE$ebnf$1 _ ● ")" _ ";" _ MODULE_ITEMS _ endmodule _
+A rparen token based on:
+    MODULE → _ %module __ NAME_OF_MODULE _ %lparen _ LIST_OF_PORTS _ ● %rparen _ %semicolon _ MODULE_ITEMS %endmodule _
     PROGRAM →  ● MODULE
-A "," based on:
-    LIST_OF_PORTS → PORT _ ● "," _ LIST_OF_PORTS
-    MODULE$ebnf$1 →  ● LIST_OF_PORTS
-    MODULE → _ MODULE$string$1 __ NAME_OF_MODULE _ "(" _ ● MODULE$ebnf$1 _ ")" _ ";" _ MODULE_ITEMS _ endmodule _
+A comma token based on:
+    LIST_OF_PORTS → PORT _ ● %comma _ LIST_OF_PORTS
+    MODULE → _ %module __ NAME_OF_MODULE _ %lparen _ ● LIST_OF_PORTS _ %rparen _ %semicolon _ MODULE_ITEMS %endmodule _
     PROGRAM →  ● MODULE
 ```
 
@@ -280,12 +311,13 @@ this is a very good error explanation only for a programmer with knowledge on pa
 ```js
 //For the previous error:
 Unexpected token "."
-Expected: ")",{More Characters},","
+Expected: ")",","
 ```
 Specifically, the NearleyJS parser returns a JSON object of type `ParserOutput` which either contains the produced AST in the `Result` field, or the syntax error in the `Error` field. The `newLinesIndex` is an `int array` used for the `errorDiv` and `errorTable` (see [User Interface section](#user-interface)) in order to determine the position of each assignment,variable,etc. in the code editor
 ```fs
 type ParserOutput = {Result: string option; Error: ErrorInfo option; NewLinesIndex: int array option}
 ```
+By using a lexer along with the parser, the tokens given by the parser are very useful, they don't just report the next character expected but the next token, hence there is no real need to do any tedious postprocessing in the `parseFromFile` function, one only needs to convert the token names into strings that are meaningful to the user, for example convert `rparen` to "\)" .
 
 
 ### Semantic Errors
@@ -320,8 +352,8 @@ Regarding the `ExtraErrorInfo` field of `ErrorInfo`, in the case were a suggesti
 ### User Interface
 
 After running the two error checking functions, all errors are in an `ErrorInfo list`. All these errors need to be displayed in an easy-to-understand way to the user, helping both experts and begginers to solve their errors. There are two ways to display the errors to the user:
-1. `errorDiv` (always visible)
-2. `errorTable` (visible on-demand)
+1. `errorDiv`
+2. `errorTable` 
 
 ### ErrorDiv
 
@@ -372,13 +404,15 @@ type Circuit = {
 }
 ``` 
 
-Initially, all input ports and wires (wire labels) are extracted from the AST. These can be used multiple times in circuits but must be added only once in the final sheet. For this reason, they are extracted in the beginning, stored in a map for reference while building the sheet, and will be added at the end. The map is of type `Map<string, Component>` so that the characteristics of each input or wire label component can be accessed faster.
+Initially, all input ports, output ports and wires (wire labels) are extracted from the AST. For each port an input or output port component is created. For combinational variables and output port, a wire label is created which is then connected to the output port component in the case of output ports. For clocked variables instead of the wire label, a register is generated. These can be used multiple times in circuits but must be added only once in the final sheet. For this reason, they are extracted in the beginning, stored in a map for reference while building the sheet, and will be added at the end. The map is of type `Map<string, Component>` so that the characteristics of each input or wire label component can be accessed faster.
 
-Then, all assignments are grouped by their output-port/wire name(e.g. assign aluF[4] = ... | assign aluF[3:1] = ... and assign aluF[0] = ... are grouped together) and then sorted by decreasing value of MSB. 
+Initially, every variable and output port has a circuit. Combinational variables are set to a circuit of constant zero, whereas clocked variables are connected to the corresponding flip flop output (meaning that by default they keep their previous value). Then, the `CompileModule` function recursively traverses the entire tree. At every assignment the circuit corresponding to the LHS variable is updated according to the RHS expression (see [Circuit Creation section](#circuit-creation-from-assignment)). If-else statements and case statements translate to Mux2-s for each variable.
 
-For each group, a `Circuit` is created for each member (see [Circuit Creation section](#circuit-creation-from-assignment)), and then all members are connected together using `MergeWire` components to create one top-level `Circuit` for this output-port/wire. 
+once the `CompileModule` function returns, every port and variable has its final circuit. These final circuits are then connected to the associated wire label, register and/or output port components. As explained before, a `Circuit` is basically a list of `Components` (Component list) and `Connections` (Connection list), which is also known in ISSIE as `CanvasState` - a type that characterizes each sheet. We concatenate all CanvasStates (concatenate components and connections separately) and this yields a ***final CanvasState*** which includes all the logic coded in Verilog except for the input port and wire components, which were not included in the circuit creation (see below how). We simply add all the input port and wire components to the `Component list` of the ***final CanvasState*** and the sheet has been successfully produced. The final canvas state needs some slight modifications (done by `fixCanvasState`), such as
+ - give a unique name to each component
+ - make sure components do not overlap
+ - remove connections between consecutive wire labels and make them have the same name so that they form a single net
 
-After this procedure, each group (i.e. each output-port/wire) corresponds to one `Circuit`. As explained before, a `Circuit` is basically a list of `Components` (Component list) and `Connections` (Connection list), which is also known in ISSIE as `CanvasState` - a type that characterizes each sheet. We concatenate all CanvasStates (concatenate components and connections separately) and this yields a ***final CanvasState*** which includes all the logic coded in Verilog except for the input port and wire components, which were not included in the circuit creation (see below how). We simply add all the input port and wire components to the `Component list` of the ***final CanvasState*** and the sheet has been successfully produced.   
 
 ### Circuit creation from assignment
 
@@ -390,7 +424,7 @@ No matter how complex an assignment is, it is eventually a list of components co
 - buildShiftCircuit
 - buildReductionAndLogicalCircuit
 
-The code starts from the deepest node in the assignment tree (input, wire, constant) creating the circuit for the input port for example:
+The code starts from the deepest node in the assignment tree (input, wire, constant, register) creating the circuit for the input port for example:
 ```fsharp
 {
 Comps = []; //input port component will be added at the end
