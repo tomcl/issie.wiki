@@ -121,7 +121,7 @@ type CodeEditorReactStatefulComponent (props) =
                     []
 ```
 
-## Grammar and Parser
+## Grammar, Parser and Lexer
 
 Once the code is complete, it needs to be represented in a format that F# understands. This is done by parsing the input string to generate the Abstract Syntax Tree (AST). The parsing is done using the `NearleyJS` parser which turns the input string into a JSON object.
 
@@ -135,11 +135,32 @@ NearleyJS is very easy to use as the user only needs to specify the grammar rule
     | PARAMETER_DECL _ {%function(d,l, reject) {return {Type: "item", ItemType: "parameter_decl", IODecl: null, ParamDecl: d[0], Statement: null, Location: l};} %}
     | STATEMENT _ {%function(d,l, reject) {return {Type: "item", ItemType: "statement", IODecl: null, ParamDecl: null, Statement: d[0], Location: l};} %}
     ```
-  - For full grammar see [verilogGrammar.js](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/VerilogGrammar.js)
+  - For full grammar see [verilogGrammar.ne](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/VerilogGrammar.ne)
 - Compile the `.ne` file to a `.js` file using the Nearley Compiler
   - Run: "npx nearleyc VerilogGrammar.ne -o VerilogGrammar.js"
 - Parse the string using the `parse` function provided by Nearley specifying the grammar rules `.js` file
 - The `parse` function returns a `JSON object` as defined in the `.ne` file
+
+For good syntax errors (and better performance) Moo, the lexer supported and recommended by Nearley is used. Read about Moo on the [Nearley website](https://nearley.js.org/docs/tokenizers) and the [Moo repository](https://github.com/no-context/moo). The lexer is also defined in [verilogGrammar.ne](https://github.com/tomcl/issie/tree/master/src/Renderer/VerilogComponent/VerilogGrammar.ne).
+
+### Grammar and parser gotchas:
+- The order the tokens are defined in the lexer matters! Moo will always return the first match, so the order of the tokens determines the priority of the tokens.
+ - For example the following lexers:
+   ```javascript
+   const lexer = moo.compile({
+     lt: '<',
+     sll: '<<')}
+   ```
+   for the input string '<<' returns two `lt` tokens instead of a single `sll`. This is why the multiple character operators are above the single character ones.
+- Keywords should be defined as Moo keywords, and then the Verilog keywords won't be parsed as identifiers
+- In the parser to get the string value of a token, use `<token>.value`, to get the location from the start of the input, use `<token>.offset`
+- Do not use the standard Nearley 3 parameter postprocessor function, as the location parameter will only give the offset in the stream of tokens and not the stream of characters, so always use the above mentioned offset field in the tokens, then pass these up in the AST as necessary.
+- Check the grammar for ambiguity! The _ and __ optional and obligatory whitespace characters can cause ambiguity when they are placed at the end of nested structures. For example:
+  ```
+  ALWAYS_CONSTRUCT -> %always STATEMENT _ 
+  STATEMENT -> BLOCKINGASSIGNMENT %semicolon _ 
+  ```
+  will cause ambiguities when there are multiple whitespace characters at the end of a statement. Make sure there is always a single parse for the inputs. If there are multiple parses, some of them might be incorrect. If the whitespace ambiguity is present in a lot of the production rules, there can be so many parses that the entire app crashes, so keep an eye out for this.
 
 
 ## F# representation of the AST
