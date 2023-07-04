@@ -15,13 +15,13 @@ The BusWire block is the part of the DrawBlock code in Issie which implements a 
    * `autoroute` (in `BusWireUpdateHelper.fs`). Recreates an automatically routed wire between two ports on symbols. This is called repeatedly when symbols are dragged to update their wires.
    * `partialAutoRoute` (in `BusWireUpdateHelper.fs`). The same as `autoroute` but deals with the case where a wire has segments manually routed and therefore which should stay fixed when the end segments are moved to keep the wire attached to a moved symbol. If the wire endpoint moves too far this may no longer be possible, causing the wire to change shape, in which case the wire is autorouted and the manual adjustment is lost.
    * `reverseWire` (in `BusWireUpdateHelper.fs`). The wire is directional, with the tail of wire being joined to the input and the head of wire being joined to the output of an electrical component. `reverseWire` allows the wire to be processed in the opposite way.
-* `moveSegment`. Implements manual dragging of individual segments on a wire. Segments drag in a direction perpendicular to the segment. An auto-routed segment becomes manually routed when dragged.
+* `moveSegment` (in `BusWireUpdateHelper.fs`). Implements manual dragging of individual segments on a wire. Segments drag in a direction perpendicular to the segment. An auto-routed segment becomes manually routed when dragged.
 * In order for Sheet to implement drag operations on segments, and select single or multiple wires, each segment must have a bounding box used to make it clickable.
-* `makeAllJumps`. When wires cross the horizontal wire must be rendered with a *jump*. Jump positions are expensive to calculate and this is done by after any operation that changes wires finished (not in the middle of a drag-and-drop). The jump positions are held in the wire data structures and used when rendering the wire to render visible half-circle jumps.
+* `makeAllJumps` (in `BusWireUpdateHelper.fs`). When wires cross the horizontal wire must be rendered with a *jump*. Jump positions are expensive to calculate and this is done by after any operation that changes wires finished (not in the middle of a drag-and-drop). This can be seen in `ResetJumps` and `MakeJumps` in `BusWireUpdate.fs`, which only recomputes the jump positions after the drag operation is complete. The jump positions are held in the wire data structures and used when rendering the wire to render visible half-circle jumps.
 
 ## Key Interfaces
 
-BusWire interfaces with Sheet and Symbol. Sheet collects user operations (from mouse events and UI operations) and drives Buswire to implement them. It also interrogates Buswire for bounding box information whre necessary to decide what on the schematic has been clicked. Symbol hold the current positions of symbols, and hence ports (the endpoints of wires). This information must be used when autorouting.
+BusWire interfaces with Sheet and Symbol. Sheet collects user operations (from mouse events and UI operations) and drives Buswire to implement them. It also interrogates Buswire for bounding box information where necessary to decide what on the schematic has been clicked. Symbol hold the current positions of symbols, and hence ports (the endpoints of wires). This information must be used when autorouting.
 
 See the Elmish `Update` function for the exact coding of messages that change the Buswire Model.
 
@@ -39,7 +39,7 @@ Wire jumps are the old-fashioned way to indicate crossing wires. The more modern
 
 One more readable (unconventional) option is to use radiussed wires.
 
-Currently (2023) all 3 methods are implemented.
+Currently (2023) all 3 methods are implemented within the `makeAllJumps` operation.
 
 ### Wire autoroute
 
