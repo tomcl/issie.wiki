@@ -4,6 +4,10 @@ The Issie Draw Block consists of many source files in the `DrawBlock` directory,
 * `Symbol`. Block split into many similarly named source files that implements **symbols**
 * `BusWire`. Block split into many similarly named source files which implements **wires**
 * `Sheet`. Block split into many similarly named modules which implements top-level draw block operations, e.g. mouse and key actions.
+* *Miscellaneous files*
+   * `BlockHelpers` - general helper functions for drawblock
+   * `PopupDrawingView` - hacky way to implement popups in drawblock using a copy of the Issie popup code `PopupView`. Should be cleaned up.
+   * `RotateScale` - advanced operatiosn using symbol and buswire that rotate and scale multiple symbols
 
 ![VS project explorer drawblock list of source files](https://github.com/tomcl/issie/blob/master/docs/img/drawblock-files-july-2023.png)
 
