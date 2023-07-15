@@ -3,9 +3,14 @@ The Issie Draw Block consists of many source files in the DrawBlock directory, a
 * `DrawModelType`. Types common to one or more draw block modules. Contains submodules: `SheetT`, `BusWireT`, `SymbolT` with types for the relevant blocks.
 * `Symbol`. Block split into many similarly named source files that implements **symbols**
 * `Buswire`. Block split into multiple similarly named source files which implements **wires**
-* `Sheet`. Block split into many similarly named submodules which implements top-level draw block operations
+* `Sheet`. Block split into many similarly named modules which implements top-level draw block operations
+
+![see VS project explorer drawblock list of source files](https://github.com/tomcl/issie/blob/master/docs/img/drawblock-files-july-2023.png)
 
 All persistent state in the draw block is contained in the Issie Elmish `model` as nested records one for each block. Each `model` has associated with it a set of Messages that can be dispatched to change model state (type `Msg`).
+
+
+
 
 ```
 model: Model (Issie to level)
