@@ -3,7 +3,9 @@ Developers should, where possible, follow the same Git workflow when contributin
 We follow the rebase-and-squash style suggested by github:
 https://github.com/MakingSense/development-guidelines/blob/main/git-workflow/README.md
 
-NB - if you are working on a feature with a lot of independent parts you may want to do less squashing. The rationale for squash is when you have a lot of commits it makes finding a specific change more difficult. the rationale for not squashing is that if a commit contains different things it is less easy to identify and correct them when there is a problem.
+NB - if you are working on a feature with a lot of independent parts you may want to do less squashing. 
+* The rationale for squash is when you have a lot of commits it makes finding a specific change more difficult. In addition (see below) troublesome commits that resolve merge conflicts (and might have done this wrong) can be seen easily if features are always squashed down to one commit and then added.
+* The rationale for not squashing is that if a commit contains different things it is less easy to identify and correct them when there is a problem.
 
 
 
