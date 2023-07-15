@@ -1,5 +1,12 @@
 Developers should, where possible, follow the same Git workflow when contributing to Issie to ensure changes are easy to follow and keep track of. This includes commit messages, the use of pull requests (PRs) and how PRs are merged.
 
+We follow the rebase-and-squash style suggested by github:
+https://github.com/MakingSense/development-guidelines/blob/main/git-workflow/README.md
+
+NB - if you are working on a feature with a lot of independent parts you may want to do less squashing. The rationale for squash is when you have a lot of commits it makes finding a specific change more difficult. the rationale for not squashing is that if a commit contains different things it is less easy to identify and correct them when there is a problem.
+
+
+
 # Contributing
 Developers should work off either a private branch, or a fork of the Issie repo. Most developers will not have write access to the Issie repo and will therefore need to use a fork. In either case, developers should create a branch off of `master`. It is suggested that the branch be named according to the feature that the developer is implementing.
 
