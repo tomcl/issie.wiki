@@ -12,6 +12,6 @@ Issie is written as pure functional code (nearly always) with the idea that most
     * Switch on  `trace all` on from the Issie files menu.
     * The dev tools console will show Elmish messages (type `Msg`) in the order they are executed. You can see what each message does by finding the reference to the message value in `update.fs`. Since all Issie state change comes from messages the history of the app can be understood in this way.
 * Further debugging:
-   * Add print statements to the code `printf "%A"  x` will print any type x. `printf "%dA" x` will print d characters of a large structure x (the default print size is quite small).
+   * Add print statements to the code `printf "%A"  x` will print any type x. `printf "%dA" x` will print d characters of a large structure x (the default print size is quite small). NB - if you add debug messages please delete them after debugging is complete, or make them proper messages switched on according to debug level. Unfortunately in Issie we do not have consistent use for logging, so debugging prints tend to be ad hoc. It is useful to add to all your debug messages a searchable key so you can easily find them and delete them.
    * Improve an existing `failwithf` message by adding data to print.
    * Use in F# debugger, set breakpoints, etc. I do not do this. Is it ever worth it?
