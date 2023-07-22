@@ -42,7 +42,7 @@ An F# submodule `Constants` may be inserted at the start of any of these modules
 
 The **symbol**, **buswire**, **sheet** module groups implement the Draw Block AKA Schematic Editor.
 
-See [separate wiki page](https://github.com/tomcl/issie/wiki/Draw Block) for details.
+See [separate wiki page](https://github.com/tomcl/issie/wiki/Draw-Block) for details.
 
 
 |Module group | Module | Contents | 
