@@ -1,12 +1,12 @@
 ### How to interface F# to Javascript functions
 
-F# is strongly types. Javascript is not. FABLE (which translates the F# you write to Javascript) provides multiple ways to interface your code to JS libraries - in this case the JS code that implements electron file interface etc functions. The **recommended way** is to use an F# interface.
+F# is strongly typed. Javascript is not. FABLE (which translates the F# you write to Javascript) provides multiple ways to interface your code to JS libraries - in this case the JS code that implements electron file interface etc functions. The **recommended way** is to use an F# interface.
 
 The details (there are a lot of details) can be found [here](https://tpetricek.github.io/Fable/docs/interacting.html). Your probably don't want to read that.
 
-The electron API consists of a very large number of untyped methods which implement API functions. It comes with an auto-generated typescript type definition file (`.td`) for easy interface to typescript. The nice feature is that this file can be automatically transformed into an F# interface file which give static F# types for all functions. FABLE is sufficiently compatible with JS that this works really well. `.src/Common/ElectronAPI.fs` is the published electron API translated automatically to F# and then adjusted manually till it works (the manual adjustment for this very complex interface is not very nice, but not much needs to be adjusted).
+The electron API consists of a very large number of untyped methods which implement API functions. It comes with an auto-generated typescript type definition file (`.td`) for easy interface to typescript. The nice feature is that this file can be automatically transformed into an F# interface file which gives static F# types for all functions. FABLE is sufficiently compatible with JS that this works really well. `.src/Common/ElectronAPI.fs` is the published electron API translated automatically to F# and then adjusted manually till it works (the manual adjustment for this very complex interface is not very nice, but not much needs to be adjusted).
 
-The F# interface file contains multiple definitions (with different parameter types) for many of the interface functions:
+The F# interface file contains where necessary multiple definitions (with different numbers of paramemeters) for many of the interface functions:
 
 ```fsharp
     type [<AllowNullLiteral>] WebRequest =
