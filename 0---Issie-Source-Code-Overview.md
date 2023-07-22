@@ -1,5 +1,10 @@
 The Issie application comprises F# modules under [./src/renderer](https://github.com/tomcl/issie/tree/master/src/Renderer) which make the Electron renderer process. The Electron main process [./src/main/](https://github.com/tomcl/issie/blob/master/src/Main/Main.fs) is very rarely changed and performs startup and some low-level machine I/O functions.
 
+Issie is an **Elmish** MVU (Model-View-Update) application. 
+
+* For an introduction to Elmish see [The Elmish Book](https://zaid-ajaj.github.io/the-elmish-book/#/). 
+* For an overview of the Issie Elmish model record see [The Elmish Structure](https://github.com/tomcl/issie/wiki/1---Introduction-to-Issie-Elmish-Structure) page.
+
 The sections below describe all of the Issie renderer modules by source directory. Source directories correspond to logically related modules.
 
 ## Naming Conventions
@@ -44,13 +49,6 @@ See [separate wiki page](https://github.com/tomcl/issie/wiki/Draw-Block---Intro-
 |------------------|-------------|-----------|
 
 
-## UI
-
-Various elements of the UI - corresponding to specific parts of the app visible screen.
-
-| Module | Contents | 
-|-------------|-----------|
-
 ## Simulator
 
 Functions to implement Issie simulator types and legacy code. The key type is `SimulationGraph` which was originally used to simulate circuits but now is an intermediate type used for convenience (it is not very convenient so this is technical debt) when constructing a `FastSimulation`.
@@ -58,7 +56,9 @@ Functions to implement Issie simulator types and legacy code. The key type is `S
 See [the Simulation wiki page](https://github.com/tomcl/issie/wiki/Simulation) for more details.
 
 ## Simulator/Fast
+
 The main (new) and very fast simulator.
+
 * **FastCreate**. Functions to transform a simulatable circuit into a `FastSimulation` structure in which each Component becomes a `FastComponent`. 
     * Custom components are not transformed. Instead the component's hardware (copies of the components on the relevant sheet) are inserted.
     * `FastComponent` records have an arrays for each output which hold simulation values indexed by timestep. Each *input* is then linked to the 
@@ -87,14 +87,21 @@ Files to implement an integrated Verilog editor with synthesis to an Issie desig
 |Module group | Module | Contents | 
 |------------------|-------------|-----------|
 
-## WaveSim
+## UI
+
+Various elements of the UI - corresponding to specific parts of the app visible screen. See the [overview page](https://github.com/tomcl/issie/wiki/User-Interface-Overview#key-operations).
+
+| Module | Contents | 
+|-------------|-----------|
+
+## UI/WaveSim
 
 Subset of UI files that implement the *waveform simulator* waveform selector and display.
 
 |Module group | Module | Contents | 
 |------------------|-------------|-----------|
 
-## TruthTable
+## UI/TruthTable
 
 Subset of UI files that implement truth tables
 
