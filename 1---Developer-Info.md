@@ -221,7 +221,7 @@ In particular, the following points:
 * Messages should be short
 * Use of imperative present tense.
 
-## Pull Requests
+### Pull Requests
 
 The preference for Pull Requests is that they are rebased. Prior to opening a new PR, the development branch should first be rebased on top of the `master` branch. During the rebase, developers should use `squash` and `fixup` to remove any unnecessary commits from the history. This will make it easier for future developers to read through history.
 
@@ -266,7 +266,7 @@ Last but not least, you can customise your symbol in `DrawBlock/SymbolView.fs` b
 
 Ionide won't identify a missing pattern in the aforementioned cases because the wildcard pattern `_` is used in them.
 
-## Step-By-Step
+### Step-By-Step
 
 The full procedure will be analysed here following this format:
 ```
