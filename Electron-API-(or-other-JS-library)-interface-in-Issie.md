@@ -31,10 +31,10 @@ Because JS functions are dynamically typed many will accept inputs of different 
 abstract pageSize: U2<string, Size> option with get, set
 ```
 
-defines the function `pageSize` to have two possible input types: `string option` and `Size option`. These are constructed from F# using the standard selectors `Case1, Case2` etc. So to call `pageSize` with a string parameter from F# you use:
+defines the value `pageSize` to have two possible types: `string option` and `Size option`. These are constructed from F# using the standard selectors `Case1, Case2` etc. So to set `pageSize` to a string parameter from F# you use:
 
 ```fsharp
-pageSize (Some (Case1 "10 inches"))
+pageSize.set (Some (Case1 "10 inches"))
 ```
 
 A more detailed explanation can be found [here](https://tpetricek.github.io/Fable/docs/interacting.html#Erase-attribute).
