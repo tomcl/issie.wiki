@@ -82,7 +82,7 @@ Files to implement separate `IssieStick` Interface to download verilog to hardwa
 
 ## VerilogComponent
 
-Files to implement an integrated Verilog editor with synthesis to an Issie design sheet. See [Petra Ratkai's dissertation](https://github.com/tomcl/issie/blob/master/docsrc/1572747_Rpt_A%20Verilog%20Compiler%20for%20Issie.pdf) for a detailed guide to the Verilog compiler.
+Files to implement an integrated Verilog editor with synthesis to an Issie design sheet. See [Petra Ratkai's dissertation](https://github.com/tomcl/issie/blob/master/docsrc/1572747_Rpt_A%20Verilog%20Compiler%20for%20Issie.pdf) for a detailed guide to the Verilog compiler. See also the [Verolog Component UI](https://github.com/tomcl/issie/wiki/Verilog-Component). NB - this should be updated.
 
 |Module group | Module | Contents | 
 |------------------|-------------|-----------|
