@@ -5,13 +5,13 @@ Issie is written as pure functional code (nearly always) with the idea that most
 * When part of the app crashes (white window, or something obviously wrong) the exception will be shown in the dev tools console as a red test backtrace. often there are multiple exceptions - always look at the first (highest in window) one.
 * To debug an exception:
     * Look at the error message.
-    * Go down the red text looking for the *top .fs file reference*. (The .js file above this will be unhelpful library code).
+    * Go down the red text looking for the *top `.fs` file reference*. (The `.js` file above this will be unhelpful library code).
     * You can click the reference to go to the relevant F# code in dev tools, and then look up the F# file and line number in your IDE.
     * Exceptions in F# **should not happen**. When they do in Issie, they are because of unsafe code that has failed, e.g. `Option.get` on `None`, `Map.find` with a none-existent key, array index out of bounds, an incomplete match statement (these should never exist), of a `failwithf` code  generated exception with an error message. You can work out why the code failed and fix it.
 * To debug Elmish messages:
     * Switch on  `trace all` on from the Issie files menu.
     * The dev tools console will show Elmish messages (type `Msg`) in the order they are executed. You can see what each message does by finding the reference to the message value in `update.fs`. Since all Issie state change comes from messages the history of the app can be understood in this way.
 * Further debugging:
-   * Add print statements to the code `printf "%A"  x` will print any type x. `printf "%dA` will print d characters of a large structure (the default value is quite small).
+   * Add print statements to the code `printf "%A"  x` will print any type x. `printf "%dA" x` will print d characters of a large structure x (the default print size is quite small).
    * Improve an existing `failwithf` message by adding data to print.
    * Use in F# debugger, set breakpoints, etc. I do not do this. Is it ever worth it?
