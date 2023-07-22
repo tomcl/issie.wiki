@@ -1,4 +1,4 @@
-Issie is written as pure functional code (nearly always) with the idea that mots code should be correct by construction and need no debugging. This is of course not true. The resources for debugging Issie are as follows:
+Issie is written as pure functional code (nearly always) with the idea that most code should be correct by construction and need no debugging. This is of course not true. The resources for debugging Issie are as follows:
 
 * Run Issie with `npm run dev` or npm run debug`. the `debug` script sets ASSERTS on in the code. This slows down simulation by a factor (100?). ASSERTS were used in the original Issie but not much since then, so they are of limited use.
 * When running Issie as above press Ctrl/Shift/i to open the *dev tools window*. Normally you look at the console tab of this, which shows all `printf` output from the running app.
