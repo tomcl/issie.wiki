@@ -73,7 +73,7 @@ array of the output that drives it.
     * The `FastSimulation` can be *run* for any number of timesteps. The `IOArrays` will hold the simulation results of the previous N timesteps where N is  e.g. `SimulationView.Constants.FastSimulationArraySize` for the Step simulator. Thus for long simulations the arrays act as *circular buffers*.
     * After having been run, simulation data for timestep currently held in the `IOArrays` can be retrieved from the `FastSimulation`.
 
-See the [Fast Simulation Section](https://github.com/tomcl/issie/wiki/Simulation#fast-simulation) of the Simulation Wiki page for more details.
+See the [Fast Simulation Section](https://github.com/tomcl/issie/wiki/Simulation#fast-simulation) of the Simulation Wiki page for more details. See Yujie Wang's dissertation](https://github.com/tomcl/issie/blob/master/docsrc/1714652_Rpt_A%20high%20performance%20digital%20circuit%20simulator%20for%20ISSIE.pdf) for more details.
 
 
 ## UARTFiles
@@ -82,7 +82,7 @@ Files to implement separate `IssieStick` Interface to download verilog to hardwa
 
 ## VerilogComponent
 
-Files to implement an integrated Verilog editor with synthesis to an Issie design sheet.
+Files to implement an integrated Verilog editor with synthesis to an Issie design sheet. See [Petra Ratkai's dissertation](https://github.com/tomcl/issie/blob/master/docsrc/1572747_Rpt_A%20Verilog%20Compiler%20for%20Issie.pdf) for a detailed guide to the Verilog compiler.
 
 |Module group | Module | Contents | 
 |------------------|-------------|-----------|
