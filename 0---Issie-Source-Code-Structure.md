@@ -53,9 +53,11 @@ Various elements of the UI - corresponding to specific parts of the app visible 
 
 ## Simulator
 
-Functions to implement Issie simulator types and legacy code
+Functions to implement Issie simulator types and legacy code. The key type is `SimulationGraph` which was originally used to simulate circuits but now is an intermediate type used for convenience (it is not very convenient so this is technical debt) when constructing a `FastSimulation`.
 
-### Fast
+See [the Simulation wiki page](https://github.com/tomcl/issie/wiki/Simulation) for more details.
+
+## Simulator/Fast
 The main (new) and very fast simulator.
 * **FastCreate**. Functions to transform a simulatable circuit into a `FastSimulation` structure in which each Component becomes a `FastComponent`. 
     * Custom components are not transformed. Instead the component's hardware (copies of the components on the relevant sheet) are inserted.
@@ -71,23 +73,23 @@ array of the output that drives it.
     * The `FastSimulation` can be *run* for any number of timesteps. The `IOArrays` will hold the simulation results of the previous N timesteps where N is  e.g. `SimulationView.Constants.FastSimulationArraySize` for the Step simulator. Thus for long simulations the arrays act as *circular buffers*.
     * After having been run, simulation data for timestep currently held in the `IOArrays` can be retrieved from the `FastSimulation`.
 
+See the [Fast Simulation Section](https://github.com/tomcl/issie/wiki/Simulation#fast-simulation) of the Simulation Wiki page for more details.
 
-|Module group | Module | Contents | 
-|------------------|-------------|-----------|
+
 ## UARTFiles
 
 Files to implement separate `IssieStick` Interface to download verilog to hardware FPGA
 
 ## VerilogComponent
 
-Files to implement an integrated verilog editor with synthesis to an Issie design sheet.
+Files to implement an integrated Verilog editor with synthesis to an Issie design sheet.
 
 |Module group | Module | Contents | 
 |------------------|-------------|-----------|
 
 ## WaveSim
 
-Subset of UI files that implement the waveform simulator display
+Subset of UI files that implement the *waveform simulator* waveform selector and display.
 
 |Module group | Module | Contents | 
 |------------------|-------------|-----------|
