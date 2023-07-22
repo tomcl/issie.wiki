@@ -2,6 +2,8 @@
 
 Issie simulation contains some legacy technical debt because the original simulation method has been replaced by a completely different one.
 
+See [Yujie Wang's dissertation](https://github.com/tomcl/issie/blob/master/docsrc/1714652_Rpt_A%20high%20performance%20digital%20circuit%20simulator%20for%20ISSIE.pdf) for more details.
+
 ### Original Method
 
 Issie sheets are recursively examined and turned into `SimulationGraph` datastructures each of which contains one `SimulationComponent` for each corresponding `Component`. Custom component instances of a given component have the underlying sheet graph shared (not copied) as a `SimulationGraph`. The resulting large linked `SimulationGraph` is then simulated by recursively pulling values required for each input from the corresponding connected output, evaluating components as needed to obtain values. Sequential logic is implemented by holding current state in the component definition and having a `feedClock` operation that updates state to its correct value for the next cycle.
