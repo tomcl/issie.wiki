@@ -61,16 +61,16 @@ This is great to use - in the IDE you can see the correct option values for any 
 
 ## Using ElectronAPI
 
-See lots of examples in Issie UI, particularly FilesIo.fs which contains the low-level file interface all of which uses the Electron API functions.
+See lots of examples in Issie UI, particularly `FilesIO.fs` which contains the low-level file interface all of which uses the Electron API functions.
 
-To get the API methods and types you need to open ElectronAPI module.
+To get the API methods and types you need to open `ElectronAPI` module.
 
 ## Summary
 
-* Look at ElectronAPI for details, after you have found the API operations you want in the Electron documentation
+* Look at `Common/ElectronAPI.fs` for details, after you have found the API operations you want in the Electron documentation
 * See `Interface/FilesIO.fs` for lots of example use cases.
-* Opening ElectronAPI gives you typed access to the functions. The API is your friend - if it type checks it will work. 
-* JS functions with multiple types allowed for inputs or outputs can be handled through special "erased union" type parametrised F# D.U.s `U2,U3,etc`, you will see the `Case1`, `Case2` etc constructors everywhere. You can work out the actual types from the IDE or (with effort) from ElectronAPI definitions.
+* Opening module `ElectronAPI` gives you typed access to the functions. The API is your friend - if it type checks it will work. 
+* JS functions with multiple types allowed for inputs or outputs can be handled through special "erased union" type parametrised F# D.U.s `U2,U3,etc`, you will see the `Case1`, `Case2` etc constructors everywhere. You can work out the actual types from the IDE or (with effort) from `ElectronAPI` definitions.
 * One caveat. The current API is from an older version of electron. A few features will not be accessible from it and then must be accessed manually via [dynamic types](https://tpetricek.github.io/Fable/docs/interacting.html#Dynamic-programming).
 * You will sometimes see `unbox` or `!!` in code. This is the unbox operator or function which allows you to manually break the F# type system an send any type to any function. It is sometimes used to interface low-level javascript.
 
