@@ -1,6 +1,6 @@
-The Issie application comprises F# modules under [./src/renderer](https://github.com/tomcl/issie/tree/master/src/Renderer) which make the Electron renderer process. The Electron main process [./src/main/](https://github.com/tomcl/issie/blob/master/src/Main/Main.fs) is very rarely chnaged and performs startup and some low-level machine I/O functions.
+The Issie application comprises F# modules under [./src/renderer](https://github.com/tomcl/issie/tree/master/src/Renderer) which make the Electron renderer process. The Electron main process [./src/main/](https://github.com/tomcl/issie/blob/master/src/Main/Main.fs) is very rarely changed and performs startup and some low-level machine I/O functions.
 
-The sertions below describe all of the Issie renderer modules by source directory. Source directories correspond to logically related modules.
+The sections below describe all of the Issie renderer modules by source directory. Source directories correspond to logically related modules.
 
 ## Naming Conventions
 
@@ -19,9 +19,10 @@ An F# submodule `Constants` may be inserted at the start of any of these modules
 |Directory|File & Module | Contents|
 |----------|-------------------|--------------|
 ./src/Common | CommonTypes | Issie types for connections, components, etc|
-./src/Common|DrawHelpers| Helper functions used for SVG and geometry in schematic editor|
+./src/Common|DrawHelpers| Helper functions used for SVG and geometry in schematic editor and elsewhere|
+./src/DrawBlock | BlockHelpers | Helper functions for DrawBlock with scope more than one DrawBlock module
 ./src/Common| EEEHelpers| legacy helpers, should be refactored
-./src/Common| EEExtensions | standard F# extensions used by Issie and other apps - e.g. FP ways to use regexes.
+./src/Common| EEExtensions | standard F# library extensions used by Issie and other apps - e.g. FP ways to use Regexes.
 ./src/Common| ElectronAPI | auto-generated interface used to get static typed access to the (javascript) electronAPI. Shows all the electron API calls - it can be linked to the [electron API](https://www.electronjs.org/docs/latest/README)
 ./src/Common|HashMap | Not currently used - legacy |
 ./src/Common| Helpers| Misc helper functions|
@@ -52,7 +53,24 @@ Various elements of the UI - corresponding to specific parts of the app visible 
 
 ## Simulator
 
-Functions to implement Issie simulator.
+Functions to implement Issie simulator types and legacy code
+
+### Fast
+The main (new) and very fast simulator.
+* **FastCreate**. Functions to transform a simulatable circuit into a `FastSimulation` structure in which each Component becomes a `FastComponent`. 
+    * Custom components are not transformed. Instead the component's hardware (copies of the components on the relevant sheet) are inserted.
+    * `FastComponent` records have an arrays for each output which hold simulation values indexed by timestep. Each *input* is then linked to the 
+array of the output that drives it. 
+    * Output (and input) data digital can be represented by `uint32` (busses <= 32 bits) or `bigint` (longer busses). These arrays are contained in an `IOArray` record with fields for `bigint` and `int32` arrays. For a given simulation only one of these slots will have a non-zero size array and be used.
+ * **FastReduce**. 
+    * This contains the large `match` expression which, when given a component and its inputs, calculates the corresponding outputs for the next timestep (a process called reduction). 
+    * Some components (e.g. flipflops) contain *State* which is updated each timestep.
+*  **FastRun**. 
+    * This contains the code which runs the simulation. 
+    * Before the simulation start, ordered lists of `FastComponent` records are created so that components can be reduced in an order that ensures inputs have already been generated before a component is reduced.
+    * The `FastSimulation` can be *run* for any number of timesteps. The `IOArrays` will hold the simulation results of the previous N timesteps where N is  e.g. `SimulationView.Constants.FastSimulationArraySize` for the Step simulator. Thus for long simulations the arrays act as *circular buffers*.
+    * After having been run, simulation data for timestep currently held in the `IOArrays` can be retrieved from the `FastSimulation`.
+
 
 |Module group | Module | Contents | 
 |------------------|-------------|-----------|
@@ -69,7 +87,7 @@ Files to implement an integrated verilog editor with synthesis to an Issie desig
 
 ## WaveSim
 
-Subset of Ui files that implement the waveform simulator display
+Subset of UI files that implement the waveform simulator display
 
 |Module group | Module | Contents | 
 |------------------|-------------|-----------|
