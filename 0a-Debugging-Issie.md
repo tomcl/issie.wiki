@@ -11,3 +11,7 @@ Issie is written as pure functional code (nearly always) with the idea that mots
 * To debug Elmish messages:
     * Switch on  `trace all` on from the files menu.
     * The dev tools console will show Elmish messages (type `Msg`) in the order they are executed. You can see what each message does by finding the reference to the message value in `update.fs`. Since all Issie state change comes from messages the history of the app can be understood in this way.
+* Further debugging:
+   * Add print statements to the code `printf "%A"  x` will print any type x. `printf "%dA` will print d characters of a large structure (the default value is quite small).
+   * Improve an existing `failwithf` message by adding data to print.
+   * Use in F# debugger, set breakpoints, etc. I do not do this. Is it ever worth it?
