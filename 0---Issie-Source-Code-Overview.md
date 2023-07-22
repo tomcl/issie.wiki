@@ -89,7 +89,7 @@ Files to implement an integrated Verilog editor with synthesis to an Issie desig
 
 ## UI
 
-Various elements of the UI - corresponding to specific parts of the app visible screen. See the [overview page](https://github.com/tomcl/issie/wiki/User-Interface-Overview#key-operations).
+Various elements of the UI - corresponding to specific parts of the app visible screen. [See the the Simulation UI page](https://github.com/tomcl/issie/wiki/Simulation-UI)
 
 | Module | Contents | 
 |-------------|-----------|
