@@ -1,4 +1,4 @@
-### How to interface F# to Javascript functions
+## How to interface F# to Javascript functions
 
 F# is strongly typed. Javascript is not. FABLE (which translates the F# you write to Javascript) provides multiple ways to interface your code to JS libraries - in this case the JS code that implements electron file interface etc functions. The **recommended way** is to use an F# interface.
 
