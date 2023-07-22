@@ -32,7 +32,7 @@ Issie is written as pure functional code (nearly always) with the idea that most
     * Node packages installed using `npm` (`package.json`)
         * Node packages can either be used in the running javascript app, or *only used* in the build code
 
-## Keeping build logic cross-platform
+### Keeping build logic cross-platform
 
 In order to have an uncomplicated and maintanable build process, all the tools used for the build can run in all 3 main Operating Systems: Windows, MacOs, and Linux. These tools are: [.Net SDK](https://dotnet.microsoft.com/en-us/download) (latest) and [Node.js](https://nodejs.org/en/download/) (latest LTS).
 
@@ -67,14 +67,14 @@ The code snippet below includes all the node scripts
 
 After all tools have been installed, the developer only needs to run `npm run dev` from the terminal of his choise to compile and run ISSIE under development mode.
 
-## Configuring the build
+### Configuring the build
 
-### Webpack
+#### Webpack
 
 `Webpack` needs careful configuration so that all `.fs.js` (produced by Fable), `.css` (styling sheets), and `.fs.js.map` (sourcemaps) files are bundled appropriately into a single `index.js` and `renderer-index.js` file. Given the different use of `Main` and `Renderer`, they are configured differently in `./webpack.config.main.js` and `./webpack.config.renderer.js`.
 
  
-### Development (with HMR) Mode
+#### Development (with HMR) Mode
 
 
 ISSIE runs under devolpement mode using the `npm run dev` script (see `package.json` scripts above) which runs:
@@ -86,14 +86,14 @@ The Hot-Module-Reloading (HMR) process is:
 - `Webpack-dev-server`: detects the changes in the `.fs.js` files and re-bundles the changed files without losing the application's state (as it would happen in the case of a full reload). 
 
 
-### Production Mode
+#### Production Mode
 
 The ISSIE application (`.exe` or `.dmg`) is produced using the `npm run dist` script (see `package.json` scripts above), which runs:
 1. The Fable Compiler: all F# files get transpiled to JavaScript
 2. `./scripts/build.js`: Runs webpack to Bundle Main and Renderer to `index.js` and `renderer-index.js`
 3. `Electron-builder`: Builds the (platform-specific) distributable in the `./dist` directory       
 
-### Electron Builder
+#### Electron Builder
 
 `Electron-builder` is configured in `package.json` under the `"build"` property where the source of `index.js` and `renderer-index.js`, the name of the application, and some special instructions per OS are specified.
    ```json
@@ -135,7 +135,7 @@ The ISSIE application (`.exe` or `.dmg`) is produced using the `npm run dist` sc
    ``` 
 
 
-## Development Environment
+### Development Environment
 
 After running `npm run dev`, the Electron App will be launched in Development mode. The "developement app" is identical to the app produced by electron builder (.exe or .dmg) with one difference: access to Development Tools.
 
@@ -145,13 +145,13 @@ Source-maps are also configured in ISSIE. A source map is **a file that maps fro
    - bundled `renderer-index.js` => original `.fs.js` files
    - `.fs.js` files => f# source files (`.fs`)
 
-## NPM
+### NPM
 
-### General Information
+#### General Information
 
 `npm` is the default package manager for the JavaScript runtime environment Node.js. It consists of a command line client, also called `npm`, and an online database of public and paid-for private packages called the `npm registry`.
 
-### package.json
+#### package.json
 
 `package.json` contains all the information about the ISSIE project, including all the node packages it uses. These are split into two categories:
 1. `dependencies`: Packages required by the application in production. 
@@ -168,7 +168,7 @@ These are examples of `dependencies`:
 - ^0.1.3 := >=0.1.3-0 <0.2.0-0 "Compatible with 0.1.3". 0.x.x versions are special: the first non-zero component indicates potentially breaking changes, meaning the caret operator matches any version with the same first non-zero component starting at the specified version.
 - ^0.0.2 := =0.0.2 "Only the version 0.0.2 is considered compatible"
 
-### Installing Packages
+#### Installing Packages
 
 The installation of the node packages specified in `dependencies` and `devDependencies` in your local directory can be done in 2 different ways
 1. `npm install`: installs the latest (compatible according to `package.json`) versions of all the packages (e.g. for a package with version `^7.4.3`, if version `7.4.4` is out, it will install `7.4.4`)
@@ -176,11 +176,11 @@ The installation of the node packages specified in `dependencies` and `devDepend
    - `package-lock.json` file contains all the packages and their versions as they were when the latest commit to master was made. This means (following the previous example) that if the user who made the latest change to master used version `7.4.3`, the same version will be installed to your local directory as well (not the newest `7.4.3`) 
 
 
-### Updating Packages
+#### Updating Packages
 
 Packages can be updated either by `npm update [package-name]` or by changing the version in the `package.json` file.
 
-## Security
+### Security
 
 Electron strictly recommends disabling `nodeIntegration` to prevent remote attacks on the user's PC by attackers.
 
@@ -201,14 +201,14 @@ NB - if you are working on a feature with a lot of independent parts you may wan
 
 
 
-## Contributing
+### Contributing
 Developers should work off either a private branch, or a fork of the Issie repo. Most developers will not have write access to the Issie repo and will therefore need to use a fork. In either case, developers should create a branch off of `master`. It is suggested that the branch be named according to the feature that the developer is implementing.
 
 Each branch should be used only for the development of a single feature: once this feature is complete, a PR should be used to integrate this change into the `master` branch, the development branch deleted, and a new branch created for the next feature.
 
 It is recommended that while working on new features, development branches are regularly rebased onto the `master` branch. This will ensure that the branch stays up-to-date with new code, making it easier to integrate new features with the `master` version of Issie.
 
-## Commits
+### Commits
 
 Commits should reflect the progress of a feature: think of a commit as a milestone in the implementation of a new feature.
 
@@ -235,7 +235,7 @@ Finally, following a rebase, a `force push` will be required, since a rebase rew
 
 For a good guide on merging vs rebasing, see [here](https://www.atlassian.com/git/tutorials/merging-vs-rebasing).
 
-## Code Review
+### Code Review
 
 In an ideal world, all PRs would be small (think one PR per feature). This makes PRs easier to review, and for changes to be focused. However, Issie is a special case: most of the developers are students, many of whom will be working on Issie for their Final Year Project. FYP students need to demo their projects; because of the need to have a good project, it is easier to gain credit for analysis, evaluation, and features, rather than for good code. Therefore, requiring industry-standard code from FYP students is unreasonable.
 
@@ -248,7 +248,7 @@ Therefore, this section is less strict on the processes developers use, though w
 
 # Adding an Issie Catalog Component
 
-## Introduction
+### Introduction
 
 Adding a new component is now a very easy process because of the powerful `Ionide` IDE. All you need to do is add your component in the `Common/CommonTypes.fs` file under the `type ComponentType` definition and in the same file add it to `JSONComponent.ComponentTypes` as well (in the `module JSONComponent`).
 
@@ -276,7 +276,7 @@ Directory
   - function2
 ```
 
-### Common
+#### Common
 
 - CommonTypes.fs
   - `type ComponentType` (add the new component)
@@ -285,7 +285,7 @@ Directory
   - `calculateOutputPortsWidth` function
 
 
-### DrawBlock
+#### DrawBlock
 
 - Symbol.fs
   - `getPrefix` function
@@ -296,7 +296,7 @@ Directory
 - SymbolView.fs
   - `points`, `additions` (variables inside the `drawSymbol` function)
 
-### Simulator
+#### Simulator
 
 - Builder.fs
   - `getDefaultState` function
@@ -313,7 +313,7 @@ Directory
 - Verilog.fs
   - `getVerilogComponent` function
 
-### UI
+#### UI
 
 - CatalogueView.fs
   - add component's button (HTML) (in `viewCatalogue` function)
