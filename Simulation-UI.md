@@ -8,9 +8,13 @@ The user interface controls the generation of elements, notably the results of t
 *  `CustomCompPorts`: Manages the presence of custom components and how the I/O of a constituent component changing may affect the top-level design, while highlighting new bad connections as required.
 * `MemoryEditorView`: Allows the editing of memory elements (e.g. RAM)
 
+# Step Simulation
+
+The Step Simulator can simulate both combinational and clocked logic. It is contained in [UI/SimulationView.fs](https://github.com/tomcl/issie/blob/master/src/Renderer/UI/SimulationView.fs).
+
 # Truth Tables
 
-The files within the `TruthTables` folder seeks to generate a truth table and then subsequently simplify it as required, due to the presence of Don't Cares. It also allows for the creation of truth tables from a subset of the components and the resolution of incomplete connections as a result. 
+The files within the `Simulation/TruthTables` folder seeks to generate a truth table and then subsequently simplify it as required, due to the presence of Don't Cares. It also allows for the creation of truth tables from a subset of the components and the resolution of incomplete connections as a result. 
 
 ## Key Operators
 
