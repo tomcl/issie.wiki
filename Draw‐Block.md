@@ -166,6 +166,22 @@ The basic idea is that:
 * Limits and snap positions apply in X and Y directions, independently.
 * Snap positions close to the mouse position are highlighted as dotted horizontal or vertical red lines.
 
+## Interaction with the MVU structure
+
+Sheet has its own model and hence it must have a `view` and `update` function. These can be found in `SheetDisplay` and `SheetUpdate` respectively. The view function is used to render the current state of the model on the screen. The update function is used to update the state of the model based on the previous state and any incoming messages.
+
+As stated before, the Sheet is the top level component of the DrawBlock. This means that `DrawModelType.SheetT.Model` contains `DrawModelType.BusWireT.Model` which in turn contains `DrawModelType.SymbolT.Model`. Information from top level models is not available to lower level models. This is the reason the `issieModel` may need to be passed in some of the lower levels. From the `issieModel` we can derive any information about the app, we cannot do that from e.g. `SheetT.Model`.
+
+### Update
+
+The inputs of `SheetUpdate.update` are the `SheetT.Msg` (called `msg`) and the `ModelType.Model` (called `issieModel`). The peculiarity here is that the function that updates the Sheet, takes the whole issie model as input. This is done in case some of the information in the issie model is needed in the Sheet `update` function, hence the whole model is passed to it as an input. In the code of the `update` function, the `SheetT.Model` is extracted from the `issieModel` (and named `model`) so that both models are available by name to the rest of the code.
+
+The output of `SheetUpdate.update` is a tuple that contains the `SheetT.Model` and a command. A command is a type that belongs to the Elmish library and it may or may not contain any messages that will be sent to any subscribed modules. The message carried by the command is of type `ModelType.Msg`, meaning it is a message that can be sent to any module in issie. This is done so that the Sheet can communicate any changes to its model globally.
+
+### View
+
+The inputs of `SheetDisplay.view` are the normal `Model` and `Msg` types that belong to `SheetT`. It is not necessary for the view function to access any information outside of the `SheetT.Model` nor in any messages that are not related to the Sheet. The output of every view function is a ReactElement that is displayed on screen.
+
 
 
 
