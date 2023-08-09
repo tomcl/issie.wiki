@@ -170,15 +170,51 @@ The basic idea is that:
 
 Sheet has its own model and hence it must have a `view` and `update` function. These can be found in `SheetDisplay` and `SheetUpdate` respectively. The view function is used to render the current state of the model on the screen. The update function is used to update the state of the model based on the previous state and any incoming messages.
 
-As stated before, the Sheet is the top level component of the DrawBlock. This means that `DrawModelType.SheetT.Model` contains `DrawModelType.BusWireT.Model` which in turn contains `DrawModelType.SymbolT.Model`. Information from top level models is not available to lower level models. This is the reason the `issieModel` may need to be passed in some of the lower levels. From the `issieModel` we can derive any information about the app, we cannot do that from e.g. `SheetT.Model`.
+Issie MVU has a Model structure:
+
+```fsharp
+(Issie) Model -> 
+(Sheet)     Model.Sheet -> 
+(BusWire)        Model.Sheet.Wire -> 
+(Symbol)             Model.Sheet.Wire.Symbol
+```
+
+Sheet is thus top level component of the DrawBlock:  `DrawModelType.SheetT.Model` contains `DrawModelType.BusWireT.Model` which in turn contains `DrawModelType.SymbolT.Model`. 
+
+Information from top level models is not available to lower level models. Information from upper levels is still available to lower levels, but naming discourages its use. The message types used are:
+
+```fsharp
+
+module SheetT =
+    type Msg = // Sheet message D.U.
+        | Wire of BusWireT.Msg // BusWire messages
+
+type Msg = // Issie message D.U.
+   | Sheet of SheetT.Msg // Sheet messages
+   ...  // other messages
+```
 
 ### Update
+
+**Give the exact type signature of the Issie and Sheet update functions: document it with description of what each thing is**
+
+```fsharp
+let Update.update  // main Issie update function
+      (... : ...) // first parameter decsription
+      (... : ...) =
+      // function body not shown
+
+let Sheet.update = // Sheet update function
+       ...
+```
 
 The inputs of `SheetUpdate.update` are the `SheetT.Msg` (called `msg`) and the `ModelType.Model` (called `issieModel`). The peculiarity here is that the function that updates the Sheet, takes the whole issie model as input. This is done in case some of the information in the issie model is needed in the Sheet `update` function, hence the whole model is passed to it as an input. In the code of the `update` function, the `SheetT.Model` is extracted from the `issieModel` (and named `model`) so that both models are available by name to the rest of the code.
 
 The output of `SheetUpdate.update` is a tuple that contains the `SheetT.Model` and a command. A command is a type that belongs to the Elmish library and it may or may not contain any messages that will be sent to any subscribed modules. The message carried by the command is of type `ModelType.Msg`, meaning it is a message that can be sent to any module in issie. This is done so that the Sheet can communicate any changes to its model globally.
 
 ### View
+
+** Again give exact signature of the two (Issie and Sheet) update functions, with short comments. Then add anything else below it**
 
 The inputs of `SheetDisplay.view` are the normal `Model` and `Msg` types that belong to `SheetT`. It is not necessary for the view function to access any information outside of the `SheetT.Model` nor in any messages that are not related to the Sheet. The output of every view function is a ReactElement that is displayed on screen.
 
