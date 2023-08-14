@@ -233,6 +233,23 @@ let SheetDisplay.view
 
 It is not necessary for the view function to access any information outside of the `SheetT.Model` nor in any messages that are not related to the Sheet. The output of every view function is a ReactElement that is displayed on screen.
 
+### Adapter Functions
 
+In `Sheet.fs` there are 3 functions that enable commands to be made to any level of the DrawBlock from Sheet.
+
+```fsharp
+
+/// Creates a command to Symbol
+let symbolCmd (msg: SymbolT.Msg) = Cmd.ofMsg (ModelType.Msg.Sheet (Wire (BusWireT.Symbol msg)))
+
+/// Creates a command to BusWire
+let wireCmd (msg: BusWireT.Msg) = Cmd.ofMsg (ModelType.Msg.Sheet (Wire msg))
+
+/// The 2 functions above wrap a SymbolT.Msg or a BusWireT.Msg in a Sheet.Msg and then make a sheet command out of it. These commands will trigger the respective update function, thus allowing Sheet to update BusWire and Symbol models.
+
+/// This is self explanatory
+let sheetCmd (msg: SheetT.Msg) = Cmd.ofMsg (ModelType.Msg.Sheet msg)
+
+```
 
 
