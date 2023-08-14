@@ -118,6 +118,50 @@ Segments can be `Auto` or `Manual`. `Auto` segments are rerouted whenever a wire
 
 Currently there is a *snap-to-position* function that makes it easy to align segments and components.
 
+## Interaction with the MVU structure
+
+`BusWireT.model` is nested within `SheetT.model`, look to the Sheet-MVU section for the diagram. This means that the BusWire model needs to interact both with higher levels and lower levels.
+
+### Update 
+
+```fsharp
+let Update.update  // main Issie update function
+      (msg : ModelType.Msg) // the oldModel (for all issie) is changed based on the message received
+      (oldModel : ModelType.Model) =
+      // function body not shown
+
+let BusWireUpdate.update 
+      (msg : DrawModelType.BusWireT.Msg) // incoming message to be processed on the Sheet level
+      (issieModel : ModelType.Model) // current state of the issie model, to be updated 
+      : ModelType.Model*Cmd<ModelType.Msg> = 
+      // function body not shown
+```
+
+The update function acts upon `BusWireT.Msg` messages that can be sent from any other level of the model. It can also send messages to any other level of the model by making use of some adapter functions. These functions are defined in `BusWire.fs`. 
+
+Adapters for higher levels: `sheetCmd`. 
+
+Adapter for BusWire: `wireCmd`. 
+
+Adapters for lower levels: `symbolCmd`. 
+
+
+### View
+
+```fsharp
+
+let MainView.displayView
+      (model : Model) // issie model and issie message
+      (dispatch : Msg -> unit) =
+      // function body not shown
+
+let SheetDisplay.view
+      (model : Model) // SheetT.Model
+      (dispatch : Msg -> unit) // function that dispatches messages of type BusWireT.Msg
+            : ReactElement =
+       // function body not shown
+```
+
 # Sheet
 
 Sheet is the top-level block in the DrawBlock code implementing an interactive schematic editor. It is driven by commands from the rest of Issie, or user mouse and key events in the schematic pane. In turn it drives Symbol and BusWire blocks.
@@ -168,7 +212,7 @@ The basic idea is that:
 
 ## Interaction with the MVU structure
 
-Sheet has its own model and hence it must have a `view` and `update` function. These can be found in `SheetDisplay` and `SheetUpdate` respectively. The view function is used to render the current state of the model on the screen. The update function is used to update the state of the model based on the previous state and any incoming messages.
+Sheet has its own model and hence it must have a `view` and `update` function. These can be found in `SheetDisplay` and `SheetUpdate` respectively. 
 
 Issie MVU has a Model structure:
 
@@ -203,7 +247,7 @@ let Update.update  // main Issie update function
       // function body not shown
 
 let SheetUpdate.update 
-      (msg : DrawModelType.SheetT.Msg) // incoming message generated on the Sheet level
+      (msg : DrawModelType.SheetT.Msg) // incoming message to be processed on the Sheet level
       (issieModel : ModelType.Model) // current state of the issie model, to be updated 
       : ModelType.Model*Cmd<ModelType.Msg> = 
       // function body not shown
