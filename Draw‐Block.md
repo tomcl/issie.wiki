@@ -137,14 +137,21 @@ let BusWireUpdate.update
       // function body not shown
 ```
 
-The update function acts upon `BusWireT.Msg` messages that can be sent from any other level of the model. It can also send messages to any other level of the model by making use of some adapter functions. These functions are defined in `BusWire.fs`. 
+The update function acts upon `BusWireT.Msg` messages that can be sent from any other level of the model. It can also send messages to any other level of the model by making use of some adapter functions. These functions are defined in `BusWire.fs`. Each of these functions sends a command of the highest level (i.e. an issie command), the message is wrapped inside the command. On each Msg level there is one message case that indicates a message that needs to be passed to a lower level and this is what allows us to wrap a Symbol message in an issie message.
 
-Adapters for higher levels: `sheetCmd`. 
+```fsharp
+/// Command to issie level
+let issieCmd (msg: ModelType.Msg) = Cmd.ofMsg msg
 
-Adapter for BusWire: `wireCmd`. 
+/// Command to Sheet level
+let sheetCmd (msg: DrawModelType.SheetT.Msg) = Cmd.ofMsg (ModelType.Msg.Sheet msg)
 
-Adapters for lower levels: `symbolCmd`. 
+/// Command to BusWire level
+let wireCmd (msg: DrawModelType.BusWireT.Msg) = Cmd.ofMsg (ModelType.Msg.Sheet (DrawModelType.SheetT.Msg.Wire msg))
 
+/// Command to Symbol level
+let symbolCmd (msg: DrawModelType.SymbolT.Msg) = Cmd.ofMsg (ModelType.Msg.Sheet (DrawModelType.SheetT.Msg.Wire (DrawModelType.BusWireT.Symbol msg)))
+```
 
 ### View
 
