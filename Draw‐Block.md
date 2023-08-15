@@ -134,7 +134,9 @@ let BusWireUpdate.update
       (msg : DrawModelType.BusWireT.Msg) // incoming message to be processed on the Sheet level
       (issieModel : ModelType.Model) // current state of the issie model, to be updated 
       : ModelType.Model*Cmd<ModelType.Msg> = 
-      // function body not shown
+
+      let model = issieModel.Sheet.Wire
+      // rest of function body not shown
 ```
 
 The update function acts upon `BusWireT.Msg` messages that can be sent from any other level of the model. It can also send messages to any other level of the model by making use of some adapter functions. These functions are defined in `BusWire.fs`. Each of these functions sends a command of the highest level (i.e. an issie command), the message is wrapped inside the command. On each Msg level there is one message case that indicates a message that needs to be passed to a lower level and this is what allows us to wrap a Symbol message in an issie message.
@@ -257,7 +259,9 @@ let SheetUpdate.update
       (msg : DrawModelType.SheetT.Msg) // incoming message to be processed on the Sheet level
       (issieModel : ModelType.Model) // current state of the issie model, to be updated 
       : ModelType.Model*Cmd<ModelType.Msg> = 
-      // function body not shown
+
+      let model = issieModel.Sheet
+      // rest of function body not shown
 ```
 
 The peculiarity here is that the function that updates the Sheet, takes the whole issie model as input. This is done in case some of the information in the issie model is needed in the Sheet `update` function, hence the whole model is passed to it as an input. In the code of the `update` function, the `SheetT.Model` is extracted from the `issieModel` (and named `model`) so that both models are available by name to the rest of the code.
