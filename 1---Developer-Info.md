@@ -289,7 +289,6 @@ Directory
 
 - Symbol.fs
   - `getPrefix` function
-  - `portNames` function
   - `getComponentLegend` function
   - `getComponentProperties` function
   - `getSymbolColour` (if you don't want the default yellow colour)
@@ -298,6 +297,8 @@ Directory
 
 #### Simulator
 
+- CanvasStateAnalyser.fs
+  - `portNames` function
 - Builder.fs
   - `getDefaultState` function
 - FastCreate.fs
