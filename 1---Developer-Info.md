@@ -323,6 +323,7 @@ Directory
   - `makeDescription` function
 - WaveSim/WaveSimHelpers.fs
   - `getCompDetails` function
+  - `getCompGroup` function
 - WaveSim/WaveSimSelect.fs
   - `getInputPortName` function
   - `getInputName` function
