@@ -319,8 +319,9 @@ Directory
 - CatalogueView.fs
   - add component's button (HTML) (in `viewCatalogue` function)
   - create Popup function
-- SelectedCompView.fs
+- SelectedComponentView.fs
   - `makeDescription` function
+  - `makeExtraInfo` for adding a custom properties tab (use configuration functions like `makeNumberOfBitsField` or write your own)
 - WaveSim/WaveSimHelpers.fs
   - `getCompDetails` function
   - `getCompGroup` function
