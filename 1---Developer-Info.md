@@ -18,6 +18,20 @@ Issie is written as pure functional code (nearly always) with the idea that most
    * Improve an existing `failwithf` message by adding data to print.
    * Use in F# debugger, set breakpoints, etc. I do not do this. Is it ever worth it?
 
+# Build Overview
+
+This project uses modern F# / dotnet cross-platform build. The build process does not normally concern a developer, but here is an overview for if it needs to be adjusted. Details are included below under **Getting Started As A Developer**.
+
+* Before anything can be built Dotnet & Node.js are manually be (globally) installed. Dotnet includes the `paket` tool which will manage other dotnet-related dependencies. Node.js includes `npm` which will do the same for Node-related dependencies. NB - there are other popular packet managers for Node, e.g. Yarn. They do not mix well with npm, so make sure you do not use them. Confusingly, they will sort-of work, but cause occasional install incompatibilities.
+  * Dotnet dependencies are executable programs or libraries that run under dotnet and are written in C#. F#, etc.
+  * Node dependencies are (always) Javascript modules which run under Node.
+* Initially (the first time `build.cmd` is run) the build tools categorised in `dotnet-tools.json` are installed by `dotnet tool restore`.
+   * fake (F# build automation tool) 
+   * fable (F# to js compiler)
+   * paket (alt dotnet package manager to Nuget)
+* Next all the project Dotnet dependencies (`paket.dependencies` for the whole project, selected from by the `paket.references` in each project directory, are loaded by the `paket` packet manager.
+* Finally fake runs `build.fsx` (this is platform-independent) which uses `npm` to install all the node (Javascript) dependencies listed in `package.json`. That includes tools like webpack and electron, which run under node, as well as the node libraries that will be used by needed by the running electron app, including electron itself. These are all loaded by the `npm` packet manager. 
+
 # Building Issie as an Electron App
 
 1. Issie uses a build for Electron which incorporates Fable Compiler to turn F# `.fs` files into javascript `.fs.js` files that are then used as input to a fairly standard electron build.
