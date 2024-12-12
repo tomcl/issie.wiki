@@ -83,7 +83,7 @@ The signing and notarizing is built into `electron-builder`, we just need to pro
 
     ```sh
     export APPLE_ID="<your-apple-id>"
-    export APPLE_APP_SPECIFIC_PASSWORD="<your-app-specific-password>"
+    export APPLE_APP_SPECIFIC_PASSWORD="<your-notarytool-password>"
     export APPLE_TEAM_ID="<your-team-id>"
     ```
 
