@@ -39,7 +39,7 @@ To start the code-sign and notarize process we need three things:
 9. (I do not remember needing to install it, even though the system recommends you to.)
 10. Copy the provisioning profile to the ISSIE directory and note its name (this is `<path-or-name-of-your-provisioning-profile>` later).
 
-**Application-specific Password:**
+**Application-Specific Password:**
 
 1. Go to [id.apple.com](id.apple.com) and sign in.
 2. Go to "Sign-In & Security" > "App-Specific Passwords".
@@ -47,68 +47,73 @@ To start the code-sign and notarize process we need three things:
 4. Enter `notarytool` in the textbox, and give your normal Apple ID password.
 5. Save your App-Specific Password, as this will not be shown again (this is your `<your-notarytool-password>` later).
 
-## Code-Sign
+## Signing and Notarize with `electron-builder`
 
-The script to do code-signing is already built into ISSIE source code, notably in `scripts/afterSignHook.js`. We just need to provide it with the relevant information. This includes copying the provision profile into the issie root directory, and making the following changes to existing source files:
+The signing and notarizing is built into `electron-builder`, we just need to provide it with the relevant information. Note that signing has always been done by `electron-builder` whereas previously notarizing was done with `scripts/afterSignHook.js` which is currently broken. To sign and notarize:
 
-`.env`:
+1. Add your provisioning profile file at the root of the repo.
+2. Replace the `mac` and `dmg` sections in `package.json` with the following:
 
-```txt
-APPLE_ID="<your-apple-id>"
-APPLE_ID_PASSWORD="<your-notarytool-password>"
-```
+    ```json
+    "mac": {
+        "category": "public.app-category.productivity",
+        "entitlements": "public/entitlements.mac.plist",
+        "entitlementsInherit": "./public/entitlements.mac.plist",
+        "icon": "public/icon.icns",
+        "target": [
+        {
+            "target": "dmg",
+            "arch": "x64"
+        }, {
+            "target": "dmg",
+            "arch": "arm64"
+        }
+        ],
+        "hardenedRuntime": true,
+        "identity": "<your-certificate-sha-1>", // replace this
+        "provisioningProfile": "<path-to-provisioning-profile>", // replace this
+        "notarize": true
+    },
+    "dmg": {
+        "icon": false
+    }
+    ```
 
-`package.json`, replace the `mac` and `dmg` sections with the following:
+3. Set your credentials in your environment with the following script (or alternatively see what to supply [here](https://www.electron.build/app-builder-lib.interface.macconfiguration#notarize)):
 
-```json
-"mac": {
-  "category": "public.app-category.productivity",
-  "entitlements": "public/entitlements.mac.plist",
-  "entitlementsInherit": "./public/entitlements.mac.plist",
-  "icon": "public/icon.icns",
-  "identity": "<your-certificate-sha-1>", // required for code-sign
-  "hardenedRuntime": true, // required for code-sign
-  "provisioningProfile": "<path-or-name-of-your-provisioning-profile>", // required for code-sign
-  "target": [
-    { "target": "dmg", "arch": "x64" },
-    { "target": "dmg", "arch": "arm64" }
-  ] // *added to generate binaryies for both x86-64 and arm64*
-},
-"dmg": {
-  "icon": false,
-  "sign": false // required for notarizing, but not used
-},
-```
+    ```sh
+    export APPLE_ID="<your-apple-id>"
+    export APPLE_APP_SPECIFIC_PASSWORD="<your-app-specific-password>"
+    export APPLE_TEAM_ID="<your-team-id>"
+    ```
 
-After this running `npm run dist` will give you both code-signed `.dmg` file. We are now ready to start the notarization process.
+Run `npm run dist` will give you the ready to distribute `.dmg` file.
 
-## Notarize
+## Manually Notarize (Not Recommended)
 
-The ability to notarize during build is built into `electron-builder`, but this is not recommended. This is because Apple's `notarytool` server frequently experiences performance issues, which would result in very long build times, as `electron-builder` just waits for Apple's server to come back with a response. (They claim 99% of application is scanned withing 5 minutes, but I personally waited 3 hours.)
+Apple's `notarytool` server sometimes experiences performance issues, which would result in very long build times, as `electron-builder` just waits for Apple's server to come back with a response. In this case, we use command line tools to submit the disk image to Apple, and then check back at intervals. Use the following commands:
 
-Instead, it is suggested that we use command line tools to submit the disk image to Apple, and then check back at intervals. Use the following commands:
+1. To submit a `.dmg`:
 
-To submit a `.dmg`:
+    > Remember to keep the returned submission id. You need this later to check the status of your submission.
 
-> Remember to keep the returned submission id. You need this later to check the status of your submission.
+    ```sh
+    xcrun notarytool submit ---apple-id "<your-apple-id>" --team-id "<your-team-id>" --password "<your-notarytool-password>" <path-to-your-dmg-file>
+    ```
 
-```sh
-xcrun notarytool submit ---apple-id "<your-apple-id>" --team-id "<your-team-id>" --password "<your-notarytool-password>" <path-to-your-dmg-file>
-```
+2. To check the status of your submission:
 
-To check the status of your submission:
+    ```sh
+    xcrun notarytool info --apple-id "<your-apple-id>" --team-id "<your-team-id>" --password "<your-notarytool-password>" <your-submission-id>
+    ```
 
-```sh
-xcrun notarytool info --apple-id "<your-apple-id>" --team-id "<your-team-id>" --password "<your-notarytool-password>" <your-submission-id>
-```
+3. To retrieve the run log of `notarytool` to see why it is not accepted:
 
-To retrieve the run log of `notarytool` to see why it is not accepted:
+    > Please note that if your submission is in progress, no run log will be retrieved. System will instead show some error saying your submission id does not exist.
 
-> Please note that if your submission is in progress, no run log will be retrieved. System will instead show some error saying your submission id does not exist.
-
-```sh
-xcrun notarytool log --apple-id "<your-apple-id>" --team-id "<your-team-id>" --password "<your-notarytool-password>" <your-submission-id>
-```
+    ```sh
+    xcrun notarytool log --apple-id "<your-apple-id>" --team-id "<your-team-id>" --password "<your-notarytool-password>" <your-submission-id>
+    ```
 
 If the `notarytool info` command returns accepted: you are ready to distribute your `.dmg` file!
 
