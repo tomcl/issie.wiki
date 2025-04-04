@@ -14,7 +14,7 @@ The certificate can be updated from:
 
 * Issie -> Settings -> Secrets and variables -> update ISSIE_DOCS_TOKEN
 
-See workflow file for how to generate a newtoken
+See workflow file for how to generate a new token
 
 ```
 # A new personal access token must be generated to allow the GitHub Actions workflow to push to the repository.
